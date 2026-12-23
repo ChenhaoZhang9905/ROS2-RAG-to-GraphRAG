@@ -1,5 +1,7 @@
 # ROS2-RAG-to-GraphRAG
 
+[![CI](https://github.com/ChenhaoZhang9905/ROS2-RAG-to-GraphRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/ChenhaoZhang9905/ROS2-RAG-to-GraphRAG/actions/workflows/ci.yml)
+
 面向 ROS 2 技术文档与报错诊断的 RAG 系统。当前已实现 **Milvus 向量检索 + 意图识别 + 问题改写**；知识图谱（GraphRAG）升级方案见 [`docs/ROS2_GraphRAG_升级规划_V1.0.md`](docs/ROS2_GraphRAG_升级规划_V1.0.md)，图谱层尚未实现。
 
 ## 当前能力
@@ -125,6 +127,22 @@ LLM_MODEL=qwen-plus
 | `ros2_diag_v1` | 200 条 docs 小批量验证集，**未全量入库** |
 | Milvus 数据 | 不在仓库中，需本地启动 Milvus 后自行入库 |
 | 模型 | 不在仓库中，需自行下载或复制 |
+
+## CI
+
+仓库通过 `.github/workflows/ci.yml` 在每次 push / pull request 到 `main` 时运行两类检查：
+
+- **Lint and compile**：`ruff check`（最小规则集：语法与未定义名称等硬错误）+ `python -m compileall`
+- **Unit and contract tests**：`pytest` 运行意图识别、问题改写、编排层与语料契约测试
+
+默认 CI **不运行**需要 4.3 GB 模型和 Milvus 的集成测试；这些测试在本地执行：
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q                    # CI 同款单元/契约测试
+python eval/test_retrieval.py     # 需要 Milvus + BGE-M3
+python eval/test_understanding.py # 需要 Milvus + BGE-M3
+```
 
 ## 文档
 

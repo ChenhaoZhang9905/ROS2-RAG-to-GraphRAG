@@ -20,3 +20,5 @@ models/
 .ingest_ckpt_*.json
 *.log
 *.bak
+.pytest_cache/
+.ruff_cache/
