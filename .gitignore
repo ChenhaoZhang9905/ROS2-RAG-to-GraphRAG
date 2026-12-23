@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+.env.*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Large model weights: download separately (see README)
+models/
+
+# Runtime state and local backups
+.ingest_ckpt_*.json
+*.log
+*.bak

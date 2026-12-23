@@ -1,0 +1,874 @@
+{
+  "functional": [
+    {
+      "case": "small_no_filter",
+      "collection": "ros2_small_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3
+      },
+      "filters_expr": "",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 305,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "changelogs/controller_manager.rst0",
+        "source": "changelogs/controller_manager.rst",
+        "section": "controller_manager > 2.5.0",
+        "doc_type": "changelog",
+        "score": 0.6571,
+        "final_score": 0.6571,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_distro_jazzy",
+      "collection": "ros2_small_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3,
+        "distro": "jazzy"
+      },
+      "filters_expr": "ARRAY_CONTAINS(distros, \"jazzy\")",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 164,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Tutorials/Demos/Managed-Nodes.rst2",
+        "source": "humble/source/Tutorials/Demos/Managed-Nodes.rst",
+        "section": "Managing node lifecycles - example > Summary",
+        "doc_type": "docs",
+        "score": 0.6452,
+        "final_score": 0.6452,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_distro_humble",
+      "collection": "ros2_small_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3,
+        "distro": "humble"
+      },
+      "filters_expr": "ARRAY_CONTAINS(distros, \"humble\")",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 168,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Tutorials/Demos/Managed-Nodes.rst2",
+        "source": "humble/source/Tutorials/Demos/Managed-Nodes.rst",
+        "section": "Managing node lifecycles - example > Summary",
+        "doc_type": "docs",
+        "score": 0.6452,
+        "final_score": 0.6452,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_distro_rolling",
+      "collection": "ros2_small_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3,
+        "distro": "rolling"
+      },
+      "filters_expr": "ARRAY_CONTAINS(distros, \"rolling\")",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 163,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Tutorials/Demos/Managed-Nodes.rst2",
+        "source": "humble/source/Tutorials/Demos/Managed-Nodes.rst",
+        "section": "Managing node lifecycles - example > Summary",
+        "doc_type": "docs",
+        "score": 0.6452,
+        "final_score": 0.6452,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_doc_types_docs",
+      "collection": "ros2_small_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3,
+        "doc_types": [
+          "docs"
+        ]
+      },
+      "filters_expr": "doc_type in [\"docs\"]",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 169,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Tutorials/Demos/Managed-Nodes.rst2",
+        "source": "humble/source/Tutorials/Demos/Managed-Nodes.rst",
+        "section": "Managing node lifecycles - example > Summary",
+        "doc_type": "docs",
+        "score": 0.6452,
+        "final_score": 0.6452,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_doc_types_issue",
+      "collection": "ros2_small_v1",
+      "query": "MPPI controller publish_optimal_trajectory",
+      "kwargs": {
+        "top_k": 3,
+        "doc_types": [
+          "issue"
+        ]
+      },
+      "filters_expr": "doc_type in [\"issue\"]",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 181,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "navigation2#58010",
+        "source": "navigation2#5801",
+        "section": "[Jazzy] MPPI Controller ignores 'publish_optimal_trajectory' parameter",
+        "doc_type": "issue",
+        "score": 0.6656,
+        "final_score": 0.6656,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_doc_types_changelog",
+      "collection": "ros2_small_v1",
+      "query": "controller_interface 2.15.0 parameters",
+      "kwargs": {
+        "top_k": 3,
+        "doc_types": [
+          "changelog"
+        ]
+      },
+      "filters_expr": "doc_type in [\"changelog\"]",
+      "symbols": [],
+      "result_count": 2,
+      "elapsed_ms": 181,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "changelogs/controller_interface.rst0",
+        "source": "changelogs/controller_interface.rst",
+        "section": "controller_interface > 2.15.0",
+        "doc_type": "changelog",
+        "score": 0.6713,
+        "final_score": 0.6713,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_issue_state_open",
+      "collection": "ros2_small_v1",
+      "query": "Smac Planner reverse_penalty",
+      "kwargs": {
+        "top_k": 3,
+        "issue_state": "open"
+      },
+      "filters_expr": "issue_state == \"open\"",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 176,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "navigation2#60750",
+        "source": "navigation2#6075",
+        "section": "Smac Planner No effect of reverse_penalty parameter during analytic expansions",
+        "doc_type": "issue",
+        "score": 0.6675,
+        "final_score": 0.6675,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_issue_state_closed",
+      "collection": "ros2_small_v1",
+      "query": "costmap lock-order inversion",
+      "kwargs": {
+        "top_k": 3,
+        "issue_state": "closed"
+      },
+      "filters_expr": "issue_state == \"closed\"",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 195,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "navigation2#64610",
+        "source": "navigation2#6461",
+        "section": "[nav2_costmap_2d] TSan reports a lock-order inversion involving costmap and parameter updates",
+        "doc_type": "issue",
+        "score": 0.6477,
+        "final_score": 0.6477,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_exclude_changelog",
+      "collection": "ros2_small_v1",
+      "query": "controller_interface parameters",
+      "kwargs": {
+        "top_k": 5,
+        "include_changelog": false
+      },
+      "filters_expr": "is_changelog == false",
+      "symbols": [],
+      "result_count": 5,
+      "elapsed_ms": 170,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/How-To-Guides/Migrating-from-ROS1/Migrating-Parameters.rst1",
+        "source": "humble/source/How-To-Guides/Migrating-from-ROS1/Migrating-Parameters.rst",
+        "section": "Migrating Parameters",
+        "doc_type": "docs",
+        "score": 0.6183,
+        "final_score": 0.6183,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_symbol_extract",
+      "collection": "ros2_small_v1",
+      "query": "TF_OLD_DATA error in controller_server",
+      "kwargs": {
+        "top_k": 3
+      },
+      "filters_expr": "",
+      "symbols": [
+        "TF_OLD_DATA"
+      ],
+      "result_count": 3,
+      "elapsed_ms": 192,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "changelogs/controller_manager.rst0",
+        "source": "changelogs/controller_manager.rst",
+        "section": "controller_manager > 4.4.0",
+        "doc_type": "changelog",
+        "score": 0.6279,
+        "final_score": 0.6279,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "small_rerank",
+      "collection": "ros2_small_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3,
+        "rerank": true
+      },
+      "filters_expr": "",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 3918,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "changelogs/controller_manager.rst0",
+        "source": "changelogs/controller_manager.rst",
+        "section": "controller_manager > 2.5.0",
+        "doc_type": "changelog",
+        "score": 0.6571,
+        "final_score": 0.6571,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "diag_no_filter",
+      "collection": "ros2_diag_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3
+      },
+      "filters_expr": "",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 270,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Concepts/Basic/About-Parameters.rst1",
+        "source": "humble/source/Concepts/Basic/About-Parameters.rst",
+        "section": "Parameters > Overview",
+        "doc_type": "docs",
+        "score": 0.6115,
+        "final_score": 0.6115,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "diag_distro_jazzy",
+      "collection": "ros2_diag_v1",
+      "query": "lifecycle node",
+      "kwargs": {
+        "top_k": 3,
+        "distro": "jazzy"
+      },
+      "filters_expr": "ARRAY_CONTAINS(distros, \"jazzy\")",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 148,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Concepts/Basic/About-Parameters.rst1",
+        "source": "humble/source/Concepts/Basic/About-Parameters.rst",
+        "section": "Parameters > Overview",
+        "doc_type": "docs",
+        "score": 0.6115,
+        "final_score": 0.6115,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "diag_distro_rolling",
+      "collection": "ros2_diag_v1",
+      "query": "parameter",
+      "kwargs": {
+        "top_k": 3,
+        "distro": "rolling"
+      },
+      "filters_expr": "ARRAY_CONTAINS(distros, \"rolling\")",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 152,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Concepts/Advanced/About-Internal-Interfaces.rst16",
+        "source": "humble/source/Concepts/Advanced/About-Internal-Interfaces.rst",
+        "section": "Internal ROS 2 interfaces > Type Specific Interfaces > Dynamic Type Support",
+        "doc_type": "docs",
+        "score": 0.4435,
+        "final_score": 0.4435,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "diag_doc_types_docs",
+      "collection": "ros2_diag_v1",
+      "query": "parameter",
+      "kwargs": {
+        "top_k": 3,
+        "doc_types": [
+          "docs"
+        ]
+      },
+      "filters_expr": "doc_type in [\"docs\"]",
+      "symbols": [],
+      "result_count": 3,
+      "elapsed_ms": 160,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Concepts/Basic/About-Parameters.rst1",
+        "source": "humble/source/Concepts/Basic/About-Parameters.rst",
+        "section": "Parameters > Overview",
+        "doc_type": "docs",
+        "score": 0.6235,
+        "final_score": 0.6235,
+        "symbol_hits": 0
+      }
+    },
+    {
+      "case": "diag_symbol_extract",
+      "collection": "ros2_diag_v1",
+      "query": "TF_OLD_DATA",
+      "kwargs": {
+        "top_k": 3
+      },
+      "filters_expr": "",
+      "symbols": [
+        "TF_OLD_DATA"
+      ],
+      "result_count": 3,
+      "elapsed_ms": 157,
+      "filter_errors": [],
+      "filter_ok": true,
+      "top": {
+        "record_id": "humble/source/Releases.rst6",
+        "source": "humble/source/Releases.rst",
+        "section": "Distributions > Future Distributions",
+        "doc_type": "docs",
+        "score": 0.5836,
+        "final_score": 0.5836,
+        "symbol_hits": 0
+      }
+    }
+  ],
+  "questions": {
+    "ros2_small_v1": [
+      {
+        "q": "What is a lifecycle node?",
+        "gold": [
+          "lifecycle node",
+          "managed nodes"
+        ],
+        "expected_source": "Managed-Nodes.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 266,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Tutorials/Demos/Managed-Nodes.rst2",
+          "source": "humble/source/Tutorials/Demos/Managed-Nodes.rst",
+          "section": "Managing node lifecycles - example > Summary",
+          "doc_type": "docs",
+          "score": 0.6483,
+          "final_score": 0.6483,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "How are parameters associated with nodes?",
+        "gold": [
+          "associated with individual nodes"
+        ],
+        "expected_source": "About-Parameters.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 206,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Concepts/Basic/About-Parameters.rst1",
+          "source": "humble/source/Concepts/Basic/About-Parameters.rst",
+          "section": "Parameters > Overview",
+          "doc_type": "docs",
+          "score": 0.6512,
+          "final_score": 0.6512,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "What is tf2 used for?",
+        "gold": [
+          "transform library",
+          "coordinate frames"
+        ],
+        "expected_source": "About-Tf2.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 192,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Concepts/Intermediate/About-Tf2.rst0",
+          "source": "humble/source/Concepts/Intermediate/About-Tf2.rst",
+          "section": "Tf2 > Overview",
+          "doc_type": "docs",
+          "score": 0.6387,
+          "final_score": 0.6387,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "controller_interface 2.15.0 remove autodeclare parameters",
+        "gold": [
+          "2.15.0",
+          "autodeclare"
+        ],
+        "expected_source": "controller_interface.rst",
+        "type": "version_change",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 200,
+        "result_count": 3,
+        "top": {
+          "record_id": "changelogs/controller_interface.rst0",
+          "source": "changelogs/controller_interface.rst",
+          "section": "controller_interface > 2.15.0",
+          "doc_type": "changelog",
+          "score": 0.6988,
+          "final_score": 0.6988,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "controller_interface 6.0.0 async thread properties parameters",
+        "gold": [
+          "6.0.0",
+          "async thread"
+        ],
+        "expected_source": "controller_interface.rst",
+        "type": "version_change",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 192,
+        "result_count": 2,
+        "top": {
+          "record_id": "changelogs/controller_interface.rst0",
+          "source": "changelogs/controller_interface.rst",
+          "section": "controller_interface > 6.0.0",
+          "doc_type": "changelog",
+          "score": 0.6939,
+          "final_score": 0.6939,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "MPPI controller ignores publish_optimal_trajectory parameter",
+        "gold": [
+          "5801",
+          "publish_optimal_trajectory"
+        ],
+        "expected_source": "navigation2#5801",
+        "type": "error_diagnosis",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 207,
+        "result_count": 5,
+        "top": {
+          "record_id": "navigation2#58010",
+          "source": "navigation2#5801",
+          "section": "[Jazzy] MPPI Controller ignores 'publish_optimal_trajectory' parameter",
+          "doc_type": "issue",
+          "score": 0.6739,
+          "final_score": 0.6739,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "Smac Planner reverse_penalty parameter",
+        "gold": [
+          "6075",
+          "reverse_penalty"
+        ],
+        "expected_source": "navigation2#6075",
+        "type": "config_howto",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 190,
+        "result_count": 5,
+        "top": {
+          "record_id": "navigation2#60750",
+          "source": "navigation2#6075",
+          "section": "Smac Planner No effect of reverse_penalty parameter during analytic expansions",
+          "doc_type": "issue",
+          "score": 0.6759,
+          "final_score": 0.6759,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "Lifecycle Manager change_state timeout",
+        "gold": [
+          "6556",
+          "change_state timeout"
+        ],
+        "expected_source": "navigation2#6556",
+        "type": "error_diagnosis",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 199,
+        "result_count": 5,
+        "top": {
+          "record_id": "navigation2#65560",
+          "source": "navigation2#6556",
+          "section": "[Lifecycle Manager] Verify lifecycle state after change_state timeout before aborting bringup",
+          "doc_type": "issue",
+          "score": 0.666,
+          "final_score": 0.666,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "costmap parameter lock-order inversion",
+        "gold": [
+          "6461",
+          "lock-order inversion"
+        ],
+        "expected_source": "navigation2#6461",
+        "type": "error_diagnosis",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 172,
+        "result_count": 5,
+        "top": {
+          "record_id": "navigation2#64610",
+          "source": "navigation2#6461",
+          "section": "[nav2_costmap_2d] TSan reports a lock-order inversion involving costmap and parameter updates",
+          "doc_type": "issue",
+          "score": 0.6525,
+          "final_score": 0.6525,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "dynamic parameter support nav2_smoother_server",
+        "gold": [
+          "6628",
+          "nav2_smoother_server"
+        ],
+        "expected_source": "navigation2#6628",
+        "type": "config_howto",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 165,
+        "result_count": 5,
+        "top": {
+          "record_id": "navigation2#66280",
+          "source": "navigation2#6628",
+          "section": "Add dynamic parameter support for nav2_smoother_server",
+          "doc_type": "issue",
+          "score": 0.6746,
+          "final_score": 0.6746,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "Smac Planner A* lookup table recomputation",
+        "gold": [
+          "5980",
+          "lookup table"
+        ],
+        "expected_source": "navigation2#5980",
+        "type": "config_howto",
+        "expect": "answer",
+        "collection": "ros2_small_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 170,
+        "result_count": 5,
+        "top": {
+          "record_id": "navigation2#59800",
+          "source": "navigation2#5980",
+          "section": "Smac Planner is forcing A* lookup table recomputation on each parameter update",
+          "doc_type": "issue",
+          "score": 0.6659,
+          "final_score": 0.6659,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "TF_OLD_DATA error in controller_server",
+        "gold": [
+          "TF_OLD_DATA"
+        ],
+        "expected_source": null,
+        "type": "error_diagnosis",
+        "expect": "gap",
+        "collection": "ros2_small_v1",
+        "hit_rank": null,
+        "source_rank": null,
+        "elapsed_ms": 168,
+        "result_count": 4,
+        "top": {
+          "record_id": "changelogs/controller_manager.rst0",
+          "source": "changelogs/controller_manager.rst",
+          "section": "controller_manager > 4.4.0",
+          "doc_type": "changelog",
+          "score": 0.6279,
+          "final_score": 0.6279,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "今天天气怎么样",
+        "gold": [],
+        "expected_source": null,
+        "type": "unknown",
+        "expect": "unknown",
+        "collection": "ros2_small_v1",
+        "hit_rank": null,
+        "source_rank": null,
+        "elapsed_ms": 163,
+        "result_count": 5,
+        "top": {
+          "record_id": "navigation2#63160",
+          "source": "navigation2#6316",
+          "section": "Review of transform look-ups",
+          "doc_type": "issue",
+          "score": 0.4405,
+          "final_score": 0.4405,
+          "symbol_hits": 0
+        }
+      }
+    ],
+    "ros2_diag_v1": [
+      {
+        "q": "What is a ROS 2 node?",
+        "gold": [
+          "node is a participant",
+          "participant in the ROS 2 graph"
+        ],
+        "expected_source": "About-Nodes.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_diag_v1",
+        "hit_rank": 2,
+        "source_rank": 2,
+        "elapsed_ms": 160,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Concepts/Basic.rst0",
+          "source": "humble/source/Concepts/Basic.rst",
+          "section": "Basic Concepts",
+          "doc_type": "docs",
+          "score": 0.6525,
+          "final_score": 0.6525,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "How are parameters associated with nodes?",
+        "gold": [
+          "associated with individual nodes"
+        ],
+        "expected_source": "About-Parameters.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_diag_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 156,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Concepts/Basic/About-Parameters.rst1",
+          "source": "humble/source/Concepts/Basic/About-Parameters.rst",
+          "section": "Parameters > Overview",
+          "doc_type": "docs",
+          "score": 0.6512,
+          "final_score": 0.6512,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "What is a client library?",
+        "gold": [
+          "client libraries are the apis",
+          "apis that allow users to implement"
+        ],
+        "expected_source": "About-Client-Libraries.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_diag_v1",
+        "hit_rank": 2,
+        "source_rank": 2,
+        "elapsed_ms": 163,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Glossary.rst1",
+          "source": "humble/source/Glossary.rst",
+          "section": "Glossary",
+          "doc_type": "docs",
+          "score": 0.6566,
+          "final_score": 0.6566,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "What is the ROS 2 build system?",
+        "gold": [
+          "build system is what allows developers"
+        ],
+        "expected_source": "About-Build-System.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_diag_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 166,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Concepts/Advanced/About-Build-System.rst1",
+          "source": "humble/source/Concepts/Advanced/About-Build-System.rst",
+          "section": "The build system",
+          "doc_type": "docs",
+          "score": 0.6572,
+          "final_score": 0.6572,
+          "symbol_hits": 0
+        }
+      },
+      {
+        "q": "What is a ROS 2 action?",
+        "gold": [
+          "long-running remote procedure call"
+        ],
+        "expected_source": "About-Actions.rst",
+        "type": "concept",
+        "expect": "answer",
+        "collection": "ros2_diag_v1",
+        "hit_rank": 1,
+        "source_rank": 1,
+        "elapsed_ms": 167,
+        "result_count": 5,
+        "top": {
+          "record_id": "humble/source/Concepts/Basic/About-Actions.rst0",
+          "source": "humble/source/Concepts/Basic/About-Actions.rst",
+          "section": "Actions",
+          "doc_type": "docs",
+          "score": 0.6501,
+          "final_score": 0.6501,
+          "symbol_hits": 0
+        }
+      }
+    ]
+  },
+  "summary": {
+    "ros2_small_v1": {
+      "answerable": 11,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "source@1": 1.0,
+      "source@3": 1.0,
+      "source@5": 1.0,
+      "source_mrr": 1.0
+    },
+    "ros2_diag_v1": {
+      "answerable": 5,
+      "hit@1": 0.6,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.8,
+      "source@1": 0.6,
+      "source@3": 1.0,
+      "source@5": 1.0,
+      "source_mrr": 0.8
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "fetched_at": "2026-11-12T10:05:13",
+  "source": "raw.githubusercontent.com (不消耗 API 配额)",
+  "packages": [
+    {
+      "package": "rclcpp",
+      "path": "ros2/rclcpp/rolling/rclcpp/CHANGELOG.rst",
+      "chars": 138660,
+      "versions": 111,
+      "pr_refs": 1015,
+      "linked_entries": 998
+    },
+    {
+      "package": "rclpy",
+      "path": "ros2/rclpy/rolling/rclpy/CHANGELOG.rst",
+      "chars": 88591,
+      "versions": 89,
+      "pr_refs": 719,
+      "linked_entries": 712
+    },
+    {
+      "package": "rcl",
+      "path": "ros2/rcl/rolling/rcl/CHANGELOG.rst",
+      "chars": 71400,
+      "versions": 98,
+      "pr_refs": 529,
+      "linked_entries": 522
+    },
+    {
+      "package": "rcl_action",
+      "path": "ros2/rcl/rolling/rcl_action/CHANGELOG.rst",
+      "chars": 23922,
+      "versions": 96,
+      "pr_refs": 129,
+      "linked_entries": 126
+    },
+    {
+      "package": "rcl_lifecycle",
+      "path": "ros2/rcl/rolling/rcl_lifecycle/CHANGELOG.rst",
+      "chars": 17503,
+      "versions": 97,
+      "pr_refs": 78,
+      "linked_entries": 76
+    },
+    {
+      "package": "rmw",
+      "path": "ros2/rmw/rolling/rmw/CHANGELOG.rst",
+      "chars": 23859,
+      "versions": 55,
+      "pr_refs": 177,
+      "linked_entries": 177
+    },
+    {
+      "package": "rmw_implementation",
+      "path": "ros2/rmw_implementation/rolling/rmw_implementation/CHANGELOG.rst",
+      "chars": 16394,
+      "versions": 51,
+      "pr_refs": 110,
+      "linked_entries": 105
+    },
+    {
+      "package": "launch",
+      "path": "ros2/launch/rolling/launch/CHANGELOG.rst",
+      "chars": 38910,
+      "versions": 78,
+      "pr_refs": 286,
+      "linked_entries": 278
+    },
+    {
+      "package": "launch_ros",
+      "path": "ros2/launch_ros/rolling/launch_ros/CHANGELOG.rst",
+      "chars": 21927,
+      "versions": 63,
+      "pr_refs": 148,
+      "linked_entries": 138
+    },
+    {
+      "package": "launch_testing",
+      "path": "ros2/launch/rolling/launch_testing/CHANGELOG.rst",
+      "chars": 14732,
+      "versions": 78,
+      "pr_refs": 95,
+      "linked_entries": 92
+    },
+    {
+      "package": "ros2cli",
+      "path": "ros2/ros2cli/rolling/ros2cli/CHANGELOG.rst",
+      "chars": 23000,
+      "versions": 85,
+      "pr_refs": 131,
+      "linked_entries": 115
+    },
+    {
+      "package": "ros2topic",
+      "path": "ros2/ros2cli/rolling/ros2topic/CHANGELOG.rst",
+      "chars": 35845,
+      "versions": 84,
+      "pr_refs": 190,
+      "linked_entries": 175
+    },
+    {
+      "package": "ros2node",
+      "path": "ros2/ros2cli/rolling/ros2node/CHANGELOG.rst",
+      "chars": 14953,
+      "versions": 84,
+      "pr_refs": 68,
+      "linked_entries": 64
+    },
+    {
+      "package": "ros2param",
+      "path": "ros2/ros2cli/rolling/ros2param/CHANGELOG.rst",
+      "chars": 16677,
+      "versions": 85,
+      "pr_refs": 86,
+      "linked_entries": 83
+    },
+    {
+      "package": "ros2service",
+      "path": "ros2/ros2cli/rolling/ros2service/CHANGELOG.rst",
+      "chars": 17335,
+      "versions": 85,
+      "pr_refs": 81,
+      "linked_entries": 76
+    },
+    {
+      "package": "ros2action",
+      "path": "ros2/ros2cli/rolling/ros2action/CHANGELOG.rst",
+      "chars": 14272,
+      "versions": 85,
+      "pr_refs": 66,
+      "linked_entries": 64
+    },
+    {
+      "package": "ros2bag",
+      "path": "ros2/rosbag2/rolling/rosbag2/CHANGELOG.rst",
+      "chars": 62835,
+      "versions": 56,
+      "pr_refs": 54,
+      "linked_entries": 53
+    },
+    {
+      "package": "rosbag2_py",
+      "path": "ros2/rosbag2/rolling/rosbag2_py/CHANGELOG.rst",
+      "chars": 21669,
+      "versions": 56,
+      "pr_refs": 150,
+      "linked_entries": 152
+    },
+    {
+      "package": "rcl_interfaces",
+      "path": "ros2/rcl_interfaces/rolling/rcl_interfaces/CHANGELOG.rst",
+      "chars": 5627,
+      "versions": 37,
+      "pr_refs": 31,
+      "linked_entries": 30
+    },
+    {
+      "package": "ament_cmake",
+      "path": "ament/ament_cmake/rolling/ament_cmake/CHANGELOG.rst",
+      "chars": 6254,
+      "versions": 62,
+      "pr_refs": 14,
+      "linked_entries": 11
+    },
+    {
+      "package": "ament_index",
+      "path": "ament/ament_index/rolling/ament_index_cpp/CHANGELOG.rst",
+      "chars": 6824,
+      "versions": 33,
+      "pr_refs": 39,
+      "linked_entries": 38
+    },
+    {
+      "package": "tf2",
+      "path": "ros2/geometry2/rolling/tf2/CHANGELOG.rst",
+      "chars": 32962,
+      "versions": 115,
+      "pr_refs": 105,
+      "linked_entries": 90
+    },
+    {
+      "package": "tf2_ros",
+      "path": "ros2/geometry2/rolling/tf2_ros/CHANGELOG.rst",
+      "chars": 35822,
+      "versions": 115,
+      "pr_refs": 173,
+      "linked_entries": 153
+    },
+    {
+      "package": "tf2_geometry_msgs",
+      "path": "ros2/geometry2/rolling/tf2_geometry_msgs/CHANGELOG.rst",
+      "chars": 15288,
+      "versions": 115,
+      "pr_refs": 58,
+      "linked_entries": 53
+    },
+    {
+      "package": "tf2_py",
+      "path": "ros2/geometry2/rolling/tf2_py/CHANGELOG.rst",
+      "chars": 8432,
+      "versions": 106,
+      "pr_refs": 28,
+      "linked_entries": 25
+    },
+    {
+      "package": "tf2_eigen",
+      "path": "ros2/geometry2/rolling/tf2_eigen/CHANGELOG.rst",
+      "chars": 10287,
+      "versions": 91,
+      "pr_refs": 40,
+      "linked_entries": 39
+    },
+    {
+      "package": "tf2_sensor_msgs",
+      "path": "ros2/geometry2/rolling/tf2_sensor_msgs/CHANGELOG.rst",
+      "chars": 9491,
+      "versions": 94,
+      "pr_refs": 38,
+      "linked_entries": 36
+    },
+    {
+      "package": "pluginlib",
+      "path": "ros/pluginlib/rolling/pluginlib/CHANGELOG.rst",
+      "chars": 20632,
+      "versions": 72,
+      "pr_refs": 83,
+      "linked_entries": 61
+    },
+    {
+      "package": "hardware_interface",
+      "path": "ros-controls/ros2_control/master/hardware_interface/CHANGELOG.rst",
+      "chars": 56940,
+      "versions": 125,
+      "pr_refs": 347,
+      "linked_entries": 345
+    },
+    {
+      "package": "controller_interface",
+      "path": "ros-controls/ros2_control/master/controller_interface/CHANGELOG.rst",
+      "chars": 26736,
+      "versions": 125,
+      "pr_refs": 143,
+      "linked_entries": 142
+    },
+    {
+      "package": "controller_manager",
+      "path": "ros-controls/ros2_control/master/controller_manager/CHANGELOG.rst",
+      "chars": 76443,
+      "versions": 125,
+      "pr_refs": 472,
+      "linked_entries": 468
+    },
+    {
+      "package": "ros2controlcli",
+      "path": "ros-controls/ros2_control/master/ros2controlcli/CHANGELOG.rst",
+      "chars": 16580,
+      "versions": 125,
+      "pr_refs": 70,
+      "linked_entries": 70
+    },
+    {
+      "package": "joint_state_broadcaster",
+      "path": "ros-controls/ros2_controllers/master/joint_state_broadcaster/CHANGELOG.rst",
+      "chars": 20675,
+      "versions": 100,
+      "pr_refs": 94,
+      "linked_entries": 96
+    },
+    {
+      "package": "diff_drive_controller",
+      "path": "ros-controls/ros2_controllers/master/diff_drive_controller/CHANGELOG.rst",
+      "chars": 27896,
+      "versions": 100,
+      "pr_refs": 155,
+      "linked_entries": 154
+    },
+    {
+      "package": "image_transport",
+      "path": "ros-perception/image_common/rolling/image_transport/CHANGELOG.rst",
+      "chars": 17769,
+      "versions": 77,
+      "pr_refs": 77,
+      "linked_entries": 76
+    },
+    {
+      "package": "cv_bridge",
+      "path": "ros-perception/vision_opencv/rolling/cv_bridge/CHANGELOG.rst",
+      "chars": 22819,
+      "versions": 68,
+      "pr_refs": 70,
+      "linked_entries": 45
+    }
+  ],
+  "missing": [
+    "rcl_logging",
+    "class_loader",
+    "rcutils",
+    "rcpputils",
+    "pcl_ros",
+    "nav2_msgs",
+    "slam_toolbox"
+  ],
+  "failed": []
+}

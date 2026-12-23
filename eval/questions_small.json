@@ -1,0 +1,93 @@
+[
+  {
+    "q": "What is a lifecycle node?",
+    "gold": ["lifecycle node", "managed nodes"],
+    "expected_source": "Managed-Nodes.rst",
+    "type": "concept",
+    "expect": "answer"
+  },
+  {
+    "q": "How are parameters associated with nodes?",
+    "gold": ["associated with individual nodes"],
+    "expected_source": "About-Parameters.rst",
+    "type": "concept",
+    "expect": "answer"
+  },
+  {
+    "q": "What is tf2 used for?",
+    "gold": ["transform library", "coordinate frames"],
+    "expected_source": "About-Tf2.rst",
+    "type": "concept",
+    "expect": "answer"
+  },
+  {
+    "q": "controller_interface 2.15.0 remove autodeclare parameters",
+    "gold": ["2.15.0", "autodeclare"],
+    "expected_source": "controller_interface.rst",
+    "type": "version_change",
+    "expect": "answer"
+  },
+  {
+    "q": "controller_interface 6.0.0 async thread properties parameters",
+    "gold": ["6.0.0", "async thread"],
+    "expected_source": "controller_interface.rst",
+    "type": "version_change",
+    "expect": "answer"
+  },
+  {
+    "q": "MPPI controller ignores publish_optimal_trajectory parameter",
+    "gold": ["5801", "publish_optimal_trajectory"],
+    "expected_source": "navigation2#5801",
+    "type": "error_diagnosis",
+    "expect": "answer"
+  },
+  {
+    "q": "Smac Planner reverse_penalty parameter",
+    "gold": ["6075", "reverse_penalty"],
+    "expected_source": "navigation2#6075",
+    "type": "config_howto",
+    "expect": "answer"
+  },
+  {
+    "q": "Lifecycle Manager change_state timeout",
+    "gold": ["6556", "change_state timeout"],
+    "expected_source": "navigation2#6556",
+    "type": "error_diagnosis",
+    "expect": "answer"
+  },
+  {
+    "q": "costmap parameter lock-order inversion",
+    "gold": ["6461", "lock-order inversion"],
+    "expected_source": "navigation2#6461",
+    "type": "error_diagnosis",
+    "expect": "answer"
+  },
+  {
+    "q": "dynamic parameter support nav2_smoother_server",
+    "gold": ["6628", "nav2_smoother_server"],
+    "expected_source": "navigation2#6628",
+    "type": "config_howto",
+    "expect": "answer"
+  },
+  {
+    "q": "Smac Planner A* lookup table recomputation",
+    "gold": ["5980", "lookup table"],
+    "expected_source": "navigation2#5980",
+    "type": "config_howto",
+    "expect": "answer"
+  },
+  {
+    "q": "TF_OLD_DATA error in controller_server",
+    "gold": ["TF_OLD_DATA"],
+    "expected_source": null,
+    "type": "error_diagnosis",
+    "expect": "gap"
+  },
+  {
+    "q": "今天天气怎么样",
+    "gold": [],
+    "expected_source": null,
+    "type": "unknown",
+    "expect": "unknown"
+  }
+]

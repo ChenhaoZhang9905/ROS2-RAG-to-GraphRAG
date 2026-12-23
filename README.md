@@ -1,0 +1,148 @@
+# ROS2-RAG-to-GraphRAG
+
+面向 ROS 2 技术文档与报错诊断的 RAG 系统。当前已实现 **Milvus 向量检索 + 意图识别 + 问题改写**；知识图谱（GraphRAG）升级方案见 [`docs/ROS2_GraphRAG_升级规划_V1.0.md`](docs/ROS2_GraphRAG_升级规划_V1.0.md)，图谱层尚未实现。
+
+## 当前能力
+
+- **数据管线**：ROS 2 官方文档（rolling / jazzy / humble，962 个 `.rst`）、Nav2 文档（272 个 `.md`）、36 个包的 changelog（6,149 个 PR 引用）、navigation2 issue 263 条与评论 417 条。
+- **语料**：`corpus.jsonl` 27,214 条 → 跨版本去重后 `corpus_slim.jsonl` 14,268 条；主题切片 `corpus_small.jsonl` 412 条。
+- **向量检索**：BGE-M3 dense（1024 维）+ sparse 双向量，Milvus `IVF_FLAT` + `SPARSE_INVERTED_INDEX`，`WeightedRanker` 融合；支持发行版、文档类型、issue 状态过滤与符号加权（`TF_OLD_DATA`、`[controller_server]` 等）；可选 BGE-Reranker-Large 精排。
+- **查询理解**：规则意图识别（`concept_explain` / `version_change` / `error_diagnosis` / `config_howto` / `dependency_impact` / `doc_lookup` / `unknown`）+ 问题改写（`direct` / `subquery` / `backtracking`；`hyde` 仅在 LLM 路径）；报错、版本类查询强制保留原查询；查询中只出现一个发行版时自动加过滤。
+- **评测**：检索功能/过滤/问题集测试，查询理解单元与集成测试。
+- **规划**：GraphRAG 升级规划（领域本体、图谱构建流水线、图谱检索与融合、证据契约、评测、软著规划）。
+
+## 目录结构
+
+```
+ROS2_data/
+├── fetch_docs.py / fetch_nav2.py / fetch_changelogs.py / fetch_issues.py   # 数据拉取
+├── build_corpus.py / slim_corpus.py / build_small.py                      # 语料构建
+├── ingest_ros2.py / retrieve_ros2.py                                      # 入库与检索
+├── understanding/                                                         # 意图识别 + 问题改写
+│   ├── intent.py / rewriter.py / prompts.py / pipeline.py
+├── docs/ / changelogs/ / issues/                                          # 原始语料
+├── corpus.jsonl / corpus_slim.jsonl / corpus_small.jsonl                  # 统一语料
+└── README.md
+eval/
+├── test_retrieval.py / questions_small.json / results_2026-12-23.json     # 检索测试
+└── test_understanding.py                                                  # 查询理解测试
+docs/
+├── ROS2_GraphRAG_升级规划_V1.0.md
+├── ROS2_检索测试报告_2026-12-23.md
+└── 简历_ROS2技术文档检索系统.md
+models/                                                                    # 不提交，需自行下载
+```
+
+## 环境要求
+
+- Python 3.10
+- Milvus 2.4+（默认 `http://localhost:19530`，数据库 `itcast09`）
+- 内存建议 16 GB 以上；纯 CPU 可运行（BGE-M3 加载约 10–13 s）
+- 模型不随仓库提交：`models/bge-m3`、`models/bge-reranker-large`
+
+## 快速开始
+
+### 1. 安装依赖
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+> PyTorch 为 CPU 版时可使用官方 CPU wheel 源；版本以 `requirements.txt` 为准。
+
+### 2. 准备模型
+
+```bash
+huggingface-cli download BAAI/bge-m3 --local-dir models/bge-m3
+huggingface-cli download BAAI/bge-reranker-large --local-dir models/bge-reranker-large
+```
+
+也可以从已有环境复制：
+
+```bash
+mkdir -p models
+cp -r /path/to/bge-m3 models/bge-m3
+cp -r /path/to/bge-reranker-large models/bge-reranker-large
+```
+
+### 3. 启动 Milvus 并构建小库
+
+确保 Milvus 已启动（`localhost:19530`），然后：
+
+```bash
+cd ROS2_data
+python build_small.py
+python ingest_ros2.py --src corpus_small.jsonl --collection ros2_small_v1 --recreate --reset
+```
+
+小库 412 条，CPU 编码约 7–9 分钟。`corpus_slim.jsonl` 全量 14,268 条未入库；如需全量，可运行 `python ingest_ros2.py --src corpus_slim.jsonl --collection ros2_diag_v1`（按实测约 1.6 条/秒，需数小时）。
+
+### 4. 检索
+
+```bash
+cd ROS2_data
+
+# 默认：意图识别 -> 问题改写 -> 向量检索
+python retrieve_ros2.py --query "How are parameters associated with nodes?" \
+  --collection ros2_small_v1 --topk 3
+
+# 退回原始检索（基线对比）
+python retrieve_ros2.py --query "..." --collection ros2_small_v1 --no-understanding
+
+# 可选 LLM 改写（需配置 LLM_API_KEY 或 DASHSCOPE_API_KEY；未配置自动回退规则）
+python retrieve_ros2.py --query "..." --collection ros2_small_v1 --llm-rewrite
+```
+
+### 5. 运行测试
+
+```bash
+# 项目根目录
+python eval/test_retrieval.py
+python eval/test_understanding.py
+```
+
+两个脚本都会加载 BGE-M3 并连接 Milvus，只读，不写入数据。
+
+## 可选 LLM 改写
+
+不配置任何 Key 时，系统完全使用规则改写。需要 LLM 辅助（策略选择、HyDE、子查询、回溯）时设置：
+
+```bash
+LLM_API_KEY=...
+LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+LLM_MODEL=qwen-plus
+```
+
+兼容 `DASHSCOPE_API_KEY`。代码中不包含硬编码密钥。
+
+## 当前数据与集合状态
+
+| 项 | 状态 |
+| --- | --- |
+| `ros2_small_v1` | 412 条（docs 235 / changelog 149 / issue 24 / comment 4），`distros` 已修复，可直接检索 |
+| `ros2_diag_v1` | 200 条 docs 小批量验证集，**未全量入库** |
+| Milvus 数据 | 不在仓库中，需本地启动 Milvus 后自行入库 |
+| 模型 | 不在仓库中，需自行下载或复制 |
+
+## 文档
+
+- [`docs/ROS2_GraphRAG_升级规划_V1.0.md`](docs/ROS2_GraphRAG_升级规划_V1.0.md)：GraphRAG 升级规划（现状评估、本体、构建流水线、图谱检索与融合、路线图、软著规划）
+- [`docs/ROS2_检索测试报告_2026-12-23.md`](docs/ROS2_检索测试报告_2026-12-23.md)：现有集合检索测试与查询理解测试结果
+- [`ROS2_data/README.md`](ROS2_data/README.md)：数据源、语料格式、已知缺口与查询理解用法
+
+## 数据来源与许可
+
+- ROS 2 文档：`ros2/ros2_documentation`，CC-BY-4.0，使用时保留来源与署名。
+- Nav2 文档与 issue：`ros-navigation/docs.nav2.org`、`ros-navigation/navigation2`，遵循原仓库许可，保留 GitHub 链接。
+- 模型：BGE-M3、BGE-Reranker-Large，许可以各自模型仓库为准。
+- 本项目代码为自主实现；如复用第三方代码，请遵循对应许可。
+
+## 路线图
+
+1. 建立 ROS 2 专用 gold set（人工改写、跨版本、含歧义/未知）。
+2. 增加拒答/证据不足阈值，过滤目录/导航类片段。
+3. 补运行时错误码目录（如 `TF_OLD_DATA`、`TF_OLD_TIMESTAMP`）。
+4. 按规划实现图谱层（Neo4j + 证据契约 + 图谱/向量融合），不替换现有 Milvus。
+5. 软著材料整理（代码页、说明书、合规清理）。

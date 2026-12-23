@@ -1,0 +1,38 @@
+{
+  "source": "https://github.com/ros2/ros2_documentation",
+  "license": "CC-BY-4.0",
+  "fetched_at": "2026-11-10T11:22:10",
+  "distros": [
+    {
+      "distro": "rolling",
+      "files": 340,
+      "bytes": 5188747,
+      "path": "docs/rolling",
+      "chars": 5186555
+    },
+    {
+      "distro": "jazzy",
+      "files": 311,
+      "bytes": 4697738,
+      "path": "docs/jazzy",
+      "chars": 4696190
+    },
+    {
+      "distro": "humble",
+      "files": 311,
+      "bytes": 4668930,
+      "path": "docs/humble",
+      "chars": 4667380
+    },
+    {
+      "distro": "nav2",
+      "files": 272,
+      "bytes": 1687710,
+      "chars": 1687567,
+      "repo": "ros-navigation/docs.nav2.org",
+      "branch": "rolling",
+      "path": "docs/nav2"
+    }
+  ],
+  "failed": []
+}
