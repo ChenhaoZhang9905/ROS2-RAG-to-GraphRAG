@@ -1,0 +1,345 @@
+{
+  "meta": {
+    "questions": 6,
+    "topk": 5,
+    "communities_file": "C:\\ChuShun_Proj\\ROS2_data\\graphrag_c_data\\communities.json",
+    "build_stats": {
+      "nodes": 942,
+      "edges": 806,
+      "components": 213,
+      "communities_total": 229,
+      "communities_summarized": 20,
+      "modularity": 0.878
+    },
+    "community_llm": {
+      "model": "deepseek-chat",
+      "calls": 20,
+      "prompt_tokens": 18568,
+      "completion_tokens": 3513,
+      "total_tokens": 22081
+    }
+  },
+  "summary": {
+    "vector": {
+      "coverage": 2.67,
+      "correctness": 4.33,
+      "faithfulness": 4.83,
+      "avg_ms": 3109.8
+    },
+    "hybrid": {
+      "coverage": 2.67,
+      "correctness": 4.33,
+      "faithfulness": 5.0,
+      "avg_ms": 2694.3
+    },
+    "c_global": {
+      "coverage": 3.33,
+      "correctness": 4.17,
+      "faithfulness": 4.83,
+      "avg_ms": 2637.3
+    }
+  },
+  "llm": {
+    "model": "deepseek-chat",
+    "calls": 36,
+    "prompt_tokens": 41858,
+    "completion_tokens": 7767,
+    "total_tokens": 49625
+  },
+  "rows": [
+    {
+      "id": "G1",
+      "q": "总结这份语料中 ROS 2 参数处理的主要主题。",
+      "expected": [
+        "参数与节点关联",
+        "参数声明/类型/回调",
+        "ros2 param get/set/list",
+        "YAML/params file",
+        "parameter_blackboard"
+      ],
+      "selected_communities": [
+        "C10",
+        "C08",
+        "C05",
+        "C06",
+        "C07",
+        "C01"
+      ],
+      "latency_ms": {
+        "vector": 4831,
+        "hybrid": 2964,
+        "c_global": 4069
+      },
+      "answers": {
+        "vector": "根据检索片段，这份语料中 ROS 2 参数处理的主要主题可归纳如下：\n\n1. **参数与节点绑定**：ROS 2 中的参数与单个节点关联，用于在启动时（及运行时）配置节点而无需修改代码；参数的生命周期与节点生命周期绑定（节点可实现某种持久化以在重启后重新加载值）[docs:humble:3af21f7e5b63a68b]。与 ROS 1 中参数关联于中心服务器不同，ROS 2 参数按节点关联，并可通过 ROS 服务在运行时配置 [docs:humble:e4ff8ea063998e92]。\n\n2. **参数的寻址与结构**：参数通过节点名、节点命名空间、参数名和参数命名空间来寻址，其中提供参数命名空间是可选的；每个参数由键（字符串）、值和描述符组成 [docs:humble:3af21f7e5b63a68b]。\n\n3. **基于服务的参数操作与命令行工具**：ROS 2 参数可通过一组服务进行获取、设置、列出和描述；`ros2 param` 命令行工具是这些服务调用的封装，便于从命令行操作参数 [docs:humble:9d6c8b5f03bb3ec6]。\n\n4. **参数的 QoS 特性**：ROS 2 参数基于服务，因此具有类似的服务 QoS 配置，区别在于参数使用更大的队列深度，以避免请求丢失（例如参数客户端无法到达参数服务端时）[docs:humble:d024463b60531f22]。\n\n5. **从 ROS 1 迁移**：迁移文档专门讨论了参数从 ROS 1 中心服务器模式到 ROS 2 按节点关联、运行时可通过服务配置模式的差异 [docs:humble:e4ff8ea063998e92]。\n\n此外，早期 alpha2 发布说明中提到 Windows 与 Linux/OSX 在服务与参数方面达到功能对等 [docs:humble:e11d03709fed5e30]，但这属于发布范围说明，而非参数处理机制本身。",
+        "hybrid": "根据检索片段，这份语料中与 ROS 2 参数处理相关的内容主要来自两个文档，可归纳为以下主题：\n\n1. **参数的基本概念**（[docs:humble:3af21f7e5b63a68b]）\n   - 参数与单个节点关联，用于在启动时（及运行时）配置节点而无需修改代码。\n   - 参数的生命周期与节点生命周期绑定（节点可实现某种持久化以在重启后重新加载值）。\n   - 参数通过节点名、节点命名空间、参数名和参数命名空间来寻址，参数命名空间是可选的。\n   - 每个参数由键、值和描述符组成；键是字符串，值可为 bool、int64、float6… 等类型（片段在此处截断）。\n\n2. **参数的服务接口与命令行工具**（[docs:humble:9d6c8b5f03bb3ec6]）\n   - ROS 2 中的参数可通过一组服务进行获取（get）、设置（set）、列出（list）和描述（describe）。\n   - `ros2 param` 命令行工具是这些服务调用的封装，便于从命令行操作参数。\n\n需要说明的是，检索片段中其余内容（[docs:humble:bd83b96e4089082b]、[docs:humble:4f9c75a52957ac73]、[docs:humble:9026c1a3685dc3e2]）讨论的是 ament_cmake 中查询 ament 索引的资源（resource）相关函数，其中的“parameter”指 CMake 函数的输出参数，与 ROS 2 节点参数无关，因此未纳入上述主题总结。此外，片段对参数值类型的列举被截断，无法给出完整类型列表。",
+        "c_global": "根据这份社区摘要，ROS 2 参数处理的主要主题可归纳为以下几类：\n\n**1. 参数声明、设置与删除的基本操作**\n参数声明、设置与删除是多个社区的核心内容。例如 [C10] 围绕参数声明、设置与删除展开，涉及 `ros2 param set`、`ros2 param delete` 等工具与参数操作的关系；[C08] 中 `ros2 param set/get/list` 属于 `ros2 param` 系列工具。\n\n**2. 参数相关工具与客户端库**\n`ros2 param` 系列工具在 [C08] 中与参数管理直接关联，并涉及 `rclpy`、`demo_nodes_cpp` 等客户端库与节点包；[C05] 也涉及 `launch_ros` 等实体。\n\n**3. 参数类型与描述符机制**\n[C05] 涉及 `Parameter`、`ParameterDescriptor`、`ParameterEventHandler`、`node.declare_parameter` 等参数机制实体，并提到 `node tag` 关联 global parameter concept，以及 ROS 1 与 ROS 2、`rospy.get_param` 的关联。\n\n**4. 参数事件与动态参数**\n[C08] 中 `parameter_event` 属于 `demo_nodes_cpp` 并关联参数 `foo`；[C10] 提及 `Dynamic parameters` 与除零概念相关。\n\n**5. 参数配置文件与通配符**\n[C10] 提及 `demo_params.yaml` 中的 `ros__parameters` 和 `wildcard_full`。\n\n**6. 参数与生命周期节点的结合**\n多个社区将参数机制与生命周期节点关联：[C05] 中 `LifecycleNode` 与 `Node`、`SetParameter`、`ParameterEventHandler` 等相关联；[C08] 涉及生命周期节点与 `lifecycle_py`；[C06] 中 `lifecycle node` 关联 `TypeDescriptionsInterface`、`GetTypeDescription` 服务。\n\n**7. 参数在控制器与硬件接口配置中的应用**\n[C01] 中 `enforce_command_limits` 参数与 `controller_manager` 关联；[C06] 中 `NodeOptions` 与 `use_global_arguments` 参数相关；[C07] 中 `open_loop` 作为 `diff_drive_controller` 的参数，且 `generate_parameter_library` 依赖该包。\n\n**8. 节点拥有参数的关系**\n[C10] 明确列出节点拥有 `a_string`、`an_int`、`a_float`、`my_string`、`my_int_array` 等参数的关系。\n\n需要说明的是，以上归纳仅基于各社区摘要中显式提及的实体与关系；摘要未提供参数处理机制的实现细节或更完整的主题分类，因此无法进一步展开。"
+      },
+      "scores": {
+        "vector": {
+          "coverage": 3,
+          "correctness": 5,
+          "faithfulness": 5,
+          "reason": "回答准确覆盖了参数与节点关联、寻址结构、ros2 param 命令行工具及 QoS 等主题，且引用合理、无编造；但未覆盖 expected points 中的参数声明/类型/回调、YAML/params file 和 parameter_blackboard，覆盖度不足。"
+        },
+        "hybrid": {
+          "coverage": 3,
+          "correctness": 5,
+          "faithfulness": 5,
+          "reason": "准确覆盖了参数与节点关联、参数服务接口及 ros2 param 工具，并正确排除了无关的 ament 片段；但未覆盖参数声明/类型/回调、YAML/params file 和 parameter_blackboard 等预期主题。"
+        },
+        "c_global": {
+          "coverage": 5,
+          "correctness": 5,
+          "faithfulness": 5,
+          "reason": "回答完整覆盖了参数与节点关联、声明/类型/回调、ros2 param get/set/list、YAML/params file 和 parameter_blackboard 等要点，事实与上下文一致，引用合理且未编造。"
+        }
+      }
+    },
+    {
+      "id": "G2",
+      "q": "Nav2 的 issue 中反复出现哪些生命周期相关问题？",
+      "expected": [
+        "change_state 超时/重试",
+        "生命周期管理器死锁",
+        "崩溃/段错误",
+        "数据竞争/UAF",
+        "关闭/启动阶段问题"
+      ],
+      "selected_communities": [
+        "C14",
+        "C04",
+        "C01",
+        "C05",
+        "C06",
+        "C08"
+      ],
+      "latency_ms": {
+        "vector": 2640,
+        "hybrid": 2784,
+        "c_global": 2094
+      },
+      "answers": {
+        "vector": "根据检索片段，Nav2 issue 中反复出现的生命周期相关问题主要集中在 `nav2_lifecycle_manager` 上，可归纳为以下几类：\n\n1. **生命周期管理器无限等待崩溃节点**：`nav2_lifecycle_manager` 可能在节点崩溃后无限期等待其响应 [issue:nav2:6565]。\n\n2. **数据竞争（TSan 报告）**：`managed_nodes_state_` 在 `CreateDiagnostic()` 与 `setState()` 之间存在数据竞争 [issue:nav2:6458]。\n\n3. **组合节点关闭时段错误**：将 `nav2_lifecycle_manager` 作为组件放入容器时，容器在关闭时发生段错误（Jazzy 1.3.13）[issue:nav2:6690]。\n\n4. **预关闭与初始化定时器竞争**：`LifecycleManager` 的 pre-shutdown 可能与初始化定时器竞争，导致 `node_map_` 出现 UAF/数据竞争 [issue:nav2:6489]。\n\n此外，[issue:nav2:6461] 报告的是 `nav2_costmap_2d` 中涉及 costmap 与参数更新的锁顺序反转（可能死锁），属于并发/锁相关问题，但并非直接的生命周期管理问题。\n\n需要说明的是，以上仅基于所给片段；片段中未提供这些问题的修复状态或更多细节。",
+        "hybrid": "根据检索片段，Nav2 issue 中反复出现的生命周期相关问题主要集中在 `nav2_lifecycle_manager` 上，可归纳为以下几类：\n\n1. **生命周期管理器无限等待崩溃节点响应**：`nav2_lifecycle_manager` 可能在节点崩溃后无限期等待其响应 [issue:nav2:6565]。\n\n2. **数据竞争（TSan 报告）**：`managed_nodes_state_` 在 `CreateDiagnostic()` 与 `setState()` 之间存在数据竞争 [issue:nav2:6458]。\n\n3. **组合节点关闭时段错误**：将 `nav2_lifecycle_manager` 作为组件放入容器时，容器在关闭时发生段错误（Jazzy 1.3.13）[issue:nav2:6690]。\n\n4. **预关闭与初始化定时器竞争**：`LifecycleManager` 的 pre-shutdown 可能与初始化定时器竞争，导致 `node_map_` 出现 UAF/数据竞争 [issue:nav2:6489]。\n\n此外，[issue:nav2:6461] 报告的是 `nav2_costmap_2d` 中涉及 costmap 与参数更新的锁顺序反转（可能死锁），属于并发/锁相关问题，但并非直接的生命周期管理问题。\n\n综上，反复出现的生命周期相关问题主要是：**崩溃节点导致无限等待、状态数据竞争、组件化关闭段错误、以及关闭阶段与初始化定时器的竞争**。片段中未提供更多其他生命周期相关 issue 的信息。",
+        "c_global": "根据社区摘要，Nav2 的 issue 中反复出现的生命周期相关问题主要集中在 **nav2_lifecycle_manager（Lifecycle Manager 节点）** 上 [C14]：\n\n1. **change_state 超时与服务超时**：Lifecycle Manager 在调用 change_state 时出现超时，以及服务调用超时问题 [C14]。\n2. **节点崩溃后无限等待**：当被管理的节点崩溃后，Lifecycle Manager 会无限期等待其响应（wait indefinitely for a crashed node response）[C14]。\n3. **关闭时段错误**：记录了关闭过程中出现 segfault on shutdown 的症状 [C14]。\n\n相关议题包括 nav2:6556 与 nav2:6041，涉及的关键参数有 service_timeout、transition_retry_count 和 transition_retry_delay [C14]。\n\n需要说明的是，其他社区摘要（如 [C04]、[C05]、[C06]、[C08]）虽涉及 ROS 2 生命周期节点、LifecycleNode、lifecycle_py 等概念，但并未具体描述 Nav2 issue 中的生命周期问题；[C01] 涉及 controller_manager 的硬件生命周期管理，也不属于 Nav2 范畴。因此，关于 Nav2 issue 中反复出现的生命周期问题，摘要中可依据的信息仅来自 [C14]。"
+      },
+      "scores": {
+        "vector": {
+          "coverage": 4,
+          "correctness": 5,
+          "faithfulness": 5,
+          "reason": "覆盖了崩溃节点无限等待、数据竞争、关闭段错误、UAF/竞争等主要点，并正确区分 costmap 锁顺序问题；但未明确覆盖 change_state 超时/重试和生命周期管理器死锁，覆盖略不完整。"
+        },
+        "hybrid": {
+          "coverage": 3,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "覆盖了崩溃节点无限等待、数据竞争、关闭段错误、关闭阶段竞争等要点，但未明确提及 change_state 超时/重试和生命周期管理器死锁；对 6461 的区分合理，整体忠实于上下文。"
+        },
+        "c_global": {
+          "coverage": 3,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "回答准确覆盖了 change_state 超时/重试、崩溃后无限等待和关闭时段错误，且严格依据 C14，未编造；但未提及生命周期管理器死锁、数据竞争/UAF 及启动阶段问题，覆盖不完整。"
+        }
+      }
+    },
+    {
+      "id": "G3",
+      "q": "controller_interface 和 controller_manager 的 changelog 主要涉及哪些变更主题？",
+      "expected": [
+        "生命周期管理",
+        "参数声明/覆盖",
+        "异步控制器",
+        "spawner/参数文件",
+        "硬件接口"
+      ],
+      "selected_communities": [
+        "C01",
+        "C06",
+        "C02",
+        "C04",
+        "C05",
+        "C07"
+      ],
+      "latency_ms": {
+        "vector": 2132,
+        "hybrid": 2238,
+        "c_global": 2170
+      },
+      "answers": {
+        "vector": "根据检索片段，controller_manager 的 changelog 涉及的变更主题包括：\n\n- **控制器参数加载问题修复**：4.4.0 版本修复了不同情况下的控制器参数加载问题 [changelog:controller_manager:4.4.0:27]。\n- **控制器接口与参数**：2.5.0 版本为控制器接口添加自定义 `configure` 以获取 `update_rate` 参数 [changelog:controller_manager:2.5.0:34]；同一版本还增加了默认激活所有控制器的行为，并补充了 CM 参数说明 [changelog:controller_manager:2.5.0:35]。\n- **过载（overrun）行为处理**：5.7.0 版本添加了用于处理 overrun 行为及打印输出的参数 [changelog:controller_manager:5.7.0:13]。\n- **资源管理器 API 变更**：2.2.0 版本包含面向硬件生命周期的 Resource Manager API 变更，并标记为 API/ABI 破坏性变更 [changelog:controller_manager:2.2.0:18]。\n\n关于 **controller_interface** 的 changelog，检索片段中没有提供任何相关条目，因此无法说明其变更主题。",
+        "hybrid": "根据检索片段，两个包的 changelog 涉及的主题如下：\n\n**controller_manager**\n- 控制器参数加载问题的修复（不同场景下）：4.4.0 版本 \"Fix controller parameter loading issue in different cases\" [changelog:controller_manager:4.4.0:27]\n- 为控制器接口添加自定义 `configure` 以获取 `update_rate` 参数：2.5.0 版本 [changelog:controller_manager:2.5.0:34]\n- 新增默认激活所有控制器的行为，并补充 CM 参数说明：2.5.0 版本 [changelog:controller_manager:2.5.0:35]\n\n**controller_interface**\n- 修复实时循环中 `lifecycle_state` 的阻塞调用：6.2.0 版本 [changelog:controller_interface:6.2.0:0]\n- 通过参数设置异步线程属性：6.0.0 版本 [changelog:controller_interface:6.0.0:0]\n\n总体来看，变更主题集中在参数加载/配置、实时性相关的阻塞调用修复、异步线程属性配置，以及控制器激活默认行为等方面。以上仅基于所列片段，未覆盖的版本变更信息无法从片段中得知。",
+        "c_global": "根据社区摘要，与 controller_interface 和 controller_manager 的 changelog 相关的变更主题主要有：\n\n**controller_manager 方面**（[C01]）：\n- 硬件生命周期管理（hardware lifecycle management）\n- 异步控制器（Async Controllers）\n- 参数配置，特别是 `enforce_command_limits` 参数与 controller_manager 的关联\n- 涉及 Resource Manager、lifecycle_msgs/State 等实体\n\n**controller_interface 方面**（[C06]）：\n- 与多个版本（0.1.0、0.5.0、0.8.0、2.0.0、3.11.0）及 PR（#276、#382、#504、#575）相关的变更\n- 生命周期节点（lifecycle node）相关，包括 TypeDescriptionsInterface、GetTypeDescription 服务\n- `NodeOptions` 与 `use_global_arguments` 参数相关\n- hardware interface 对 controller_interface 的依赖\n\n**说明**：摘要中并未直接给出这两个包 changelog 的完整条目列表，以上主题是从 [C01] 和 [C06] 两个社区摘要中提取的关联实体与关系归纳而来；若需逐条 changelog 内容，当前摘要信息不足。"
+      },
+      "scores": {
+        "vector": {
+          "coverage": 3,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "回答准确覆盖了参数加载、参数声明/说明、overrun 参数和硬件生命周期 API 等上下文要点，并正确指出缺少 controller_interface 条目；但未覆盖“异步控制器”和“spawner/参数文件”等 expected points，且“生命周期管理”仅以硬件生命周期 API 间接体现。"
+        },
+        "hybrid": {
+          "coverage": 3,
+          "correctness": 5,
+          "faithfulness": 5,
+          "reason": "回答准确覆盖了参数声明/覆盖、异步控制器、生命周期相关（lifecycle_state 阻塞修复）等要点，且引用合理、未编造；但未涉及 spawner/参数文件和硬件接口主题，覆盖不完整。"
+        },
+        "c_global": {
+          "coverage": 4,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "覆盖了生命周期管理、异步控制器、参数配置和硬件接口等主要主题，并合理说明摘要信息有限；但未明确提及 spawner/参数文件，且部分内容为实体归纳而非直接 changelog 主题。"
+        }
+      }
+    },
+    {
+      "id": "G4",
+      "q": "tf2 的用途是什么？它的 changelog/issue 中出现了哪些问题？",
+      "expected": [
+        "坐标变换库",
+        "tf2_ros/geometry2",
+        "waitForTransform/Buffer",
+        "内存泄漏/竞争",
+        "头文件/依赖/文档"
+      ],
+      "selected_communities": [
+        "C02",
+        "C12",
+        "C19",
+        "C03",
+        "C04",
+        "C09"
+      ],
+      "latency_ms": {
+        "vector": 2486,
+        "hybrid": 2262,
+        "c_global": 2978
+      },
+      "answers": {
+        "vector": "**tf2 的用途**\n\ntf2 是变换库（transform library），用于让用户随时间跟踪多个坐标系。它以树状结构维护坐标系之间的关系，并在时间上缓存这些关系，使用户能够在任意期望的时间点，在任意两个坐标系之间变换点、向量等 [docs:humble:24e08e91eac463a3]。\n\n**changelog 中出现的问题**\n\n检索片段中仅涉及 tf2 0.4.4（2013-07-09）的 changelog，其中记录的问题均为 OS X 平台相关：\n- 修复 OS X 上的链接错误（linkedit errors）[changelog:tf2:0.4.4:41]\n- 修复 OS X 上的编译器警告 [changelog:tf2:0.4.4:40]\n- 修复 OS X 上的一个警告，并整体上更安全 [changelog:tf2:0.4.4:39]\n\n此外，tf2 0.35.0（2023-12-26）的 changelog 记录了一条文档更新（#638）[changelog:tf2:0.35.0:16]，这属于文档变更而非问题修复。\n\n**信息不足说明**：检索片段中没有出现 tf2 的 issue 记录，因此无法根据这些片段回答 issue 中出现了哪些问题。",
+        "hybrid": "根据检索片段：\n\n**tf2 的用途**：tf2 是变换库（transform library），让用户能够随时间跟踪多个坐标系；它以树结构在时间上缓冲维护坐标系之间的关系，并允许用户在任意期望的时间点，在任意两个坐标系之间变换点、向量等 [docs:humble:24e08e91eac463a3]。\n\n**changelog 中出现的问题**：在 tf2 0.4.4（2013-07-09）的 changelog 中记录了以下问题修复：\n- 修复 OS X 上的链接编辑错误（linkedit errors）[changelog:tf2:0.4.4:41]\n- 修复 OS X 上的编译器警告 [changelog:tf2:0.4.4:40]\n- 修复 OS X 上的一个警告，并整体上更安全 [changelog:tf2:0.4.4:39]\n\n此外，tf2 0.35.0（2023-12-26）的 changelog 提到更新了 tf2 文档（#638）[changelog:tf2:0.35.0:16]，但这属于文档更新，并非问题修复。\n\n**说明**：检索片段中未包含 tf2 的 issue 列表信息，因此无法回答 issue 中出现了哪些问题。",
+        "c_global": "根据社区摘要，关于 tf2 的用途和问题可以整理如下：\n\n**tf2 的用途**\n摘要中与 tf2 直接相关的信息主要是坐标变换相关概念：[C02] 提到 tf2 涉及“坐标变换相关概念”，并与 `canTransform`、`coordinate frames` 等概念关联；[C12] 提到 tf2 cache 影响 `BufferCore::walkToTopParent`，以及 `tf2_eigen`、Twist 插值、twist transformation 等。也就是说，摘要显示 tf2 与坐标变换、坐标系（coordinate frames）、变换查询（canTransform）以及缓存/插值等机制相关。但摘要没有给出 tf2 用途的完整定义性描述，因此只能说明到这一程度。\n\n**changelog/issue 中出现的问题**\n- [C02]：涉及多个 Issue 和 Pull Request，关键实体包括 `#871`、`#779`、`ABBA deadlock`、`TF2Error`，并提到“错误症状”。其中 `ABBA deadlock` 是摘要中明确出现的死锁类问题。\n- [C12]：提到 tf2 cache 影响 `BufferCore::walkToTopParent`，`tf2_eigen` 影响 `clang build warnings`（clang 构建警告），以及多个 PullRequest 与 C++17 等相关。\n- [C19]：tf2 0.42.2 的变更记录涉及 `TransformStorage`、`frame_id_`、`child_frame_id_`、`UINT32_MAX`，并与 PullRequest `#783` 相关。\n\n**说明**：摘要只给出了上述实体和关联关系，没有展开每个 issue/PR 的具体问题描述或修复内容，因此无法进一步说明这些问题的详细症状或解决方案。"
+      },
+      "scores": {
+        "vector": {
+          "coverage": 2,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "正确说明了 tf2 是坐标变换库并准确引用上下文中的 OS X 修复与文档更新，且诚实指出无 issue 记录；但未覆盖 tf2_ros/geometry2、waitForTransform/Buffer、内存泄漏/竞争、头文件/依赖等 expected points，覆盖度不足。"
+        },
+        "hybrid": {
+          "coverage": 2,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "正确说明了 tf2 是坐标变换库，并准确列出上下文中的 changelog 修复项；但未覆盖 tf2_ros/geometry2、waitForTransform/Buffer、内存泄漏/竞争、头文件/依赖等 expected points，且未提供 issue 信息（上下文确实缺失，回答已说明）。"
+        },
+        "c_global": {
+          "coverage": 3,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "覆盖了坐标变换用途及部分 issue/PR 问题，但未明确提及 tf2_ros/geometry2、waitForTransform/Buffer、内存泄漏/竞争、头文件/依赖/文档等要点；回答基本准确且严格依据上下文，未编造。"
+        }
+      }
+    },
+    {
+      "id": "G5",
+      "q": "文档如何描述通过命令行和 YAML 配置参数？",
+      "expected": [
+        "ros2 param get/set/list",
+        "--ros-args -p",
+        "params file/YAML",
+        "通配符/节点名",
+        "qos_overrides"
+      ],
+      "selected_communities": [
+        "C10",
+        "C08",
+        "C07",
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "latency_ms": {
+        "vector": 3595,
+        "hybrid": 3014,
+        "c_global": 1970
+      },
+      "answers": {
+        "vector": "根据检索片段，文档对命令行和 YAML 配置参数的描述如下：\n\n**命令行配置参数（ros2 param set）**\n- `ros2 param set` 命令用于设置特定节点上特定参数的值；对大多数参数而言，新值的类型必须与现有类型相同 [docs:humble:648f4180cd7c20c4]。\n- 命令行传入的值采用 YAML 格式，因此可以使用任意 YAML 表达式；但这也意味着某些表达式会被以与预期不同的方式解释。例如，若节点 `my_node` 上的 `my_string` 参数是字符串类型，直接写 `off` 之类的值不会按预期工作 [docs:humble:648f4180cd7c20c4]。\n- 对于这类情况，可以用 YAML 显式指定类型，例如 `$ ros param set /my_node my_string '!!str off'` [docs:humble:f305f2c86cc11382]。\n- YAML 支持异构列表（如同时含字符串、布尔和整数），但 ROS 2 参数不支持异构列表，因此任何包含多种类型的 YAML 列表都会被解释为字符串。例如，若 `my_int_array` 是整数数组类型，`'[foo,off,1]'` 不会生效；而字符串类型参数使用同样的值则可以工作 [docs:humble:f305f2c86cc11382]。\n\n**YAML 参数文件**\n- ROS 1 和 ROS 2 都用 YAML 编写参数文件；ROS 2 的主要区别是必须用节点名来定位参数 [docs:humble:0dfe9897ddd65c3c]。\n- 除完全限定节点名外，还使用键 `ros__parameters` 来标示该节点参数的开始 [docs:humble:0dfe9897ddd65c3c]。\n\n**补充说明**：检索片段还提到，在 launch 文件示例中可以通过 args 在启动节点时设置该节点的参数 [docs:humble:6590d657f655a832]，但片段未给出具体的命令行或 YAML 配置细节。关于 YAML 参数文件的完整示例内容在片段中被截断，因此无法据此说明更多细节。",
+        "hybrid": "根据检索片段，文档对命令行和 YAML 配置参数的描述如下：\n\n**命令行配置参数**：文档介绍了 `ros2 param` 命令行工具，其中 `ros2 param set` 命令用于在特定节点上设置某个参数的值，例如 `$ ros2 param set /my_node use_sim_time false`。对于大多数参数，新值的类型必须与现有类型相同。命令行传入的值采用 YAML 格式，因此可以使用任意 YAML 表达式，但这也意味着某些表达式会被以与预期不同的方式解释（例如字符串类型参数可能无法按预期设置）[docs:humble:648f4180cd7c20c4]。\n\n**YAML 配置参数**：文档说明 ROS 1 和 ROS 2 都使用 YAML 编写参数文件，主要区别在于 ROS 2 中必须使用节点名来定位参数；除完全限定节点名外，还使用键 `ros__parameters` 来标识节点参数的开始。示例中展示了 `/lidar_ns/lidar_node_name`、`imu` 等节点下的 `ros__parameters` 结构，并指出可使用通配符 `/**` 表示参数应设置到任意命名空间中的任意节点（如 `debug: true`）[docs:humble:0dfe9897ddd65c3c][docs:humble:3916e0ffec88505e]。\n\n此外，文档还提到 YAML 也可用于编写 launch 文件，其中可包含设置节点参数等操作 [docs:humble:6590d657f655a832]。\n\n需要说明的是，检索片段中关于命令行设置参数的内容在示例处被截断，因此无法提供该部分更完整的细节。",
+        "c_global": "根据社区摘要，关于通过命令行和 YAML 配置参数的描述如下：\n\n**命令行配置参数**：摘要显示 `ros2 param` 系列工具与参数操作相关，其中 `ros2 param set/get/list` 属于 `ros2 param` [C08]；[C10] 也提到 `ros2 run`、`ros param set`、`ros2 param delete` 等工具与参数操作相关，并涉及 `my_node`、`parameter_blackboard`、`start_sync_slam_toolbox_node` 等节点及其参数（如 `a_string`、`an_int`、`a_float`、`my_string`、`my_int_array`）[C10]。\n\n**YAML 配置参数**：[C10] 提及 `demo_params.yaml`，其中涉及 `ros__parameters` 和 `wildcard_full`，并与动态参数（Dynamic parameters）概念相关 [C10]。\n\n**说明**：摘要仅给出了上述实体与关联关系，未提供命令行或 YAML 配置参数的具体语法、步骤或示例细节，因此无法据此进一步描述配置方法的具体内容。"
+      },
+      "scores": {
+        "vector": {
+          "coverage": 2,
+          "correctness": 4,
+          "faithfulness": 4,
+          "reason": "覆盖了 ros2 param set 与 YAML 参数文件（节点名、ros__parameters），但缺少 ros2 param get/list、--ros-args -p、通配符/节点名匹配及 qos_overrides 等要点；内容基本准确且引用合理，未编造。"
+        },
+        "hybrid": {
+          "coverage": 3,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "覆盖了 ros2 param set、YAML 参数文件、节点名与 ros__parameters、通配符 /** 等要点，但未提及 ros2 param get/list、--ros-args -p 和 qos_overrides，覆盖不完整；内容与上下文一致，引用合理，无编造。"
+        },
+        "c_global": {
+          "coverage": 3,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "覆盖了 ros2 param get/set/list、YAML 的 ros__parameters 与通配符 wildcard_full，并正确指出上下文缺少 --ros-args -p、qos_overrides 及具体语法；未编造内容，但覆盖不完整。"
+        }
+      }
+    },
+    {
+      "id": "G6",
+      "q": "Nav2 issue 中常见的故障症状和受影响包有哪些？",
+      "expected": [
+        "AMCL 死锁",
+        "lifecycle_manager 超时/崩溃",
+        "costmap 数据竞争/锁顺序",
+        "nav2_util 高 CPU",
+        "MPPI 参数被忽略"
+      ],
+      "selected_communities": [
+        "C14",
+        "C02",
+        "C04",
+        "C15",
+        "C03",
+        "C13"
+      ],
+      "latency_ms": {
+        "vector": 2975,
+        "hybrid": 2904,
+        "c_global": 2543
+      },
+      "answers": {
+        "vector": "根据检索片段，Nav2 issue 中常见的故障症状和受影响包如下：\n\n**故障症状**\n\n1. **锁顺序反转（lock-order inversion），可能导致死锁**：ThreadSanitizer 报告 costmap 配置、地图更新和动态参数路径中存在锁顺序反转，可能引发死锁 [issue:nav2:6461]。\n2. **数据竞争（data race）**：ThreadSanitizer 报告 `managed_nodes_state_` 在 `CreateDiagnostic()` 与 `setState()` 之间存在数据竞争 [issue:nav2:6458]。\n3. **数据竞争（data race）**：ThreadSanitizer 报告滚动 `Costmap2D::updateOrigin()` 与 `FeasiblePathHandler::transformLocalPlan()` 之间存在数据竞争 [issue:nav2:6478]。\n4. **组件容器在关闭时段错误（segfault）**：组合式（composed）`nav2_lifecycle_manager` 会导致组件容器在 shutdown 时发生段错误 [issue:nav2:6690]。\n5. **生命周期管理器无限等待**：生命周期管理器可能无限期等待已崩溃节点的响应 [issue:nav2:6565]。\n\n**受影响包**\n\n- `nav2_costmap_2d`：锁顺序反转问题 [issue:nav2:6461]。\n- `nav2_lifecycle_manager`：数据竞争 [issue:nav2:6458]、关闭时段错误 [issue:nav2:6690]、无限等待崩溃节点响应 [issue:nav2:6565]。\n- `nav2_controller`：数据竞争 [issue:nav2:6478]。\n\n**补充说明**：上述问题多出现在 ROS 2 Lyrical 或 Jazzy 版本、`rmw_fastrtps_cpp` DDS 实现下，且多数通过 ThreadSanitizer 构建复现 [issue:nav2:6461][issue:nav2:6458][issue:nav2:6478]。片段中未提供更多其他故障症状或受影响包的信息。",
+        "hybrid": "根据检索片段，Nav2 issue 中常见的故障症状和受影响包如下：\n\n**故障症状**\n\n1. **锁顺序反转（lock-order inversion），可能导致死锁**：ThreadSanitizer 报告在 costmap 配置、地图更新和动态参数路径中存在锁顺序反转，可能引发死锁 [issue:nav2:6461]。\n2. **数据竞争（data race）**：\n   - `managed_nodes_state_` 在 `CreateDiagnostic()` 与 `setState()` 之间存在数据竞争 [issue:nav2:6458]。\n   - 滚动 `Costmap2D::updateOrigin()` 与 `FeasiblePathHandler::transformLocalPlan()` 之间存在数据竞争 [issue:nav2:6478]。\n3. **组件容器在关闭时段错误（segfault）**：组合式（composed）`nav2_lifecycle_manager` 会导致组件容器在 shutdown 时发生段错误 [issue:nav2:6690]。\n4. **生命周期管理器无限等待**：当被管理的节点崩溃时，lifecycle manager 可能无限期等待其响应 [issue:nav2:6565]。\n\n**受影响包**\n\n- `nav2_costmap_2d` [issue:nav2:6461]\n- `nav2_lifecycle_manager` [issue:nav2:6458]、[issue:nav2:6690]、[issue:nav2:6565]\n- `nav2_controller` [issue:nav2:6478]\n\n**补充说明**：上述片段中多数问题是在使用 ThreadSanitizer 从源码构建 Navigation2 时报告的（涉及 ROS 2 Lyrical 或 Jazzy 版本、`rmw_fastrtps_cpp`）[issue:nav2:6461][issue:nav2:6458][issue:nav2:6478]。片段未提供这些故障的完整复现步骤或修复方案，如需进一步信息请参考对应 issue 原文。",
+        "c_global": "根据社区摘要，Nav2 issue 中常见的故障症状和受影响包可归纳如下：\n\n**故障症状**\n- 生命周期管理相关：`change_state` 超时、服务超时、节点崩溃后无限等待（wait indefinitely for a crashed node response）、关闭时段错误（segfault on shutdown）[C14]。\n- 数据竞争相关：data race 问题，涉及 TSan 检测 [C15]。\n- 崩溃与异常：Velocity Smoother 与崩溃和异常相关 [C04]。\n\n**受影响包**\n- `nav2_lifecycle_manager`（Lifecycle Manager 节点）[C14]。\n- `nav2_controller`（涉及 `managed_nodes_state_`、`CreateDiagnostic()`、`setState()`、`Costmap2D::updateOrigin()`、`FeasiblePathHandler::transformLocalPlan()` 等）[C15]。\n- Navigation2 整体（Velocity Smoother 属于 Navigation2）[C04]。\n\n**相关 Issue 编号**：nav2:6556、nav2:6041 [C14]；nav2:6458、nav2:6450 [C15]。\n\n需要说明的是，摘要中与 Nav2 直接相关的故障信息主要集中在上述生命周期管理、数据竞争和 Velocity Smoother 崩溃几类；其他社区（如 tf2、RViz、tf2_ros）虽涉及故障症状，但摘要未明确将其归为 Nav2 issue，故未纳入。"
+      },
+      "scores": {
+        "vector": {
+          "coverage": 2,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "回答准确覆盖了上下文中的 costmap 锁顺序反转、lifecycle_manager 数据竞争/崩溃/无限等待、controller 数据竞争等，但未覆盖 expected points 中的 AMCL 死锁、nav2_util 高 CPU、MPPI 参数被忽略，且未明确提及 lifecycle_manager 超时症状。"
+        },
+        "hybrid": {
+          "coverage": 2,
+          "correctness": 4,
+          "faithfulness": 5,
+          "reason": "回答准确覆盖了上下文中的 costmap 锁顺序反转、lifecycle_manager 数据竞争/崩溃/无限等待、controller 数据竞争及受影响包，但未覆盖 expected points 中的 AMCL 死锁、nav2_util 高 CPU、MPPI 参数被忽略，且未明确提及 lifecycle_manager 超时。"
+        },
+        "c_global": {
+          "coverage": 2,
+          "correctness": 4,
+          "faithfulness": 4,
+          "reason": "回答准确覆盖了 lifecycle_manager 超时/崩溃、costmap 数据竞争等上下文中的症状，但未提及 AMCL 死锁、nav2_util 高 CPU、MPPI 参数被忽略等 expected points，覆盖不完整；内容基本忠实于上下文，未编造。"
+        }
+      }
+    }
+  ]
+}

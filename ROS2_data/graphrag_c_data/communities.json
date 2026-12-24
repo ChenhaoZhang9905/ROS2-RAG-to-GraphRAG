@@ -1,0 +1,2415 @@
+{
+  "stats": {
+    "nodes": 942,
+    "edges": 806,
+    "components": 213,
+    "communities_total": 229,
+    "communities_summarized": 20,
+    "modularity": 0.878
+  },
+  "llm": {
+    "model": "deepseek-chat",
+    "calls": 20,
+    "prompt_tokens": 18568,
+    "completion_tokens": 3513,
+    "total_tokens": 22081
+  },
+  "communities": [
+    {
+      "id": "C01",
+      "size": 84,
+      "title": "ROS 2 控制器管理器与硬件接口变更记录",
+      "summary": "该社区围绕 ROS 2 的 controller_manager 与 hardware_interface 的版本变更和 Pull Request 展开，涉及硬件生命周期管理、异步控制器及参数配置等主题。关键关系包括多个版本号与 controller_manager、hardware_interface 的提及或引入关系，以及 enforce_command_limits 参数与 controller_manager 的关联。",
+      "key_entities": [
+        "controller_manager",
+        "hardware_interface",
+        "controller manager",
+        "hardware lifecycle management",
+        "Async Controllers",
+        "enforce_command_limits",
+        "Resource Manager",
+        "lifecycle_msgs/State"
+      ],
+      "entities": [
+        {
+          "name": "#3210",
+          "type": "PullRequest"
+        },
+        {
+          "name": "2.2.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#2884",
+          "type": "PullRequest"
+        },
+        {
+          "name": "4.4.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "ListHardwareCompoents",
+          "type": "Other"
+        },
+        {
+          "name": "#675",
+          "type": "PullRequest"
+        },
+        {
+          "name": "5.6.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "hardware_interface 2.2.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "5.0.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "hardware lifecycle management",
+          "type": "Concept"
+        },
+        {
+          "name": "4.6.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "URDF",
+          "type": "Concept"
+        },
+        {
+          "name": "#1754",
+          "type": "PullRequest"
+        },
+        {
+          "name": "Async Controllers",
+          "type": "Concept"
+        },
+        {
+          "name": "6.11.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "4.18.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "6.9.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "6.1.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#637",
+          "type": "PullRequest"
+        },
+        {
+          "name": "6.3.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#932",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#585",
+          "type": "PullRequest"
+        },
+        {
+          "name": "4.21.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "controller_manager 2.3.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "overrun warning parameter",
+          "type": "Parameter"
+        },
+        {
+          "name": "#1790",
+          "type": "PullRequest"
+        },
+        {
+          "name": "enforce_command_limits",
+          "type": "Parameter"
+        },
+        {
+          "name": "#1293",
+          "type": "PullRequest"
+        },
+        {
+          "name": "controller manager",
+          "type": "Node"
+        },
+        {
+          "name": "lifecycle_msgs/State",
+          "type": "Other"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:controller_interface:3.11.0:1",
+        "changelog:controller_interface:6.2.0:0",
+        "changelog:controller_manager:1.0.0:25",
+        "changelog:controller_manager:2.0.0:24",
+        "changelog:controller_manager:2.2.0:18",
+        "changelog:controller_manager:2.2.0:20",
+        "changelog:controller_manager:2.2.0:23",
+        "changelog:controller_manager:2.2.0:37",
+        "changelog:controller_manager:2.3.0:36",
+        "changelog:controller_manager:2.5.0:13",
+        "changelog:controller_manager:2.5.0:16",
+        "changelog:controller_manager:2.5.0:17",
+        "changelog:controller_manager:2.5.0:33",
+        "changelog:controller_manager:2.5.0:34",
+        "changelog:controller_manager:3.11.0:12",
+        "changelog:controller_manager:3.14.0:28",
+        "changelog:controller_manager:3.3.0:32",
+        "changelog:controller_manager:3.4.0:31",
+        "changelog:controller_manager:3.9.0:29",
+        "changelog:controller_manager:4.14.0:24",
+        "changelog:controller_manager:4.18.0:23",
+        "changelog:controller_manager:4.21.0:21",
+        "changelog:controller_manager:4.21.0:22",
+        "changelog:controller_manager:4.22.0:19",
+        "changelog:controller_manager:4.28.0:18",
+        "changelog:controller_manager:4.4.0:27",
+        "changelog:controller_manager:4.6.0:26",
+        "changelog:controller_manager:4.7.0:25",
+        "changelog:controller_manager:5.0.0:17",
+        "changelog:controller_manager:5.2.0:15",
+        "changelog:controller_manager:5.2.0:16",
+        "changelog:controller_manager:5.7.0:13",
+        "changelog:controller_manager:6.0.0:12",
+        "changelog:controller_manager:6.1.0:11",
+        "changelog:controller_manager:6.11.0:7",
+        "changelog:controller_manager:6.2.0:11",
+        "changelog:controller_manager:6.3.0:10",
+        "changelog:controller_manager:6.5.0:10",
+        "changelog:controller_manager:6.5.0:9",
+        "changelog:controller_manager:6.7.0:8",
+        "changelog:controller_manager:6.9.0:9",
+        "changelog:hardware_interface:1.0.0:42",
+        "changelog:hardware_interface:2.2.0:36",
+        "changelog:hardware_interface:2.2.0:38",
+        "changelog:hardware_interface:2.2.0:40",
+        "changelog:hardware_interface:2.2.0:41",
+        "changelog:hardware_interface:2.5.0:33",
+        "changelog:hardware_interface:2.5.0:34",
+        "changelog:hardware_interface:2.5.0:35",
+        "changelog:hardware_interface:4.28.0:32",
+        "changelog:hardware_interface:5.6.0:31",
+        "changelog:hardware_interface:6.2.0:30"
+      ]
+    },
+    {
+      "id": "C02",
+      "size": 82,
+      "title": "tf2 版本发布与问题修复社区",
+      "summary": "该社区围绕 tf2 的多个发布版本、Issue 和 Pull Request 展开，涉及坐标变换相关概念与错误症状。主要关系包括各版本 PART_OF tf2、版本与 PR/Issue 的 MENTIONS 或 RELATED_TO，以及 canTransform、coordinate frames 等概念与 tf2 的关联。",
+      "key_entities": [
+        "tf2",
+        "tf2 0.45.5",
+        "tf2 0.42.1",
+        "tf2 0.41.0",
+        "canTransform",
+        "coordinate frames",
+        "#871",
+        "#779",
+        "ABBA deadlock",
+        "TF2Error"
+      ],
+      "entities": [
+        {
+          "name": "tf2 0.45.5",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#48",
+          "type": "Issue"
+        },
+        {
+          "name": "console bridge",
+          "type": "Concept"
+        },
+        {
+          "name": "#322",
+          "type": "PullRequest"
+        },
+        {
+          "name": "coordinate frames",
+          "type": "Concept"
+        },
+        {
+          "name": "tf2 0.42.1",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "OS X",
+          "type": "Other"
+        },
+        {
+          "name": "0.4.8",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "ABBA deadlock",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "#779",
+          "type": "PullRequest"
+        },
+        {
+          "name": "canTransform",
+          "type": "Concept"
+        },
+        {
+          "name": "lookupTransform()",
+          "type": "Concept"
+        },
+        {
+          "name": "0.19.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#281",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#469",
+          "type": "PullRequest"
+        },
+        {
+          "name": "0.4.1",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "tf2 0.41.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#871",
+          "type": "PullRequest"
+        },
+        {
+          "name": "0.21.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "tf2 0.4.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "Buffer::waitForTransform",
+          "type": "Other"
+        },
+        {
+          "name": "testTransformableRequests",
+          "type": "Concept"
+        },
+        {
+          "name": "TF2Error",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "deprecation warning",
+          "type": "Symptom"
+        },
+        {
+          "name": "memory leak",
+          "type": "Symptom"
+        },
+        {
+          "name": "#857",
+          "type": "PullRequest"
+        },
+        {
+          "name": "0.12.3",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "tf2 0.3.6",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "tf2 documentation",
+          "type": "Concept"
+        },
+        {
+          "name": "TOCTTOU race",
+          "type": "Symptom"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:tf2:0.10.0:31",
+        "changelog:tf2:0.10.0:32",
+        "changelog:tf2:0.12.0:30",
+        "changelog:tf2:0.12.3:28",
+        "changelog:tf2:0.13.0:26",
+        "changelog:tf2:0.13.0:27",
+        "changelog:tf2:0.14.0:23",
+        "changelog:tf2:0.14.0:24",
+        "changelog:tf2:0.14.0:25",
+        "changelog:tf2:0.14.1:21",
+        "changelog:tf2:0.14.1:22",
+        "changelog:tf2:0.19.0:18",
+        "changelog:tf2:0.19.0:19",
+        "changelog:tf2:0.21.0:17",
+        "changelog:tf2:0.3.6:47",
+        "changelog:tf2:0.3.6:49",
+        "changelog:tf2:0.35.0:16",
+        "changelog:tf2:0.36.2:14",
+        "changelog:tf2:0.4.0:43",
+        "changelog:tf2:0.4.0:46",
+        "changelog:tf2:0.4.10:36",
+        "changelog:tf2:0.4.10:37",
+        "changelog:tf2:0.4.1:42",
+        "changelog:tf2:0.4.4:39",
+        "changelog:tf2:0.4.8:38",
+        "changelog:tf2:0.40.0:13",
+        "changelog:tf2:0.41.0:12",
+        "changelog:tf2:0.42.1:11",
+        "changelog:tf2:0.45.0:9",
+        "changelog:tf2:0.45.2:8",
+        "changelog:tf2:0.45.4:6",
+        "changelog:tf2:0.45.5:5",
+        "changelog:tf2:0.46.4:2",
+        "changelog:tf2:0.5.12:35",
+        "changelog:tf2:0.5.14:33",
+        "docs:humble:12a29b9e75a1cc5e",
+        "docs:humble:24e08e91eac463a3",
+        "docs:humble:34272b1b7b56318a",
+        "docs:humble:6ca33539fb2dc61c",
+        "docs:humble:aaa3c137544078ca",
+        "docs:humble:aad9b0c6f9ff7d6b"
+      ]
+    },
+    {
+      "id": "C03",
+      "size": 54,
+      "title": "RViz 相关构建、依赖与故障社区",
+      "summary": "该社区主要围绕 RViz 的构建依赖、插件与显示功能以及相关故障展开。关键实体包括 RViz、CMake、Qt5/Qt6、ament_target_dependencies、ROSIDL aggregate CMake target，以及 point_cloud_transport、ffmpeg_image_transport 等包。主要关系表现为多个工具和包依赖或提及 RViz，crash 与 missing transport plugins 影响 RViz，Map Display 和 camera display overlay 属于 RViz。",
+      "key_entities": [
+        "RViz",
+        "CMake",
+        "Qt5",
+        "Qt6",
+        "ament_target_dependencies",
+        "ROSIDL aggregate CMake target",
+        "point_cloud_transport",
+        "ffmpeg_image_transport",
+        "crash",
+        "missing transport plugins",
+        "Map Display",
+        "camera display overlay"
+      ],
+      "entities": [
+        {
+          "name": "crash",
+          "type": "Symptom"
+        },
+        {
+          "name": "example_interfaces",
+          "type": "Package"
+        },
+        {
+          "name": "get_package_share_path",
+          "type": "Concept"
+        },
+        {
+          "name": "turtle_tf2_py",
+          "type": "Package"
+        },
+        {
+          "name": "symbol visibility macros",
+          "type": "Concept"
+        },
+        {
+          "name": "issue 1593",
+          "type": "Issue"
+        },
+        {
+          "name": "RVIZ_COMMON_PUBLIC",
+          "type": "Concept"
+        },
+        {
+          "name": "Qt5",
+          "type": "Concept"
+        },
+        {
+          "name": "ament_target_dependencies",
+          "type": "Tool"
+        },
+        {
+          "name": "#1335",
+          "type": "PullRequest"
+        },
+        {
+          "name": "Qt6",
+          "type": "Concept"
+        },
+        {
+          "name": "CMake",
+          "type": "Tool"
+        },
+        {
+          "name": "/rviz/get_resource",
+          "type": "Concept"
+        },
+        {
+          "name": "missing transport plugins",
+          "type": "Symptom"
+        },
+        {
+          "name": "ROSIDL aggregate CMake target",
+          "type": "Concept"
+        },
+        {
+          "name": "point_cloud_transport",
+          "type": "Package"
+        },
+        {
+          "name": "Map Display",
+          "type": "Concept"
+        },
+        {
+          "name": "camera display overlay",
+          "type": "Concept"
+        },
+        {
+          "name": "ros action property",
+          "type": "Concept"
+        },
+        {
+          "name": "ffmpeg_image_transport",
+          "type": "Package"
+        },
+        {
+          "name": "Static Transform Publisher",
+          "type": "Node"
+        },
+        {
+          "name": "make*Palette",
+          "type": "Concept"
+        },
+        {
+          "name": "cmake deprecation",
+          "type": "Symptom"
+        },
+        {
+          "name": "ToolManager",
+          "type": "Node"
+        },
+        {
+          "name": "turtlesim_rviz_launch",
+          "type": "Other"
+        },
+        {
+          "name": "0.12.1",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "MeshResourceMarker",
+          "type": "Node"
+        },
+        {
+          "name": "rosbag",
+          "type": "Tool"
+        },
+        {
+          "name": "YAML_CPP_DLL",
+          "type": "Concept"
+        },
+        {
+          "name": "Ogre",
+          "type": "Tool"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:tf2:0.12.1:29",
+        "docs:humble:24f892ac654d4bec",
+        "docs:humble:4a9db697a76443a3",
+        "docs:humble:4ace89e60f6c114b",
+        "docs:humble:4b9a00abd7ce2ec2",
+        "docs:humble:548fea5d57edd571",
+        "docs:humble:5a66d7494a9fbc1c",
+        "docs:humble:5cf598706bb04f73",
+        "docs:humble:617f96531586531f",
+        "docs:humble:6d1259e3d0e4d2d2",
+        "docs:humble:6dd400e94404451c",
+        "docs:humble:7c550d53b03f87ea",
+        "docs:humble:a531d4be65a16941",
+        "docs:humble:a8dfc4ab257ca8cf",
+        "docs:humble:aad9b0c6f9ff7d6b",
+        "docs:humble:cb26af1eff81287c",
+        "docs:humble:dc4167c5035aa9ff",
+        "docs:humble:dc92e3f7d5f8062a",
+        "docs:humble:dcd80db9460c7af0",
+        "docs:humble:e0f0e4f6ef4cf37a",
+        "docs:humble:e2c1d0e05e50db7b",
+        "docs:humble:ee1792461da82674"
+      ]
+    },
+    {
+      "id": "C04",
+      "size": 51,
+      "title": "ROS 2 核心包与导航组件关系摘要",
+      "summary": "该社区围绕 ROS 2 的 rclcpp 及其生命周期包、导航栈（Navigation2）和 Jazzy Jalisco 版本展开，涉及节点接口、等待消息、参数与时间等概念。主要关系包括 rclcpp_lifecycle 依赖 rclcpp、image_transport 和 Navigation2，Fast DDS 依赖 Navigation2，以及 Velocity Smoother 属于 Navigation2 并与崩溃和异常相关。此外，package.xml 关联 ament_lint_auto、ament_lint_common 和 rclcpp 等包，Buffer 是 wait_for_transform_async 等接口的组成部分。",
+      "key_entities": [
+        "rclcpp",
+        "rclcpp_lifecycle",
+        "Navigation2",
+        "ROS 2 Jazzy Jalisco",
+        "Velocity Smoother",
+        "Fast DDS",
+        "Buffer",
+        "package.xml",
+        "NodeInterfaces",
+        "spin_all"
+      ],
+      "entities": [
+        {
+          "name": "RQt",
+          "type": "Tool"
+        },
+        {
+          "name": "Velocity Smoother",
+          "type": "Node"
+        },
+        {
+          "name": "std::overflow_error",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "NodeInterfaces",
+          "type": "Concept"
+        },
+        {
+          "name": "1.3.13",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#2246",
+          "type": "PullRequest"
+        },
+        {
+          "name": "package.xml",
+          "type": "Other"
+        },
+        {
+          "name": "Buffer",
+          "type": "Concept"
+        },
+        {
+          "name": "rclcpp_lifecycle",
+          "type": "Package"
+        },
+        {
+          "name": "#1849",
+          "type": "PullRequest"
+        },
+        {
+          "name": "Launch system",
+          "type": "Concept"
+        },
+        {
+          "name": "Fast DDS",
+          "type": "Tool"
+        },
+        {
+          "name": "spin_all",
+          "type": "Concept"
+        },
+        {
+          "name": "rclcpp",
+          "type": "Package"
+        },
+        {
+          "name": "wait_for_transform_async",
+          "type": "Other"
+        },
+        {
+          "name": "nav2_util::getCurrentPose",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "ament_lint_auto",
+          "type": "Tool"
+        },
+        {
+          "name": "publish_optimal_trajectory",
+          "type": "Parameter"
+        },
+        {
+          "name": "UninitializedStaticallyTypedParameterException",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "Dynamic Parameter deadlock",
+          "type": "Symptom"
+        },
+        {
+          "name": "wait_for_message",
+          "type": "Concept"
+        },
+        {
+          "name": "RCL_ROS_TIME",
+          "type": "Concept"
+        },
+        {
+          "name": "Localization failure",
+          "type": "Symptom"
+        },
+        {
+          "name": "subordinate nodes",
+          "type": "Concept"
+        },
+        {
+          "name": "rclcpp_components",
+          "type": "Package"
+        },
+        {
+          "name": "rmw_fastrtps_cpp",
+          "type": "Package"
+        },
+        {
+          "name": "costmap_ros_->getRobotPose",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "ROS 2 Jazzy Jalisco",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "MPPI Controller",
+          "type": "Node"
+        },
+        {
+          "name": "AMCL",
+          "type": "Node"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:image_transport:6.4.0:44",
+        "changelog:image_transport:6.4.1:43",
+        "changelog:rclcpp:15.0.0:1",
+        "docs:humble:0dd3113214f4ccf8",
+        "docs:humble:1d0c4576efed7042",
+        "docs:humble:26276813550e78f6",
+        "docs:humble:2d7afc4420a29209",
+        "docs:humble:3d222c3e8cc43ff7",
+        "docs:humble:40b1614567b16fb8",
+        "docs:humble:426cac64fc287a3f",
+        "docs:humble:4f0ee3013a6dcf4b",
+        "docs:humble:977ba7395d7131fd",
+        "docs:humble:acf8751d5c262ce5",
+        "docs:humble:d4f5315b17fc66ef",
+        "docs:humble:e861dd4e104a5504",
+        "docs:humble:f462ec4e5fd1fb88",
+        "docs:humble:fc5414390974622e",
+        "issue:nav2:5765",
+        "issue:nav2:5790",
+        "issue:nav2:5801",
+        "issue:nav2:5850",
+        "issue:nav2:6316",
+        "issue:nav2:6320",
+        "issue:nav2:6690"
+      ]
+    },
+    {
+      "id": "C05",
+      "size": 50,
+      "title": "ROS 2 参数与生命周期节点社区",
+      "summary": "该社区主要围绕 ROS 2 的参数机制与生命周期节点展开，涉及 Parameter、ParameterDescriptor、ParameterEventHandler、node.declare_parameter 等参数相关实体，以及 LifecycleNode、LifecyclePublisher、lifecycle nodes、managed nodes 等生命周期管理概念。关系上，LifecycleNode 与 Node、SetParameter、ParameterEventHandler、LifecyclePublisher 等相关联，并影响 #2450；参数方面，node tag 关联 global parameter concept，ROS 1 与 ROS 2 及 rospy.get_param 相关。此外还包含 camera_info_manager、launch_ros 及若干 PullRequest 和发布版本等实体。",
+      "key_entities": [
+        "LifecycleNode",
+        "Parameter",
+        "ParameterEventHandler",
+        "node.declare_parameter",
+        "lifecycle nodes",
+        "ROS 2",
+        "ROS 1",
+        "camera_info_manager"
+      ],
+      "entities": [
+        {
+          "name": "baudrate",
+          "type": "Parameter"
+        },
+        {
+          "name": "ParameterDescriptor",
+          "type": "Concept"
+        },
+        {
+          "name": "node tag",
+          "type": "Concept"
+        },
+        {
+          "name": "#2524",
+          "type": "PullRequest"
+        },
+        {
+          "name": "lifecycle_node",
+          "type": "Concept"
+        },
+        {
+          "name": "node.declare_parameter",
+          "type": "Tool"
+        },
+        {
+          "name": "lifecycle_demo_launch.py",
+          "type": "Other"
+        },
+        {
+          "name": "composable_lifecycle_node",
+          "type": "Concept"
+        },
+        {
+          "name": "LifecycleNode",
+          "type": "Node"
+        },
+        {
+          "name": "README.rst",
+          "type": "Other"
+        },
+        {
+          "name": "camera_info_manager",
+          "type": "Package"
+        },
+        {
+          "name": "pytest.ini",
+          "type": "Other"
+        },
+        {
+          "name": "ParameterEventHandler",
+          "type": "Node"
+        },
+        {
+          "name": "rospy.get_param",
+          "type": "Tool"
+        },
+        {
+          "name": "ROS 1",
+          "type": "Concept"
+        },
+        {
+          "name": "#2522",
+          "type": "PullRequest"
+        },
+        {
+          "name": "managed nodes",
+          "type": "Concept"
+        },
+        {
+          "name": "0.29.3",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "ROS 2",
+          "type": "Concept"
+        },
+        {
+          "name": "param tag",
+          "type": "Concept"
+        },
+        {
+          "name": "#538",
+          "type": "PullRequest"
+        },
+        {
+          "name": "lifecycle nodes",
+          "type": "Concept"
+        },
+        {
+          "name": "LifecyclePublisher",
+          "type": "Node"
+        },
+        {
+          "name": "component container name",
+          "type": "Parameter"
+        },
+        {
+          "name": "global parameter concept",
+          "type": "Concept"
+        },
+        {
+          "name": "SetParameter",
+          "type": "Concept"
+        },
+        {
+          "name": "Parameter",
+          "type": "Concept"
+        },
+        {
+          "name": "parameter types",
+          "type": "Concept"
+        },
+        {
+          "name": "Quality of Service",
+          "type": "Concept"
+        },
+        {
+          "name": "debug",
+          "type": "Parameter"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:controller_interface:2.5.0:2",
+        "changelog:controller_manager:2.5.0:13",
+        "changelog:controller_manager:2.5.0:15",
+        "changelog:launch_ros:0.29.3:49",
+        "changelog:launch_ros:0.29.4:48",
+        "docs:humble:05ab875813cebb63",
+        "docs:humble:0a3373ce9961f118",
+        "docs:humble:15cc1498260075bf",
+        "docs:humble:1bb6dbab5d04a435",
+        "docs:humble:1bc8f16b70a760c8",
+        "docs:humble:325b5d20ee56e46d",
+        "docs:humble:3916e0ffec88505e",
+        "docs:humble:3af21f7e5b63a68b",
+        "docs:humble:4068bfb2ed13308c",
+        "docs:humble:431c9b9ea9208dc0",
+        "docs:humble:4acc1b3d82496790",
+        "docs:humble:50c8d56b684313c2",
+        "docs:humble:569a8caee698e3aa",
+        "docs:humble:66997d75bad889af",
+        "docs:humble:69bf6c429891f8da",
+        "docs:humble:6eed51c2a32a2485",
+        "docs:humble:7b9cf40fc88dd23b",
+        "docs:humble:81d2981a3db69197",
+        "docs:humble:8dec0bdeeab669b5",
+        "docs:humble:98469feb258e7e47",
+        "docs:humble:a92293ec00733d32",
+        "docs:humble:aea79ce3e18e6be0",
+        "docs:humble:b2e50971f937df80",
+        "docs:humble:bd8e6274cf393501",
+        "docs:humble:c270530977acf4fb",
+        "docs:humble:e4ff8ea063998e92",
+        "docs:humble:f305f2c86cc11382",
+        "docs:humble:f51700391111b130",
+        "docs:humble:f5fa9b151b568843",
+        "docs:humble:f84671d5b9c81c92"
+      ]
+    },
+    {
+      "id": "C06",
+      "size": 32,
+      "title": "ROS 2 controller_interface 与生命周期节点社区",
+      "summary": "该社区围绕 ROS 2 的 controller_interface 包及其相关版本、拉取请求和概念展开，核心实体包括 controller_interface、lifecycle node、TypeDescriptionsInterface 和 ControllerInterface。主要关系显示 controller_interface 与多个版本（如 0.1.0、0.5.0、0.8.0、2.0.0、3.11.0）及 PR（如 #276、#382、#504、#575）相关，lifecycle node 则关联 TypeDescriptionsInterface、GetTypeDescription 服务及多个 PR。此外，NodeOptions 与 use_global_arguments 参数相关，hardware interface 依赖 controller_interface。",
+      "key_entities": [
+        "controller_interface",
+        "lifecycle node",
+        "TypeDescriptionsInterface",
+        "ControllerInterface",
+        "NodeOptions",
+        "hardware interface",
+        "GetTypeDescription service"
+      ],
+      "entities": [
+        {
+          "name": "0.1.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "controller_manager 0.1.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#382",
+          "type": "PullRequest"
+        },
+        {
+          "name": "lifecycle node",
+          "type": "Concept"
+        },
+        {
+          "name": "#2237",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#575",
+          "type": "PullRequest"
+        },
+        {
+          "name": "TypeDescriptionsInterface",
+          "type": "Concept"
+        },
+        {
+          "name": "3.11.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "GetTypeDescription service",
+          "type": "Concept"
+        },
+        {
+          "name": "#449",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#276",
+          "type": "PullRequest"
+        },
+        {
+          "name": "autodeclare of parameters",
+          "type": "Concept"
+        },
+        {
+          "name": "use_global_arguments",
+          "type": "Parameter"
+        },
+        {
+          "name": "NodeOptions",
+          "type": "Concept"
+        },
+        {
+          "name": "#2331",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#430",
+          "type": "PullRequest"
+        },
+        {
+          "name": "hardware interface",
+          "type": "Package"
+        },
+        {
+          "name": "controller_interface",
+          "type": "Package"
+        },
+        {
+          "name": "ControllerInterface",
+          "type": "Concept"
+        },
+        {
+          "name": "#261",
+          "type": "PullRequest"
+        },
+        {
+          "name": "2.0.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "0.5.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "async thread properties",
+          "type": "Concept"
+        },
+        {
+          "name": "lifecycle name constants",
+          "type": "Concept"
+        },
+        {
+          "name": "#504",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#201",
+          "type": "PullRequest"
+        },
+        {
+          "name": "0.8.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#1256",
+          "type": "PullRequest"
+        },
+        {
+          "name": "Automatic parameter declaration",
+          "type": "Concept"
+        },
+        {
+          "name": "GetTypeDescription",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:controller_interface:0.1.0:6",
+        "changelog:controller_interface:0.1.0:8",
+        "changelog:controller_interface:0.5.0:5",
+        "changelog:controller_interface:0.8.0:4",
+        "changelog:controller_interface:2.0.0:5",
+        "changelog:controller_interface:2.15.0:1",
+        "changelog:controller_interface:2.6.0:2",
+        "changelog:controller_interface:3.11.0:1",
+        "changelog:controller_interface:6.0.0:0",
+        "changelog:controller_manager:0.1.0:26",
+        "changelog:diff_drive_controller:4.13.0:41",
+        "docs:humble:001b56bdabadce2a",
+        "docs:humble:496b2565e91ae9e6",
+        "docs:humble:83d1aead3afed40c",
+        "docs:humble:86884390f6df90e8"
+      ]
+    },
+    {
+      "id": "C07",
+      "size": 30,
+      "title": "diff_drive_controller 发布与变更社区",
+      "summary": "该社区以 diff_drive_controller 包为核心，围绕其多个发布版本（如 6.6.0、6.7.0、6.8.0、6.9.0、4.21.0 等）及对应 Pull Request 记录变更。主要关系包括版本 PART_OF 该包、PR 影响或关联特定版本，以及 generate_parameter_library 依赖该包、open_loop 作为其参数。此外 joint_state_broadcaster 与 joint_trajectory、omni_wheel_drive、bicycle_steering 及 lifecycle transitions 存在关联。",
+      "key_entities": [
+        "diff_drive_controller",
+        "diff_drive_controller 6.8.0",
+        "diff_drive_controller 6.9.0",
+        "diff_drive_controller 6.7.0",
+        "diff_drive_controller 4.21.0",
+        "generate_parameter_library",
+        "joint_state_broadcaster",
+        "open_loop",
+        "lifecycle transitions",
+        "joint_trajectory"
+      ],
+      "entities": [
+        {
+          "name": "diff_drive_controller 6.8.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "omni_wheel_drive",
+          "type": "Package"
+        },
+        {
+          "name": "diff_drive_controller 6.9.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "lifecycle transitions",
+          "type": "Concept"
+        },
+        {
+          "name": "4.8.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#2429",
+          "type": "PullRequest"
+        },
+        {
+          "name": "bicycle_steering",
+          "type": "Package"
+        },
+        {
+          "name": "#386",
+          "type": "PullRequest"
+        },
+        {
+          "name": "generate_parameter_library",
+          "type": "Tool"
+        },
+        {
+          "name": "joint_trajectory",
+          "type": "Package"
+        },
+        {
+          "name": "#822",
+          "type": "PullRequest"
+        },
+        {
+          "name": "diff_drive_controller_parameter.yaml",
+          "type": "Other"
+        },
+        {
+          "name": "#570",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#2293",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#601",
+          "type": "PullRequest"
+        },
+        {
+          "name": "4.5.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#1534",
+          "type": "PullRequest"
+        },
+        {
+          "name": "diff_drive_controller 6.7.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#2546",
+          "type": "PullRequest"
+        },
+        {
+          "name": "open_loop",
+          "type": "Parameter"
+        },
+        {
+          "name": "joint_state_broadcaster",
+          "type": "Package"
+        },
+        {
+          "name": "4.13.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "6.6.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#958",
+          "type": "PullRequest"
+        },
+        {
+          "name": "diff_drive_controller 4.21.0",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "#1119",
+          "type": "PullRequest"
+        },
+        {
+          "name": "speed limiter parameter error logs",
+          "type": "Symptom"
+        },
+        {
+          "name": "diff_drive_controller",
+          "type": "Package"
+        },
+        {
+          "name": "#1120",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#244",
+          "type": "PullRequest"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:diff_drive_controller:2.15.0:49",
+        "changelog:diff_drive_controller:2.2.0:29",
+        "changelog:diff_drive_controller:3.6.0:48",
+        "changelog:diff_drive_controller:3.9.0:47",
+        "changelog:diff_drive_controller:4.0.0:46",
+        "changelog:diff_drive_controller:4.13.0:41",
+        "changelog:diff_drive_controller:4.21.0:28",
+        "changelog:diff_drive_controller:4.5.0:44",
+        "changelog:diff_drive_controller:4.8.0:42",
+        "changelog:diff_drive_controller:4.8.0:43",
+        "changelog:diff_drive_controller:6.6.0:40",
+        "changelog:diff_drive_controller:6.7.0:39",
+        "changelog:diff_drive_controller:6.8.0:27",
+        "changelog:diff_drive_controller:6.9.0:38",
+        "changelog:joint_state_broadcaster:6.8.0:45"
+      ]
+    },
+    {
+      "id": "C08",
+      "size": 29,
+      "title": "ROS 2 参数、生命周期与客户端库社区",
+      "summary": "该社区围绕 ROS 2 的参数管理、生命周期节点和客户端库展开，涉及 rclpy、demo_nodes_cpp、lifecycle_py 等包与节点，以及 ros2 param 系列工具。主要关系包括 ros2 param 与参数相关，ros2 param set/get/list 属于 ros2 param，parameter_event 属于 demo_nodes_cpp 并关联参数 foo，rclpy 关联 Service introspection、lifecycle_py 和 lifecycle demo。多个 PullRequest（如 #647、#641、#586、#588、#604）分别影响或提及 demo_nodes_cpp、lifecycle_py 和 launch file。",
+      "key_entities": [
+        "rclpy",
+        "demo_nodes_cpp",
+        "lifecycle_py",
+        "ros2 param",
+        "parameters",
+        "parameter_event",
+        "launch file",
+        "ROS Client Library (RCL)"
+      ],
+      "entities": [
+        {
+          "name": "camera topic examples",
+          "type": "Concept"
+        },
+        {
+          "name": "rclpy",
+          "type": "Package"
+        },
+        {
+          "name": "parameter_event",
+          "type": "Node"
+        },
+        {
+          "name": "#647",
+          "type": "PullRequest"
+        },
+        {
+          "name": "YAML",
+          "type": "Tool"
+        },
+        {
+          "name": "#588",
+          "type": "PullRequest"
+        },
+        {
+          "name": "ROS Client Library (RCL)",
+          "type": "Concept"
+        },
+        {
+          "name": "#641",
+          "type": "PullRequest"
+        },
+        {
+          "name": "ros2 param",
+          "type": "Tool"
+        },
+        {
+          "name": "Service introspection",
+          "type": "Concept"
+        },
+        {
+          "name": "#586",
+          "type": "PullRequest"
+        },
+        {
+          "name": "ros2 param list",
+          "type": "Tool"
+        },
+        {
+          "name": "client libraries",
+          "type": "Concept"
+        },
+        {
+          "name": "Opensplice",
+          "type": "Tool"
+        },
+        {
+          "name": "Python",
+          "type": "Concept"
+        },
+        {
+          "name": "declare_parameters",
+          "type": "Concept"
+        },
+        {
+          "name": "lifecycle demo",
+          "type": "Node"
+        },
+        {
+          "name": "demo_nodes_cpp",
+          "type": "Package"
+        },
+        {
+          "name": "ROS 2 interface files",
+          "type": "Concept"
+        },
+        {
+          "name": "parameters",
+          "type": "Other"
+        },
+        {
+          "name": "ros2 param set",
+          "type": "Tool"
+        },
+        {
+          "name": "ros2 param get",
+          "type": "Tool"
+        },
+        {
+          "name": "launch file",
+          "type": "Concept"
+        },
+        {
+          "name": "XML",
+          "type": "Concept"
+        },
+        {
+          "name": "ros2 lifecycle",
+          "type": "Tool"
+        },
+        {
+          "name": "lifecycle_py",
+          "type": "Package"
+        },
+        {
+          "name": "foo",
+          "type": "Parameter"
+        },
+        {
+          "name": "#604",
+          "type": "PullRequest"
+        },
+        {
+          "name": "declare_parameter",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "docs:humble:0e180af4c0a4f77a",
+        "docs:humble:1bdfa05c19bc3519",
+        "docs:humble:484e39ecc4b90a24",
+        "docs:humble:648f4180cd7c20c4",
+        "docs:humble:6590d657f655a832",
+        "docs:humble:6a197c7198a8f2a7",
+        "docs:humble:793a9cc30be231d3",
+        "docs:humble:839b5e6a6e2d0867",
+        "docs:humble:84568b508114df9d",
+        "docs:humble:9871d302c975f4b4",
+        "docs:humble:9d6c8b5f03bb3ec6",
+        "docs:humble:9ef28b420b7bdd1b",
+        "docs:humble:a47ba43bf9cf08bc",
+        "docs:humble:aa96bad2ea625bc8",
+        "docs:humble:acf8751d5c262ce5",
+        "docs:humble:b1ec917e665268d2"
+      ]
+    },
+    {
+      "id": "C09",
+      "size": 29,
+      "title": "ROS 2 节点动作、生命周期与可视化标记社区",
+      "summary": "该社区主要围绕 ROS 2 的 Node action、Lifecycle 与 visualization_msgs/msg/Marker 等概念展开，涉及节点参数、生命周期消息包和可视化标记参数。Node action 关联 exec_name、namespace、node_name、executable 等参数，并与 launch frontend、LaunchLogger 相关；Marker 关联 frame_id、scale、pose、points、colors 等参数，并与 MarkerArray 相关。Lifecycle 属于 lifecycle_msgs，且与 RCLCPP logging macros 相关，PullRequest #644 影响 Lifecycle，#147 提及 lifecycle_msgs。",
+      "key_entities": [
+        "Node action",
+        "Lifecycle",
+        "visualization_msgs/msg/Marker",
+        "visualization_msgs/msg/MarkerArray",
+        "lifecycle_msgs",
+        "RCLCPP logging macros",
+        "launch frontend",
+        "LaunchLogger",
+        "#644",
+        "#147"
+      ],
+      "entities": [
+        {
+          "name": "RCLCPP logging macros",
+          "type": "Concept"
+        },
+        {
+          "name": "node_namespace",
+          "type": "Parameter"
+        },
+        {
+          "name": "#644",
+          "type": "PullRequest"
+        },
+        {
+          "name": "launch frontend",
+          "type": "Concept"
+        },
+        {
+          "name": "frame id",
+          "type": "Concept"
+        },
+        {
+          "name": "frame_id",
+          "type": "Parameter"
+        },
+        {
+          "name": "lookupTransform",
+          "type": "Concept"
+        },
+        {
+          "name": "exec_name",
+          "type": "Parameter"
+        },
+        {
+          "name": "namespace",
+          "type": "Parameter"
+        },
+        {
+          "name": "#147",
+          "type": "PullRequest"
+        },
+        {
+          "name": "Lifecycle",
+          "type": "Concept"
+        },
+        {
+          "name": "LaunchLogger",
+          "type": "Tool"
+        },
+        {
+          "name": "node_name",
+          "type": "Parameter"
+        },
+        {
+          "name": "executable",
+          "type": "Parameter"
+        },
+        {
+          "name": "points",
+          "type": "Parameter"
+        },
+        {
+          "name": "scale",
+          "type": "Parameter"
+        },
+        {
+          "name": "scale.x",
+          "type": "Concept"
+        },
+        {
+          "name": "Node action",
+          "type": "Concept"
+        },
+        {
+          "name": "visualization_msgs/msg/MarkerArray",
+          "type": "Concept"
+        },
+        {
+          "name": "pose",
+          "type": "Parameter"
+        },
+        {
+          "name": "colors",
+          "type": "Parameter"
+        },
+        {
+          "name": "visualization_msgs/msg/Marker",
+          "type": "Concept"
+        },
+        {
+          "name": "my_frame",
+          "type": "Other"
+        },
+        {
+          "name": "node_executable",
+          "type": "Parameter"
+        },
+        {
+          "name": "lifecycle_msgs",
+          "type": "Package"
+        },
+        {
+          "name": "frame_locked",
+          "type": "Parameter"
+        },
+        {
+          "name": "ID",
+          "type": "Parameter"
+        },
+        {
+          "name": "lifetime",
+          "type": "Concept"
+        },
+        {
+          "name": "name",
+          "type": "Parameter"
+        }
+      ],
+      "evidence_chunks": [
+        "docs:humble:03da2432ee0f3645",
+        "docs:humble:1bdfa05c19bc3519",
+        "docs:humble:253044eb9cfa4275",
+        "docs:humble:26c1cadd7ef58e2d",
+        "docs:humble:330c0deb45c205dc",
+        "docs:humble:3665ee525e4a4233",
+        "docs:humble:8142d0dd8da3dc0a",
+        "docs:humble:82218a9439b22952",
+        "docs:humble:907be54d8d355d7a",
+        "docs:humble:ab86ca5d68cf1de4",
+        "docs:humble:bd893c7f1f4539cd",
+        "docs:humble:c55a8ccc2e518311",
+        "docs:humble:d1ded939a3c969cf",
+        "docs:humble:e5aca4a66c5aaa42"
+      ]
+    },
+    {
+      "id": "C10",
+      "size": 27,
+      "title": "ROS 2 参数与节点配置社区",
+      "summary": "该社区围绕 ROS 2 参数声明、设置与删除展开，涉及 my_node、parameter_blackboard 和 start_sync_slam_toolbox_node 等节点及其参数。主要关系包括节点拥有 a_string、an_int、a_float、my_string、my_int_array 等参数，以及 ros2 run、ros param set、ros2 param delete 等工具与参数操作相关。demo_params.yaml 提及 ros__parameters 和 wildcard_full，动态参数与除零概念相关，slam_toolbox 节点依赖 slam_toolbox 包。",
+      "key_entities": [
+        "my_node",
+        "parameter_blackboard",
+        "start_sync_slam_toolbox_node",
+        "ros2 param delete",
+        "ros param set",
+        "demo_params.yaml",
+        "Dynamic parameters",
+        "slam_toolbox"
+      ],
+      "entities": [
+        {
+          "name": "gdb",
+          "type": "Tool"
+        },
+        {
+          "name": "some_lists.some_doubles",
+          "type": "Parameter"
+        },
+        {
+          "name": "wildcard_full",
+          "type": "Parameter"
+        },
+        {
+          "name": "Division by zero",
+          "type": "Concept"
+        },
+        {
+          "name": "a_string",
+          "type": "Parameter"
+        },
+        {
+          "name": "declared parameters",
+          "type": "Concept"
+        },
+        {
+          "name": "ros__parameters",
+          "type": "Concept"
+        },
+        {
+          "name": "use_sim_time",
+          "type": "Parameter"
+        },
+        {
+          "name": "my_int_array",
+          "type": "Parameter"
+        },
+        {
+          "name": "my_string",
+          "type": "Parameter"
+        },
+        {
+          "name": "another_string",
+          "type": "Parameter"
+        },
+        {
+          "name": "ros2 param delete",
+          "type": "Tool"
+        },
+        {
+          "name": "an_int",
+          "type": "Parameter"
+        },
+        {
+          "name": "some_lists.some_integers",
+          "type": "Parameter"
+        },
+        {
+          "name": "a_float",
+          "type": "Parameter"
+        },
+        {
+          "name": "ros2 run",
+          "type": "Tool"
+        },
+        {
+          "name": "start_sync_slam_toolbox_node",
+          "type": "Node"
+        },
+        {
+          "name": "my_node",
+          "type": "Node"
+        },
+        {
+          "name": "slam_toolbox",
+          "type": "Package"
+        },
+        {
+          "name": "my_package",
+          "type": "Package"
+        },
+        {
+          "name": "some_int",
+          "type": "Parameter"
+        },
+        {
+          "name": "Dynamic parameters",
+          "type": "Concept"
+        },
+        {
+          "name": "ros-{DISTRO}-demo-nodes-cpp",
+          "type": "Package"
+        },
+        {
+          "name": "demo_params.yaml",
+          "type": "Other"
+        },
+        {
+          "name": "ros param set",
+          "type": "Tool"
+        },
+        {
+          "name": "parameter_blackboard",
+          "type": "Node"
+        },
+        {
+          "name": "my_executable",
+          "type": "Node"
+        }
+      ],
+      "evidence_chunks": [
+        "docs:humble:04190b6f03a9faba",
+        "docs:humble:06cf89406f278309",
+        "docs:humble:283959e6026c7e09",
+        "docs:humble:2d334ad63ffcc95e",
+        "docs:humble:3b60362be505f5e1",
+        "docs:humble:5b554b10da0f6dfb",
+        "docs:humble:8b021020befc87d8",
+        "docs:humble:f305f2c86cc11382",
+        "issue:nav2:5765"
+      ]
+    },
+    {
+      "id": "C11",
+      "size": 26,
+      "title": "ROS 2 生命周期与测试工具社区摘要",
+      "summary": "该社区主要围绕 rcl_lifecycle 包及其生命周期状态机、接口和打印转换映射等概念展开，同时涉及 gtest/gmock 与 ament_cmake_gtest、ament_cmake_gmock 等测试工具及包的关系。rosdoc2 与多个 Pull Request（如 #938、#606、#425）及 tf2 0.45.3 相关，TRACETOOLS 依赖 rcl_lifecycle，launch_tutorial 依赖 ament_python。整体呈现生命周期管理、测试构建工具和文档发布工具交织的知识网络。",
+      "key_entities": [
+        "rcl_lifecycle",
+        "lifecycle state machine",
+        "rcl_lifecycle_com_interface",
+        "rcl_print_transition_map",
+        "gtest",
+        "gmock",
+        "ament_cmake_gtest",
+        "ament_cmake_gmock",
+        "rosdoc2",
+        "TRACETOOLS",
+        "tf2 0.45.3",
+        "launch_tutorial",
+        "ament_python",
+        "rcl_action"
+      ],
+      "entities": [
+        {
+          "name": "#1058",
+          "type": "Other"
+        },
+        {
+          "name": "gmock",
+          "type": "Tool"
+        },
+        {
+          "name": "options struct",
+          "type": "Concept"
+        },
+        {
+          "name": "rosdoc2",
+          "type": "Tool"
+        },
+        {
+          "name": "gtest",
+          "type": "Tool"
+        },
+        {
+          "name": "#938",
+          "type": "PullRequest"
+        },
+        {
+          "name": "TRACETOOLS",
+          "type": "Tool"
+        },
+        {
+          "name": "ament_add_gtest",
+          "type": "Tool"
+        },
+        {
+          "name": "rcl_lifecycle_com_interface",
+          "type": "Concept"
+        },
+        {
+          "name": "#856",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#956",
+          "type": "PullRequest"
+        },
+        {
+          "name": "ament_add_gmock",
+          "type": "Tool"
+        },
+        {
+          "name": "rcl_lifecycle",
+          "type": "Package"
+        },
+        {
+          "name": "ament_cmake_gmock",
+          "type": "Package"
+        },
+        {
+          "name": "TAGFILES",
+          "type": "Concept"
+        },
+        {
+          "name": "tf2 0.45.3",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "ament_cmake_gtest",
+          "type": "Package"
+        },
+        {
+          "name": "lifecycle state machine",
+          "type": "Concept"
+        },
+        {
+          "name": "rcl_print_transition_map",
+          "type": "Concept"
+        },
+        {
+          "name": "launch_tutorial",
+          "type": "Package"
+        },
+        {
+          "name": "APPEND_ENV",
+          "type": "Parameter"
+        },
+        {
+          "name": "ament_python",
+          "type": "Concept"
+        },
+        {
+          "name": "#606",
+          "type": "PullRequest"
+        },
+        {
+          "name": "#425",
+          "type": "PullRequest"
+        },
+        {
+          "name": "rcl_action",
+          "type": "Package"
+        },
+        {
+          "name": "#1202",
+          "type": "PullRequest"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:tf2:0.45.3:7",
+        "docs:humble:001b56bdabadce2a",
+        "docs:humble:1f3c2c863714eb81",
+        "docs:humble:3e4e0543946e7f65",
+        "docs:humble:43b88d96c9ae7204",
+        "docs:humble:53a0f0ab0d4ad48a",
+        "docs:humble:58c63dda680eb3f1",
+        "docs:humble:628b15da4b51b272",
+        "docs:humble:6d1259e3d0e4d2d2",
+        "docs:humble:951399b557d1827c",
+        "docs:humble:a47ba43bf9cf08bc",
+        "docs:humble:a531d4be65a16941",
+        "docs:humble:b0e9c3806be5eff5",
+        "docs:humble:b9a4f97a861699be",
+        "docs:humble:cf5e4c69155868d8"
+      ]
+    },
+    {
+      "id": "C12",
+      "size": 26,
+      "title": "ROS 2 geometry2 与 tf2 相关社区摘要",
+      "summary": "该社区主要围绕 ROS 2 的 geometry2、tf2_eigen 及相关包展开，涉及 tf2 cache、Twist 插值、twist transformation 和 C++17 等概念。关键关系包括 ament_cmake_ros 依赖 geometry2，tf2 cache 影响 BufferCore::walkToTopParent，tf2_eigen 影响 clang build warnings，以及多个 PullRequest 与 C++17、image_common、common_interfaces 等实体相关。",
+      "key_entities": [
+        "geometry2",
+        "tf2_eigen",
+        "tf2 cache",
+        "C++17",
+        "BufferCore::walkToTopParent",
+        "ament_cmake_ros",
+        "Twist interpolator",
+        "clang build warnings"
+      ],
+      "entities": [
+        {
+          "name": "BufferCore::walkToTopParent",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "#594",
+          "type": "PullRequest"
+        },
+        {
+          "name": "ament_cmake_ros",
+          "type": "Package"
+        },
+        {
+          "name": "obsolete headers",
+          "type": "Concept"
+        },
+        {
+          "name": "twist transformation",
+          "type": "Concept"
+        },
+        {
+          "name": "rcl",
+          "type": "Package"
+        },
+        {
+          "name": "BUILD_TESTING",
+          "type": "Concept"
+        },
+        {
+          "name": "0.36.1",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "std::list",
+          "type": "Concept"
+        },
+        {
+          "name": "#658",
+          "type": "PullRequest"
+        },
+        {
+          "name": "TimeCache::findClosest",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "image_common",
+          "type": "Package"
+        },
+        {
+          "name": "common_interfaces",
+          "type": "Package"
+        },
+        {
+          "name": "tf2_eigen",
+          "type": "Package"
+        },
+        {
+          "name": "#215",
+          "type": "PullRequest"
+        },
+        {
+          "name": "console_bridge",
+          "type": "Package"
+        },
+        {
+          "name": "rclcpp::Executor",
+          "type": "Concept"
+        },
+        {
+          "name": "tf2 cache",
+          "type": "Concept"
+        },
+        {
+          "name": "clang build warnings",
+          "type": "Symptom"
+        },
+        {
+          "name": "#1031",
+          "type": "PullRequest"
+        },
+        {
+          "name": "geometry2",
+          "type": "Package"
+        },
+        {
+          "name": "Alejand",
+          "type": "Other"
+        },
+        {
+          "name": "ExtrapolationException",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "#267",
+          "type": "PullRequest"
+        },
+        {
+          "name": "C++17",
+          "type": "Concept"
+        },
+        {
+          "name": "Twist interpolator",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:tf2:0.36.1:15",
+        "docs:humble:3665ee525e4a4233",
+        "docs:humble:5a66d7494a9fbc1c",
+        "docs:humble:69bf6c429891f8da",
+        "docs:humble:85e4a5cfe067de9a",
+        "docs:humble:aa96bad2ea625bc8",
+        "docs:humble:b4856136543b5ea8",
+        "docs:humble:c3a29b53807ac373",
+        "docs:humble:e980542586591a1a",
+        "docs:humble:faabf00c8213c297"
+      ]
+    },
+    {
+      "id": "C13",
+      "size": 21,
+      "title": "ROS 2 tf2_ros 与 robot_state_publisher 社区",
+      "summary": "该社区围绕 ROS 2 的 tf2_ros 包及其相关工具、节点和参数展开，涉及 tf2_ros headers、static_transform_publisher、TransformListener 等实体。主要关系包括 tf2_ros 与 tf2_ros_py、TransformListener 的组成关系，以及 robot_state_publisher 与 use_tf_static、use_robot_description_topic、robot_description 的参数和关联关系。此外还记录了 Foxy 版本中的引入或移除变化，以及 tf2_ros 相关的弃用警告症状。",
+      "key_entities": [
+        "tf2_ros",
+        "tf2_ros_py",
+        "robot_state_publisher",
+        "TransformListener",
+        "static_transform_publisher",
+        "/tf_static",
+        "use_tf_static",
+        "use_robot_description_topic",
+        "robot_description",
+        "Foxy"
+      ],
+      "entities": [
+        {
+          "name": "tf2_ros headers",
+          "type": "Concept"
+        },
+        {
+          "name": "tf2_ros deprecation warning",
+          "type": "Symptom"
+        },
+        {
+          "name": "orocos_kdl_vendor",
+          "type": "Package"
+        },
+        {
+          "name": "ros2 topic list",
+          "type": "Tool"
+        },
+        {
+          "name": "ros2 topic echo",
+          "type": "Tool"
+        },
+        {
+          "name": "static_transform_publisher",
+          "type": "Tool"
+        },
+        {
+          "name": "use_tf_static",
+          "type": "Parameter"
+        },
+        {
+          "name": "deprecated tf2_ros headers",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "PushRosNamespace",
+          "type": "Concept"
+        },
+        {
+          "name": "robot_description",
+          "type": "Concept"
+        },
+        {
+          "name": "ros2/geometry2#390",
+          "type": "PullRequest"
+        },
+        {
+          "name": "tf2_ros",
+          "type": "Package"
+        },
+        {
+          "name": "ComposableNode",
+          "type": "Node"
+        },
+        {
+          "name": "Foxy",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "TransformListener",
+          "type": "Node"
+        },
+        {
+          "name": "/tf_static",
+          "type": "Concept"
+        },
+        {
+          "name": "robot_state_publisher",
+          "type": "Node"
+        },
+        {
+          "name": "tf2_ros warning",
+          "type": "Symptom"
+        },
+        {
+          "name": "tf2_ros_py",
+          "type": "Package"
+        },
+        {
+          "name": "use_robot_description_topic",
+          "type": "Parameter"
+        },
+        {
+          "name": "setup.cfg",
+          "type": "Other"
+        }
+      ],
+      "evidence_chunks": [
+        "docs:humble:12a29b9e75a1cc5e",
+        "docs:humble:32579993fd5a063e",
+        "docs:humble:4cf01557e0e19536",
+        "docs:humble:4e902136adfb1a8a",
+        "docs:humble:5a66d7494a9fbc1c",
+        "docs:humble:5d7a156204c4611b",
+        "docs:humble:66b4578e3c81df21",
+        "docs:humble:6eed51c2a32a2485",
+        "docs:humble:78b4c97f69b707f5",
+        "docs:humble:8d3f44129a971b25",
+        "docs:humble:947a6e501cde00c3",
+        "docs:humble:9f4ccc7eb5ebf900",
+        "docs:humble:9fbed98c50f3ebbf",
+        "docs:humble:a15fdba9e6440352",
+        "docs:humble:a955ed1fdfbb3a56",
+        "docs:humble:aad9b0c6f9ff7d6b",
+        "docs:humble:f7792c3d45bfc686"
+      ]
+    },
+    {
+      "id": "C14",
+      "size": 11,
+      "title": "Nav2 Lifecycle Manager 超时与重试问题",
+      "summary": "该社区围绕 nav2_lifecycle_manager 包中的 Lifecycle Manager 节点，讨论 change_state 超时、服务超时及节点崩溃后无限等待等生命周期管理问题。关键参数包括 service_timeout、transition_retry_count 和 transition_retry_delay，相关议题涉及 nav2:6556 与 nav2:6041，并记录了关闭时段错误等症状。",
+      "key_entities": [
+        "nav2_lifecycle_manager",
+        "Lifecycle Manager",
+        "change_state timeout",
+        "service_timeout",
+        "transition_retry_count",
+        "transition_retry_delay",
+        "nav2:6556",
+        "nav2:6041",
+        "segfault on shutdown",
+        "wait indefinitely for a crashed node response"
+      ],
+      "entities": [
+        {
+          "name": "service_timeout",
+          "type": "Parameter"
+        },
+        {
+          "name": "transition_retry_count",
+          "type": "Parameter"
+        },
+        {
+          "name": "nav2:6556",
+          "type": "Issue"
+        },
+        {
+          "name": "Lifecycle Manager",
+          "type": "Node"
+        },
+        {
+          "name": "segfault on shutdown",
+          "type": "Symptom"
+        },
+        {
+          "name": "change_state",
+          "type": "Concept"
+        },
+        {
+          "name": "nav2_lifecycle_manager",
+          "type": "Package"
+        },
+        {
+          "name": "transition_retry_delay",
+          "type": "Parameter"
+        },
+        {
+          "name": "wait indefinitely for a crashed node response",
+          "type": "Symptom"
+        },
+        {
+          "name": "nav2:6041",
+          "type": "Issue"
+        },
+        {
+          "name": "change_state timeout",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "comment:nav2:5807882587",
+        "issue:nav2:6041",
+        "issue:nav2:6556",
+        "issue:nav2:6565",
+        "issue:nav2:6690"
+      ]
+    },
+    {
+      "id": "C15",
+      "size": 11,
+      "title": "Nav2 数据竞争与 TSan 问题社区",
+      "summary": "该社区围绕 Nav2 中的 data race 问题展开，涉及 TSan 工具以及 nav2_controller 包。Issue nav2:6458 提及 managed_nodes_state_、TSan、CreateDiagnostic() 和 setState()，而 Costmap2D::updateOrigin() 与 FeasiblePathHandler::transformLocalPlan() 均与 data race 相关并提及 nav2_controller。TSan 和 Costmap2DROS 还提及 Issue nav2:6450。",
+      "key_entities": [
+        "nav2:6458",
+        "nav2:6450",
+        "data race",
+        "TSan",
+        "nav2_controller",
+        "Costmap2D::updateOrigin()",
+        "FeasiblePathHandler::transformLocalPlan()",
+        "Costmap2DROS",
+        "managed_nodes_state_",
+        "CreateDiagnostic()",
+        "setState()"
+      ],
+      "entities": [
+        {
+          "name": "nav2:6458",
+          "type": "Issue"
+        },
+        {
+          "name": "managed_nodes_state_",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "Costmap2D::updateOrigin()",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "CreateDiagnostic()",
+          "type": "Concept"
+        },
+        {
+          "name": "FeasiblePathHandler::transformLocalPlan()",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "setState()",
+          "type": "Concept"
+        },
+        {
+          "name": "TSan",
+          "type": "Tool"
+        },
+        {
+          "name": "Costmap2DROS",
+          "type": "Node"
+        },
+        {
+          "name": "nav2:6450",
+          "type": "Issue"
+        },
+        {
+          "name": "data race",
+          "type": "Symptom"
+        },
+        {
+          "name": "nav2_controller",
+          "type": "Package"
+        }
+      ],
+      "evidence_chunks": [
+        "issue:nav2:6450",
+        "issue:nav2:6458",
+        "issue:nav2:6478"
+      ]
+    },
+    {
+      "id": "C16",
+      "size": 7,
+      "title": "Nav2 平滑器与参数处理社区",
+      "summary": "该社区围绕 Issue #4907 展开，涉及 nav2_smoother 和 nav2_smoother_server 两个包及其相关节点。SimpleSmoother、SmootherServer 和 SavitzkyGolaySmoother 分别与这些包存在 PART_OF 关系，而 nav2_smoother_server 与 ParameterHandler 相关，Issue 也提及了 ParameterHandler。",
+      "key_entities": [
+        "#4907",
+        "SimpleSmoother",
+        "nav2_smoother",
+        "nav2_smoother_server",
+        "SmootherServer",
+        "SavitzkyGolaySmoother",
+        "ParameterHandler"
+      ],
+      "entities": [
+        {
+          "name": "#4907",
+          "type": "Issue"
+        },
+        {
+          "name": "SimpleSmoother",
+          "type": "Node"
+        },
+        {
+          "name": "nav2_smoother",
+          "type": "Package"
+        },
+        {
+          "name": "nav2_smoother_server",
+          "type": "Node"
+        },
+        {
+          "name": "SmootherServer",
+          "type": "Node"
+        },
+        {
+          "name": "SavitzkyGolaySmoother",
+          "type": "Node"
+        },
+        {
+          "name": "ParameterHandler",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "issue:nav2:6628"
+      ]
+    },
+    {
+      "id": "C17",
+      "size": 6,
+      "title": "rclcpp 节点与生命周期节点关系社区",
+      "summary": "该社区围绕 rclcpp 节点相关概念展开，核心实体包括 rclcpp::Node、rclcpp_lifecycle::LifecycleNode 和 rclcpp::NodeInterfaces<>。关系上，rclcpp::Node 影响 PullRequest #2228，并与 NodeInterfaces<> 相关、依赖 SimpleNode；NodeInterfaces<> 与 LifecycleNode 相关，而 LifecycleNode 依赖 LifecycleTalker。",
+      "key_entities": [
+        "rclcpp::Node",
+        "rclcpp_lifecycle::LifecycleNode",
+        "rclcpp::NodeInterfaces<>",
+        "#2228",
+        "SimpleNode",
+        "LifecycleTalker"
+      ],
+      "entities": [
+        {
+          "name": "rclcpp_lifecycle::LifecycleNode",
+          "type": "Concept"
+        },
+        {
+          "name": "rclcpp::Node",
+          "type": "Concept"
+        },
+        {
+          "name": "#2228",
+          "type": "PullRequest"
+        },
+        {
+          "name": "SimpleNode",
+          "type": "Node"
+        },
+        {
+          "name": "LifecycleTalker",
+          "type": "Node"
+        },
+        {
+          "name": "rclcpp::NodeInterfaces<>",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "docs:humble:260d9d7c5064d721",
+        "docs:humble:26276813550e78f6",
+        "docs:humble:63098e2f5b8570f3",
+        "docs:humble:6da72df45ea1d8d1"
+      ]
+    },
+    {
+      "id": "C18",
+      "size": 6,
+      "title": "tf2 0.45.7 变更与代码风格讨论",
+      "summary": "该社区围绕 tf2 0.45.7 版本变更展开，涉及 PullRequest #902 和 #903 以及错误符号 tf2:: 和 local variable tf2。主要关系是 #902、#903 和 local variable tf2 均提及 tf2 0.45.7，而 tf2 0.45.7 又提及 CPP style 与 tf2::。",
+      "key_entities": [
+        "tf2 0.45.7",
+        "#902",
+        "#903",
+        "tf2::",
+        "local variable tf2",
+        "CPP style"
+      ],
+      "entities": [
+        {
+          "name": "#903",
+          "type": "PullRequest"
+        },
+        {
+          "name": "tf2::",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "tf2 0.45.7",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "CPP style",
+          "type": "Concept"
+        },
+        {
+          "name": "local variable tf2",
+          "type": "ErrorSymbol"
+        },
+        {
+          "name": "#902",
+          "type": "PullRequest"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:tf2:0.45.7:3",
+        "changelog:tf2:0.45.7:4"
+      ]
+    },
+    {
+      "id": "C19",
+      "size": 6,
+      "title": "tf2 0.42.2 与 TransformStorage 相关变更",
+      "summary": "该社区围绕 tf2 0.42.2 版本变更记录展开，核心概念是 TransformStorage。frame_id_ 和 child_frame_id_ 两个参数与 TransformStorage 存在 HAS_PARAMETER 关系，tf2 0.42.2 提及 TransformStorage 和 UINT32_MAX，并与 PullRequest #783 相关。",
+      "key_entities": [
+        "tf2 0.42.2",
+        "TransformStorage",
+        "frame_id_",
+        "child_frame_id_",
+        "UINT32_MAX",
+        "#783"
+      ],
+      "entities": [
+        {
+          "name": "frame_id_",
+          "type": "Parameter"
+        },
+        {
+          "name": "child_frame_id_",
+          "type": "Parameter"
+        },
+        {
+          "name": "tf2 0.42.2",
+          "type": "ReleaseVersion"
+        },
+        {
+          "name": "TransformStorage",
+          "type": "Concept"
+        },
+        {
+          "name": "#783",
+          "type": "PullRequest"
+        },
+        {
+          "name": "UINT32_MAX",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "changelog:tf2:0.42.2:10"
+      ]
+    },
+    {
+      "id": "C20",
+      "size": 5,
+      "title": "ament_cmake_auto 相关实体与关系",
+      "summary": "该社区围绕 ROS 2 的 ament_cmake_auto 包展开，涉及 ament_auto_add_library 和 ament_auto_add_gtest 两个工具，以及 SYSTEM 和 INTERFACE 两个概念。ament_cmake_auto 提及这两个工具并与 SYSTEM 相关，ament_auto_add_library 则与 INTERFACE 相关。",
+      "key_entities": [
+        "ament_cmake_auto",
+        "ament_auto_add_library",
+        "ament_auto_add_gtest",
+        "SYSTEM",
+        "INTERFACE"
+      ],
+      "entities": [
+        {
+          "name": "ament_cmake_auto",
+          "type": "Package"
+        },
+        {
+          "name": "SYSTEM",
+          "type": "Concept"
+        },
+        {
+          "name": "ament_auto_add_gtest",
+          "type": "Tool"
+        },
+        {
+          "name": "ament_auto_add_library",
+          "type": "Tool"
+        },
+        {
+          "name": "INTERFACE",
+          "type": "Concept"
+        }
+      ],
+      "evidence_chunks": [
+        "docs:humble:b580c15c5fb778a1"
+      ]
+    }
+  ]
+}

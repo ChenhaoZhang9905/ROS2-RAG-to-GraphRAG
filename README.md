@@ -188,6 +188,36 @@ python eval/eval_hybrid.py --gold eval/gold_graph.json --collection ros2_small_v
 - `TF_OLD_DATA` 缺口已改为不拿包名兜底：图谱事实/证据 0/0；`How to configure Nav2 planner plugin?` 仍会返回 rviz 相关 docs（小库无 Nav2 docs），记为已知误报。
 - 30 条样本较小、纯向量已接近天花板；下一版应加入更多改写/跨版本/多跳题，并把图谱扩到 `corpus_slim` 后再判断 Hit@5 收益。
 
+### GraphRAG C 试点（社区摘要 + global search）
+
+在 412 条小库上跑了一版轻量 C：LLM 实体关系抽取 → Louvain 社区 → 社区摘要 → global search，与向量 RAG / 当前混合 RAG 在 6 条全局主题问题上对比。
+
+```bash
+# 需要 EduAgent_Pro/.env.local 中的 DEEPSEEK_API_KEY；C 试点使用 deepseek-chat
+python ROS2_data/graphrag_c/extract.py --reset
+python ROS2_data/graphrag_c/community.py
+python eval/eval_graphrag_c.py
+```
+
+构建规模：
+- 抽取：942 实体、806 关系；71 次 LLM 调用、约 110,816 tokens
+- 社区：229 个 Louvain 社区，摘要前 20 个；社区摘要 20 次调用、22,081 tokens
+- 社区规模 top：84 / 82 / 54 / 51 / 50；模块度 0.878
+
+6 条全局问题平均分（0–5，LLM judge 同模型评审，仅作相对参考）：
+
+| 模式 | Coverage | Correctness | Faithfulness | 平均 ms |
+| --- | ---: | ---: | ---: | ---: |
+| vector RAG | 2.67 | 4.33 | 4.83 | 3109.8 |
+| hybrid RAG | 2.67 | 4.33 | 5.00 | 2694.3 |
+| C-global | 3.33 | 4.17 | 4.83 | 2637.3 |
+
+结论：
+- C-global 的**覆盖度更高**（+0.66），尤其在“参数处理主题”“controller_interface/controller_manager 变更主题”“tf2 用途与问题”“命令行/YAML 配置”上；适合全局主题/总结类问题。
+- 正确性略低（4.17 vs 4.33）：C 的社区摘要有时缺具体细节，且当前只按关键词选 6 个社区，选错社区会漏点（如 G2/G6）。
+- 当前 hybrid 在精确版本/报错/局部查询上更稳；建议把 C-global 作为**全局主题通道**，与现有 hybrid-local 并存，不替换。
+- 6 条问题、同模型评审、只摘要 20/229 个社区，样本小；下一版应扩问题集、改社区选择（embedding/LLM 路由）、做人工复核。
+
 ## 可选 LLM 改写
 
 不配置任何 Key 时，系统完全使用规则改写。需要 LLM 辅助（策略选择、HyDE、子查询、回溯）时设置：
