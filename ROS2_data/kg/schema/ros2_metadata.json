@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0-m1",
-  "scope": "version_change,error_diagnosis",
-  "description": "ROS 2 知识图谱 M1 子集：changelog 版本/PR 链路 + issue/comment 的 error_diagnosis 症状/错误符号/包。",
+  "version": "0.3.0-m2",
+  "scope": "version_change,error_diagnosis,config_howto",
+  "description": "ROS 2 知识图谱 M2 子集：M0 版本链路 + M1 错误诊断 + M2 docs 配置/参数/节点/章节。",
   "labels": [
     {
       "name": "Package",
@@ -65,6 +65,37 @@
       ]
     },
     {
+      "name": "DocSection",
+      "description": "文档章节（source + section 聚合）",
+      "properties": [
+        {"name": "source", "description": "来源路径"},
+        {"name": "section", "description": "章节标题"},
+        {"name": "distros", "description": "适用发行版列表"}
+      ]
+    },
+    {
+      "name": "Parameter",
+      "description": "ROS 参数，如 use_sim_time / qos_overrides",
+      "properties": [
+        {"name": "name", "description": "参数名"},
+        {"name": "kind", "description": "ros_parameter"}
+      ]
+    },
+    {
+      "name": "Node",
+      "description": "ROS 节点，如 parameter_blackboard / robot_state_publisher",
+      "properties": [
+        {"name": "name", "description": "节点名"}
+      ]
+    },
+    {
+      "name": "Plugin",
+      "description": "插件（M2 预留，当前小库 docs 未抽到具体插件）",
+      "properties": [
+        {"name": "name", "description": "插件名"}
+      ]
+    },
+    {
       "name": "Chunk",
       "description": "证据片段，ID 与 Milvus/语料一致；正文不落图",
       "properties": [
@@ -83,6 +114,12 @@
     {"type": "HAS_SYMPTOM", "from": "Issue", "to": "Symptom", "description": "issue 表现出的症状"},
     {"type": "AFFECTS", "from": "Issue", "to": "Package", "description": "issue 影响的包"},
     {"type": "REPORTED_IN", "from": "ErrorSymbol", "to": "Issue", "description": "错误符号出现在某 issue"},
+    {"type": "MENTIONS", "from": "DocSection", "to": "Parameter", "description": "文档章节提到某参数"},
+    {"type": "MENTIONS", "from": "DocSection", "to": "Node", "description": "文档章节提到某节点"},
+    {"type": "MENTIONS", "from": "DocSection", "to": "Plugin", "description": "文档章节提到某插件"},
+    {"type": "HAS_PARAMETER", "from": "Node", "to": "Parameter", "description": "节点配置某参数（同块共现）"},
+    {"type": "PART_OF", "from": "Chunk", "to": "DocSection", "description": "片段属于某文档章节"},
+    {"type": "CONFIGURED_BY", "from": "Plugin", "to": "Parameter", "description": "插件由某参数配置（M2 预留）"},
     {"type": "HAS_EVIDENCE", "from": "ReleaseVersion", "to": "Chunk", "description": "版本的证据片段"},
     {"type": "HAS_EVIDENCE", "from": "Issue", "to": "Chunk", "description": "issue 的证据片段"},
     {"type": "HAS_EVIDENCE", "from": "Comment", "to": "Chunk", "description": "评论的证据片段"},
@@ -95,6 +132,12 @@
     {"from": "Issue", "rel_type": "HAS_SYMPTOM", "to": "Symptom"},
     {"from": "Issue", "rel_type": "AFFECTS", "to": "Package"},
     {"from": "ErrorSymbol", "rel_type": "REPORTED_IN", "to": "Issue"},
+    {"from": "DocSection", "rel_type": "MENTIONS", "to": "Parameter"},
+    {"from": "DocSection", "rel_type": "MENTIONS", "to": "Node"},
+    {"from": "DocSection", "rel_type": "MENTIONS", "to": "Plugin"},
+    {"from": "Node", "rel_type": "HAS_PARAMETER", "to": "Parameter"},
+    {"from": "Chunk", "rel_type": "PART_OF", "to": "DocSection"},
+    {"from": "Plugin", "rel_type": "CONFIGURED_BY", "to": "Parameter"},
     {"from": "ReleaseVersion", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},
     {"from": "Issue", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},
     {"from": "Comment", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},

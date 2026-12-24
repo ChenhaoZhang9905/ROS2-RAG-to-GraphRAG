@@ -9,6 +9,10 @@
           "description": ""
         },
         {
+          "name": "distros",
+          "description": ""
+        },
+        {
           "name": "doc_type",
           "description": ""
         },
@@ -41,11 +45,37 @@
       ]
     },
     {
+      "name": "DocSection",
+      "description": "",
+      "properties": [
+        {
+          "name": "distros",
+          "description": ""
+        },
+        {
+          "name": "doc_type",
+          "description": ""
+        },
+        {
+          "name": "section",
+          "description": ""
+        },
+        {
+          "name": "source",
+          "description": ""
+        }
+      ]
+    },
+    {
       "name": "Entity",
       "description": "",
       "properties": [
         {
           "name": "chunk_index",
+          "description": ""
+        },
+        {
+          "name": "distros",
           "description": ""
         },
         {
@@ -159,11 +189,35 @@
       ]
     },
     {
+      "name": "Node",
+      "description": "",
+      "properties": [
+        {
+          "name": "name",
+          "description": ""
+        }
+      ]
+    },
+    {
       "name": "Package",
       "description": "",
       "properties": [
         {
           "name": "ecosystem",
+          "description": ""
+        },
+        {
+          "name": "name",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Parameter",
+      "description": "",
+      "properties": [
+        {
+          "name": "kind",
           "description": ""
         },
         {
@@ -265,6 +319,28 @@
       ]
     },
     {
+      "type": "HAS_PARAMETER",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
+    {
       "type": "HAS_RELEASE",
       "description": "",
       "properties": [
@@ -331,6 +407,28 @@
       ]
     },
     {
+      "type": "MENTIONS",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
+    {
       "type": "ON",
       "description": "",
       "properties": [
@@ -344,6 +442,24 @@
         },
         {
           "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "type": "PART_OF",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
           "description": ""
         },
         {
@@ -388,6 +504,11 @@
     },
     {
       "from": "Entity",
+      "rel_type": "HAS_PARAMETER",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
       "rel_type": "HAS_RELEASE",
       "to": "Entity"
     },
@@ -403,7 +524,17 @@
     },
     {
       "from": "Entity",
+      "rel_type": "MENTIONS",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
       "rel_type": "ON",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
+      "rel_type": "PART_OF",
       "to": "Entity"
     },
     {

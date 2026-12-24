@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve()
 ROS2_DIR = HERE.parents[1]
 sys.path.insert(0, str(ROS2_DIR))
 
+from kg.retrieve.config_retriever import ConfigHowToRetriever  # noqa: E402
 from kg.retrieve.error_retriever import ErrorDiagnosisRetriever  # noqa: E402
 from kg.retrieve.graph_retriever import VersionChangeRetriever  # noqa: E402
 from kg.store.neo4j_client import Neo4jClient  # noqa: E402
@@ -56,10 +57,26 @@ def print_error_result(result, chunks):
             print(f"      证据：{ev}\n        {text}")
 
 
+def print_config_result(result, chunks):
+    print(f"\n查询：{result['query']}")
+    print(f"意图：{result['intent']}　实体：{result['entities']}")
+    facts = result["facts"]
+    print(f"结果：{len(facts)} 条　耗时：{result['elapsed_ms']} ms")
+    for i, fact in enumerate(facts, 1):
+        print(f"\n  [{i}] {fact['source']} | {fact['section'][:90]}")
+        print(f"      参数：{fact['parameters'] or '-'}　节点：{fact['nodes'] or '-'}　"
+              f"匹配：{fact.get('matched')}　distros：{fact.get('distros') or '-'}")
+        for ev in fact["evidence"][:2]:
+            row = chunks.get(ev)
+            text = (row or {}).get("text", "")[:180].replace("\n", " ")
+            print(f"      证据：{ev}\n        {text}")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--query", required=True)
-    p.add_argument("--intent", default="auto", choices=["auto", "version_change", "error_diagnosis"])
+    p.add_argument("--intent", default="auto",
+                   choices=["auto", "version_change", "error_diagnosis", "config_howto"])
     p.add_argument("--limit", type=int, default=20)
     p.add_argument("--json", action="store_true")
     p.add_argument("--stats", action="store_true")
@@ -87,8 +104,14 @@ def main():
                 print(json.dumps(result, ensure_ascii=False, indent=2))
             else:
                 print_error_result(result, load_chunks())
+        elif intent == "config_howto":
+            result = ConfigHowToRetriever(client).retrieve(args.query, limit=args.limit)
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print_config_result(result, load_chunks())
         else:
-            print(f"当前图谱 M0/M1 仅支持 version_change / error_diagnosis，识别为：{intent}")
+            print(f"当前图谱 M0/M1/M2 仅支持 version_change / error_diagnosis / config_howto，识别为：{intent}")
     finally:
         client.close()
 

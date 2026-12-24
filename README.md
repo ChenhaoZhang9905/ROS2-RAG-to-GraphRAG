@@ -107,12 +107,12 @@ python eval/test_understanding.py
 
 两个脚本都会加载 BGE-M3 并连接 Milvus，只读，不写入数据。
 
-## 知识图谱 M0/M1（version_change + error_diagnosis）
+## 知识图谱 M0/M1/M2（version_change + error_diagnosis + config_howto）
 
-当前已实现 M0/M1 试点：只用 **规则抽取**（不调 LLM），从 412 条小库中取 changelog / issue / comment 建图：
+当前已实现 M0/M1/M2 试点：只用 **规则抽取**（不调 LLM），从 412 条小库中取 changelog / issue / comment / docs 建图：
 - M0：`version_change`（changelog 的 Package → ReleaseVersion → PullRequest → 证据）
 - M1：`error_diagnosis`（Symptom / ErrorSymbol / Package → Issue → Comment）
-- docs 与 `config_howto` 留到 M2。
+- M2：`config_howto`（Parameter / Node / DocSection → Chunk）
 
 ```bash
 # 1. 启动 Neo4j 5 Community（端口 127.0.0.1:7474 / 7687，默认密码 ros2kg123）
@@ -121,7 +121,8 @@ docker compose -f deploy/docker-compose.neo4j.yml up -d
 # 2. 规则抽取 -> 导入 -> 导出元数据
 python ROS2_data/kg/build/extract_changelog.py
 python ROS2_data/kg/build/extract_error.py
-python ROS2_data/kg/build/import_neo4j.py --graph ROS2_data/kg_data/m1_graph.json --reset
+python ROS2_data/kg/build/extract_docs.py
+python ROS2_data/kg/build/import_neo4j.py --graph ROS2_data/kg_data/m2_graph.json --reset
 python ROS2_data/kg/build/export_metadata.py
 
 # 3. 图谱查询（--intent auto 会按意图路由；也可显式指定）
@@ -129,17 +130,23 @@ python ROS2_data/kg/query_graph.py --query "controller_interface 2.15.0 remove a
 python ROS2_data/kg/query_graph.py --query "controller_manager 6.5.0"
 python ROS2_data/kg/query_graph.py --query "Lifecycle Manager change_state timeout"
 python ROS2_data/kg/query_graph.py --query "MPPI controller ignores publish_optimal_trajectory parameter"
+python ROS2_data/kg/query_graph.py --query "How to set use_sim_time?"
+python ROS2_data/kg/query_graph.py --query "How to configure qos_overrides?"
 
-# 4. M0/M1 验证（需要本地 Neo4j）
+# 4. M0/M1/M2 验证（需要本地 Neo4j）
 python eval/test_graph_m0.py
 python eval/test_graph_m1.py
+python eval/test_graph_m2.py
 ```
 
-M1 当前图谱：**451 个节点、455 条边**：
-- 节点：Package 23（含 nav2 包）/ ReleaseVersion 102 / PullRequest 107 / Issue 24 / Comment 4 / Chunk 177 / Symptom 12 / ErrorSymbol 2
-- 关系：HAS_RELEASE 102 / INCLUDES_PR 107 / HAS_EVIDENCE 177 / ON 4 / HAS_SYMPTOM 31 / AFFECTS 31 / REPORTED_IN 3
+M2 当前图谱：**886 个节点、724 条边**：
+- 节点：Package 23 / ReleaseVersion 102 / PullRequest 107 / Issue 24 / Comment 4 / Chunk 412 / Symptom 12 / ErrorSymbol 2 / DocSection 190 / Parameter 6 / Node 4
+- 关系：HAS_RELEASE 102 / INCLUDES_PR 107 / HAS_EVIDENCE 177 / ON 4 / HAS_SYMPTOM 31 / AFFECTS 31 / REPORTED_IN 3 / PART_OF 235 / MENTIONS 30 / HAS_PARAMETER 4
 
-`FIXES` 关系在 schema 中预留，当前小库仍为 0 条（issue 与 changelog PR 无直接交叉引用）；`TF_OLD_DATA` 等错误码不在小库语料中，查询返回 0 条；`config_howto` 待 M2。
+已知边界：
+- `FIXES` 仍为 0 条（issue 与 changelog PR 无直接交叉引用）
+- `TF_OLD_DATA` 等错误码不在小库语料中，查询返回 0 条
+- 小库 docs 是 ROS 通用文档，不含 Nav2 的 `reverse_penalty` / `publish_optimal_trajectory` 等参数；`config_howto` 只抽取 docs 中实际出现的 6 个参数、4 个节点和 190 个章节，不硬造节点
 
 ## 可选 LLM 改写
 

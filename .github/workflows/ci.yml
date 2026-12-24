@@ -81,9 +81,13 @@ jobs:
         run: python ROS2_data/kg/build/extract_changelog.py
       - name: Extract M1 graph
         run: python ROS2_data/kg/build/extract_error.py
-      - name: Import M1 graph
-        run: python ROS2_data/kg/build/import_neo4j.py --graph ROS2_data/kg_data/m1_graph.json --reset
+      - name: Extract M2 graph
+        run: python ROS2_data/kg/build/extract_docs.py
+      - name: Import M2 graph
+        run: python ROS2_data/kg/build/import_neo4j.py --graph ROS2_data/kg_data/m2_graph.json --reset
       - name: Run M0 graph tests
         run: python eval/test_graph_m0.py
       - name: Run M1 graph tests
         run: python eval/test_graph_m1.py
+      - name: Run M2 graph tests
+        run: python eval/test_graph_m2.py
