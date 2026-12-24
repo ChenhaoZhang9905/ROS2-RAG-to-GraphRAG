@@ -2,18 +2,18 @@
 import re
 
 SYMPTOM_RULES = [
-    ("deadlock", ["deadlock"]),
-    ("data_race", ["data race", "race condition", "tsan"]),
-    ("lock_order_inversion", ["lock-order inversion"]),
-    ("crash", ["crash", "crashes", "segfault", "segmentation fault"]),
-    ("timeout", ["timeout", "timed out", "wait indefinitely"]),
-    ("use_after_free", ["uaf", "use-after-free", "use after free"]),
-    ("high_cpu_usage", ["high cpu usage"]),
-    ("parameter_ignored", ["ignores", "no effect", "not from param"]),
-    ("invalid_configuration", ["invalid configuration", "configuration errors", "invalid config"]),
-    ("load_failure", ["fails to load", "failed to load", "load failure", "readiness failures"]),
-    ("stale_transform", ["stale transform", "stale transformations", "transform look-ups"]),
-    ("division_by_zero", ["division by zero"]),
+    ("deadlock", ["deadlock", "死锁"]),
+    ("data_race", ["data race", "race condition", "tsan", "数据竞争", "竞争"]),
+    ("lock_order_inversion", ["lock-order inversion", "锁顺序反转"]),
+    ("crash", ["crash", "crashes", "crashed", "segfault", "segmentation fault", "崩溃", "段错误"]),
+    ("timeout", ["timeout", "timed out", "wait indefinitely", "超时"]),
+    ("use_after_free", ["uaf", "use-after-free", "use after free", "释放后使用"]),
+    ("high_cpu_usage", ["high cpu usage", "高 cpu", "高cpu", "cpu 占用高", "cpu占用高"]),
+    ("parameter_ignored", ["ignores", "no effect", "not from param", "忽略"]),
+    ("invalid_configuration", ["invalid configuration", "configuration errors", "invalid config", "无效配置"]),
+    ("load_failure", ["fails to load", "failed to load", "load failure", "readiness failures", "加载失败"]),
+    ("stale_transform", ["stale transform", "stale transformations", "transform look-ups", "过期变换"]),
+    ("division_by_zero", ["division by zero", "除零"]),
 ]
 
 NAV2_PACKAGES = [

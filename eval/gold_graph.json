@@ -1,0 +1,305 @@
+[
+  {
+    "id": "V01",
+    "q": "Which controller_interface release removed automatic declaration of parameters?",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:controller_interface:2.15.0:1"],
+    "gold_sources": ["changelogs/controller_interface.rst"],
+    "gold_entities": {"package": "controller_interface", "version": "2.15.0", "prs": [757]},
+    "notes": "paraphrase"
+  },
+  {
+    "id": "V02",
+    "q": "controller_interface 6.0.0 set async thread properties via parameters",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:controller_interface:6.0.0:0"],
+    "gold_sources": ["changelogs/controller_interface.rst"],
+    "gold_entities": {"package": "controller_interface", "version": "6.0.0", "prs": [2613]},
+    "notes": "direct"
+  },
+  {
+    "id": "V03",
+    "q": "controller_manager 6.11.0 overrun parameter fix",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:controller_manager:6.11.0:7"],
+    "gold_sources": ["changelogs/controller_manager.rst"],
+    "gold_entities": {"package": "controller_manager", "version": "6.11.0", "prs": [3619]},
+    "notes": "direct"
+  },
+  {
+    "id": "V04",
+    "q": "controller_manager 6.5.0 spawner parameter files parsing changes",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:controller_manager:6.5.0:9", "changelog:controller_manager:6.5.0:10"],
+    "gold_sources": ["changelogs/controller_manager.rst"],
+    "gold_entities": {"package": "controller_manager", "version": "6.5.0", "prs": [3136, 3107]},
+    "notes": "multi-evidence"
+  },
+  {
+    "id": "V05",
+    "q": "tf2 0.46.4 waitForTransform ABBA fix",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:tf2:0.46.4:2"],
+    "gold_sources": ["changelogs/tf2.rst"],
+    "gold_entities": {"package": "tf2", "version": "0.46.4", "prs": [982]},
+    "notes": "direct"
+  },
+  {
+    "id": "V06",
+    "q": "diff_drive_controller 6.9.0 throttle speed limiter logs",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:diff_drive_controller:6.9.0:38"],
+    "gold_sources": ["changelogs/diff_drive_controller.rst"],
+    "gold_entities": {"package": "diff_drive_controller", "version": "6.9.0", "prs": [2546]},
+    "notes": "direct"
+  },
+  {
+    "id": "V07",
+    "q": "hardware_interface 6.2.0 实时循环 lifecycle_state 阻塞调用",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:hardware_interface:6.2.0:30"],
+    "gold_sources": ["changelogs/hardware_interface.rst"],
+    "gold_entities": {"package": "hardware_interface", "version": "6.2.0", "prs": [2884]},
+    "notes": "zh paraphrase"
+  },
+  {
+    "id": "V08",
+    "q": "controller_manager 6.9.0 configure_controller strict lifecycle transition",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:controller_manager:6.9.0:9"],
+    "gold_sources": ["changelogs/controller_manager.rst"],
+    "gold_entities": {"package": "controller_manager", "version": "6.9.0", "prs": [3196]},
+    "notes": "direct"
+  },
+  {
+    "id": "V09",
+    "q": "tf2 0.14.0 Buffer waitForTransform memory leak",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:tf2:0.14.0:24"],
+    "gold_sources": ["changelogs/tf2.rst"],
+    "gold_entities": {"package": "tf2", "version": "0.14.0", "prs": [281]},
+    "notes": "direct"
+  },
+  {
+    "id": "V10",
+    "q": "launch_ros 0.29.4 暴露 lifecycle_node",
+    "intent": "version_change",
+    "expect": "answer",
+    "gold_chunks": ["changelog:launch_ros:0.29.4:48"],
+    "gold_sources": ["changelogs/launch_ros.rst"],
+    "gold_entities": {"package": "launch_ros", "version": "0.29.4", "prs": [327]},
+    "notes": "zh paraphrase"
+  },
+  {
+    "id": "E01",
+    "q": "Lifecycle Manager change_state 超时 timeout 怎么处理？",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:6556"],
+    "gold_sources": ["navigation2#6556"],
+    "gold_entities": {"issue": 6556, "symptoms": ["timeout"], "packages": ["nav2_lifecycle_manager"]},
+    "notes": "zh paraphrase"
+  },
+  {
+    "id": "E02",
+    "q": "Lifecycle manager waits forever for a crashed node response",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:6565"],
+    "gold_sources": ["navigation2#6565"],
+    "gold_entities": {"issue": 6565, "symptoms": ["timeout", "crash"], "packages": ["nav2_lifecycle_manager"]},
+    "notes": "direct"
+  },
+  {
+    "id": "E03",
+    "q": "AMCL 动态参数死锁",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:5850"],
+    "gold_sources": ["navigation2#5850"],
+    "gold_entities": {"issue": 5850, "symptoms": ["deadlock"], "packages": ["nav2_amcl"]},
+    "notes": "zh paraphrase"
+  },
+  {
+    "id": "E04",
+    "q": "MPPI 控制器忽略 publish_optimal_trajectory 参数",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:5801"],
+    "gold_sources": ["navigation2#5801"],
+    "gold_entities": {"issue": 5801, "symptoms": ["parameter_ignored"], "packages": ["nav2_mppi_controller"]},
+    "notes": "zh paraphrase"
+  },
+  {
+    "id": "E05",
+    "q": "costmap lock-order inversion reported by TSan",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:6461"],
+    "gold_sources": ["navigation2#6461"],
+    "gold_entities": {"issue": 6461, "symptoms": ["lock_order_inversion", "data_race"], "packages": ["nav2_costmap_2d"]},
+    "notes": "direct"
+  },
+  {
+    "id": "E06",
+    "q": "High CPU usage due to short bond heartbeat in LifecycleNode",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:5784"],
+    "gold_sources": ["navigation2#5784"],
+    "gold_entities": {"issue": 5784, "symptoms": ["high_cpu_usage"], "packages": ["nav2_util"]},
+    "notes": "direct"
+  },
+  {
+    "id": "E07",
+    "q": "Composed nav2_lifecycle_manager segfault on shutdown",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:6690"],
+    "gold_sources": ["navigation2#6690"],
+    "gold_entities": {"issue": 6690, "symptoms": ["crash"], "packages": ["nav2_lifecycle_manager"]},
+    "notes": "direct"
+  },
+  {
+    "id": "E08",
+    "q": "LifecycleManager 关闭前初始化定时器竞争导致 UAF/data race",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:6489"],
+    "gold_sources": ["navigation2#6489"],
+    "gold_entities": {"issue": 6489, "symptoms": ["use_after_free", "data_race"], "packages": ["nav2_lifecycle_manager"]},
+    "notes": "zh paraphrase"
+  },
+  {
+    "id": "E09",
+    "q": "Lifecycle manager deadlock when shutting down during bringup",
+    "intent": "error_diagnosis",
+    "expect": "answer",
+    "gold_chunks": ["issue:nav2:6041"],
+    "gold_sources": ["navigation2#6041"],
+    "gold_entities": {"issue": 6041, "symptoms": ["deadlock"], "packages": ["nav2_lifecycle_manager"]},
+    "notes": "direct"
+  },
+  {
+    "id": "E10",
+    "q": "TF_OLD_DATA error in controller_server",
+    "intent": "error_diagnosis",
+    "expect": "gap",
+    "gold_chunks": [],
+    "gold_sources": [],
+    "gold_entities": {"error_symbol": "TF_OLD_DATA"},
+    "notes": "known gap: small corpus has no TF_OLD_DATA"
+  },
+  {
+    "id": "C01",
+    "q": "How to set use_sim_time?",
+    "intent": "config_howto",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:6a197c7198a8f2a7", "docs:humble:648f4180cd7c20c4"],
+    "gold_sources": ["humble/source/How-To-Guides/Using-ros2-param.rst"],
+    "gold_entities": {"parameters": ["use_sim_time"]},
+    "notes": "multi-evidence"
+  },
+  {
+    "id": "C02",
+    "q": "How to configure qos_overrides?",
+    "intent": "config_howto",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:2d334ad63ffcc95e", "docs:humble:04190b6f03a9faba"],
+    "gold_sources": ["humble/source/How-To-Guides/Node-arguments.rst"],
+    "gold_entities": {"parameters": ["qos_overrides"]},
+    "notes": "multi-evidence"
+  },
+  {
+    "id": "C03",
+    "q": "How to configure robot_state_publisher?",
+    "intent": "config_howto",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:947a6e501cde00c3", "docs:humble:5d7a156204c4611b", "docs:humble:32579993fd5a063e"],
+    "gold_sources": ["humble/source/Releases/Humble-Hawksbill-Complete-Changelog.rst",
+                     "humble/source/Releases/Release-Humble-Hawksbill.rst",
+                     "humble/source/Releases/Release-Lyrical-Luth.rst"],
+    "gold_entities": {"nodes": ["robot_state_publisher"]},
+    "notes": "multi-source"
+  },
+  {
+    "id": "C04",
+    "q": "How to use frame_id in tf2?",
+    "intent": "config_howto",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:330c0deb45c205dc", "docs:humble:e922e0c6d440d982"],
+    "gold_sources": ["humble/source/Concepts/Intermediate/About-Tf2.rst"],
+    "gold_entities": {"parameters": ["frame_id"]},
+    "notes": "direct"
+  },
+  {
+    "id": "C05",
+    "q": "How to use ros2 param?",
+    "intent": "config_howto",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:9d6c8b5f03bb3ec6", "docs:humble:9ef28b420b7bdd1b",
+                    "docs:humble:6a197c7198a8f2a7", "docs:humble:648f4180cd7c20c4"],
+    "gold_sources": ["humble/source/How-To-Guides/Using-ros2-param.rst"],
+    "gold_entities": {},
+    "notes": "keyword fallback"
+  },
+  {
+    "id": "C06",
+    "q": "How to configure Nav2 planner plugin?",
+    "intent": "config_howto",
+    "expect": "gap",
+    "gold_chunks": [],
+    "gold_sources": [],
+    "gold_entities": {},
+    "notes": "known gap: small docs has no Nav2 planner plugin docs"
+  },
+  {
+    "id": "K01",
+    "q": "What is a lifecycle node?",
+    "intent": "concept_explain",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:a92293ec00733d32", "docs:humble:f84671d5b9c81c92"],
+    "gold_sources": ["humble/source/Tutorials/Demos/Managed-Nodes.rst"],
+    "gold_entities": {},
+    "notes": "concept"
+  },
+  {
+    "id": "K02",
+    "q": "How are parameters associated with nodes?",
+    "intent": "concept_explain",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:3af21f7e5b63a68b"],
+    "gold_sources": ["humble/source/Concepts/Basic/About-Parameters.rst"],
+    "gold_entities": {},
+    "notes": "concept"
+  },
+  {
+    "id": "K03",
+    "q": "What is tf2 used for?",
+    "intent": "concept_explain",
+    "expect": "answer",
+    "gold_chunks": ["docs:humble:24e08e91eac463a3"],
+    "gold_sources": ["humble/source/Concepts/Intermediate/About-Tf2.rst"],
+    "gold_entities": {},
+    "notes": "concept"
+  },
+  {
+    "id": "K04",
+    "q": "今天天气怎么样",
+    "intent": "unknown",
+    "expect": "unknown",
+    "gold_chunks": [],
+    "gold_sources": [],
+    "gold_entities": {},
+    "notes": "negative control"
+  }
+]

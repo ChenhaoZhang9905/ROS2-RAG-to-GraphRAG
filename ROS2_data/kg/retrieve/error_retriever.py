@@ -64,6 +64,24 @@ class ErrorDiagnosisRetriever:
                     merged[num]["matched"].append(criterion)
                 merged[num]["score"] = len(merged[num]["matched"])
 
+        if entities["error_symbols"]:
+            symbol_facts = self._query_issues(
+                "MATCH (e:ErrorSymbol)-[:REPORTED_IN]->(i:Issue)",
+                "WHERE e.symbol IN $symbols",
+                {"symbols": entities["error_symbols"], "limit": limit},
+                limit,
+            )
+            add_facts(symbol_facts, "error_symbol")
+            if not symbol_facts:
+                # 错误码未收录时不拿包名兜底，避免把无关 issue 当成答案
+                return {
+                    "query": query,
+                    "intent": "error_diagnosis",
+                    "entities": entities,
+                    "facts": [],
+                    "elapsed_ms": int((time.time() - t0) * 1000),
+                }
+
         if entities["symptoms"]:
             add_facts(self._query_issues(
                 "MATCH (s:Symptom)<-[:HAS_SYMPTOM]-(i:Issue)",
@@ -71,14 +89,6 @@ class ErrorDiagnosisRetriever:
                 {"symptoms": entities["symptoms"], "limit": limit},
                 limit,
             ), "symptom")
-
-        if entities["error_symbols"]:
-            add_facts(self._query_issues(
-                "MATCH (e:ErrorSymbol)-[:REPORTED_IN]->(i:Issue)",
-                "WHERE e.symbol IN $symbols",
-                {"symbols": entities["error_symbols"], "limit": limit},
-                limit,
-            ), "error_symbol")
 
         if entities["packages"]:
             add_facts(self._query_issues(

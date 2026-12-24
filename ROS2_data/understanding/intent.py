@@ -37,7 +37,10 @@ ERROR_SYMBOL_RE = re.compile(
 
 ERROR_KEYWORDS = [
     "error", "errors", "报错", "错误", "异常", "失败", "故障", "故障码", "报警", "报什么码",
-    "fail", "fails", "failed", "failure", "crash", "crashes", "exception", "traceback",
+    "死锁", "超时", "崩溃", "段错误", "数据竞争", "竞争", "内存泄漏", "空指针", "卡死", "忽略",
+    "cpu 占用高", "cpu占用高", "uaf", "use-after-free", "data race",
+    "high cpu usage", "segfault", "segmentation fault",
+    "fail", "fails", "failed", "failure", "crash", "crashes", "crashed", "exception", "traceback",
     "warning", "日志", "log", "bug", "issue", "problem", "stuck", "deadlock", "lock-order",
     "timeout", "timed out", "ignores", "ignore", "not working", "doesn't work",
     "does not work", "abort", "aborts", "slow", "recomputation", "recompute",

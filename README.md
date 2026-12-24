@@ -166,6 +166,28 @@ python eval/test_graph_fusion.py
 
 输出中的 `渠道=vector+graph` 表示该片段同时被两路命中，`rrf=` 为融合分；仅图谱命中的片段会从 `corpus_small.jsonl` 回填正文与来源。
 
+### 30 条 gold 对比评测（第一版）
+
+`eval/gold_graph.json`：30 条（version_change 10 / error_diagnosis 10 / config_howto 6 / concept_explain 3 / unknown 1；其中 answer 27、gap 2、unknown 1）。运行：
+
+```bash
+python eval/eval_hybrid.py --gold eval/gold_graph.json --collection ros2_small_v1 --topk 10
+```
+
+第一版结果（`top_k=10`，BGE-M3，RRF k=60 两路等权）：
+
+| 模式 | n | Hit@1 | Hit@3 | Hit@5 | MRR@10 | Recall@5 | 平均 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| vector | 27 | 0.889 | 1.000 | 1.000 | 0.938 | 0.935 | 196 |
+| graph | 27 | 0.741 | 0.815 | 0.852 | 0.787 | 0.843 | 12 |
+| hybrid | 27 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 206 |
+
+结论与边界：
+- 纯向量 Hit@5 已经 1.000，因此 Hit@5 没有提升空间；混合的收益体现在 **Hit@1 0.889→1.000、MRR 0.938→1.000、Recall@5 0.935→1.000**。
+- 图谱 top1 贡献 3/27（E06、C04、C05）；图谱 top5 贡献 0/27（因为向量 top5 已覆盖全部 gold）。
+- `TF_OLD_DATA` 缺口已改为不拿包名兜底：图谱事实/证据 0/0；`How to configure Nav2 planner plugin?` 仍会返回 rviz 相关 docs（小库无 Nav2 docs），记为已知误报。
+- 30 条样本较小、纯向量已接近天花板；下一版应加入更多改写/跨版本/多跳题，并把图谱扩到 `corpus_slim` 后再判断 Hit@5 收益。
+
 ## 可选 LLM 改写
 
 不配置任何 Key 时，系统完全使用规则改写。需要 LLM 辅助（策略选择、HyDE、子查询、回溯）时设置：
