@@ -22,6 +22,7 @@ ROS 2 诊断检索 —— 独立于 edu_rag 的 VectorStore。
     python ROS2_data/retrieve_ros2.py "TF_OLD_DATA error in controller_server"
     python ROS2_data/retrieve_ros2.py --query "..." --distro jazzy --topk 5
     python ROS2_data/retrieve_ros2.py --query "..." --no-understanding   # 退回原始检索
+    python ROS2_data/retrieve_ros2.py --query "..." --no-graph           # 只用向量，关闭图谱
     python ROS2_data/retrieve_ros2.py --query "..." --llm-rewrite        # 可选 LLM 改写
     python ROS2_data/retrieve_ros2.py --self-test
     python ROS2_data/retrieve_ros2.py --query "..." --json
@@ -126,7 +127,7 @@ class ROS2Retriever:
             ],
             ranker=WeightedRanker(0.7, 0.3),
             limit=fetch,
-            output_fields=["text", "source", "doc_type", "distro", "distros",
+            output_fields=["id", "text", "source", "doc_type", "distro", "distros",
                            "section", "issue_state", "url", "chunk_index",
                            "theme", "version", "pr_number"],
         )[0]
@@ -212,6 +213,13 @@ def print_result(r, show_text=220):
             print(f"自动发行版过滤：{u.get('effective_distro')}")
     if r["symbols"]:
         print(f"抽取符号：{', '.join(r['symbols'])}")
+    g = r.get("graph")
+    if g is not None:
+        if g.get("error"):
+            print(f"图谱：不可用（{g['error']}）")
+        else:
+            print(f"图谱：意图={g.get('intent')}　事实={len(g.get('facts', []))}　"
+                  f"证据={len(g.get('evidence', []))}　耗时={g.get('elapsed_ms')} ms")
     print(f"过滤：{r['filters']['expr'] or '(无)'}")
     print(f"耗时：{r['elapsed_ms']} ms　结果：{len(r['results'])} 条")
     if not r["results"]:
@@ -229,11 +237,15 @@ def print_result(r, show_text=220):
             extra += f"  PR#{h['pr_number']}"
         if h.get("theme"):
             extra += f"  [{h['theme']}]"
+        channels = "+".join(h.get("channels", [])) if h.get("channels") else "-"
+        rrf = f" rrf={h['rrf_score']:.4f}" if h.get("rrf_score") is not None else ""
         print(f"\n  [{i}] {h['final_score']:.4f}（原始 {h['score']:.4f}"
-              f"，符号命中 {h['symbol_hits']}）  {tag}  [{ds}]{extra}")
+              f"，符号命中 {h['symbol_hits']}）{rrf}  渠道={channels}  {tag}  [{ds}]{extra}")
         print(f"      来源：{h['source']}")
         if h["section"]:
             print(f"      章节：{h['section'][:90]}")
+        if h.get("graph_facts"):
+            print(f"      图谱事实：{h['graph_facts'][:2]}")
         print(f"      正文：{h['text'][:show_text].replace(chr(10), ' ')}")
 
 
@@ -261,6 +273,8 @@ def main():
     p.add_argument("--rerank", action="store_true", help="开启精排（慢）")
     p.add_argument("--no-understanding", action="store_true",
                    help="关闭意图识别与问题改写，退回原始检索")
+    p.add_argument("--no-graph", action="store_true",
+                   help="关闭 Neo4j 图谱通道，只用 Milvus 向量检索")
     p.add_argument("--llm-rewrite", action="store_true",
                    help="启用 LLM 辅助改写（需配置 LLM_API_KEY 或 DASHSCOPE_API_KEY）")
     p.add_argument("--json", action="store_true")
@@ -276,10 +290,19 @@ def main():
     print(f"BGE-M3 加载 {r._load_s:.1f}s，集合 {DB}.{args.collection}")
 
     pipeline = None
+    graph_retriever = None
     if not args.no_understanding:
+        if not args.no_graph:
+            try:
+                from kg.retrieve.graph_facade import GraphRetriever
+                graph_retriever = GraphRetriever()
+                print(f"Neo4j 图谱通道已启用：{graph_retriever.client.uri}")
+            except Exception as e:
+                print(f"Neo4j 图谱通道不可用，降级纯向量：{type(e).__name__}: {e}")
         pipeline = ROS2Pipeline(
             r, symbol_extractor=extract_symbols,
             enable_llm_rewrite=args.llm_rewrite,
+            graph_retriever=graph_retriever,
         )
 
     if args.self_test:
@@ -295,6 +318,8 @@ def main():
             print_result(res)
         if args.json:
             print(json.dumps(out, ensure_ascii=False, indent=2))
+        if graph_retriever:
+            graph_retriever.close()
         return
 
     if pipeline:
@@ -311,6 +336,8 @@ def main():
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         print_result(res, show_text=400)
+    if graph_retriever:
+        graph_retriever.close()
 
 
 if __name__ == "__main__":

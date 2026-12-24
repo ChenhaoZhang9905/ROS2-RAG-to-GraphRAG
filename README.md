@@ -148,6 +148,24 @@ M2 当前图谱：**886 个节点、724 条边**：
 - `TF_OLD_DATA` 等错误码不在小库语料中，查询返回 0 条
 - 小库 docs 是 ROS 通用文档，不含 Nav2 的 `reverse_penalty` / `publish_optimal_trajectory` 等参数；`config_howto` 只抽取 docs 中实际出现的 6 个参数、4 个节点和 190 个章节，不硬造节点
 
+### 图谱 + 向量混合检索（已接入）
+
+`retrieve_ros2.py` 默认同时跑 Milvus 向量通道与 Neo4j 图谱通道，按 **Chunk ID** 对齐后用 RRF 融合（`k=60`，两路等权）；Neo4j 不可用时自动降级纯向量。
+
+```bash
+# 混合检索（默认；需要 Neo4j + Milvus）
+python ROS2_data/retrieve_ros2.py --query "Lifecycle Manager change_state timeout" --collection ros2_small_v1 --topk 3
+python ROS2_data/retrieve_ros2.py --query "How to set use_sim_time?" --collection ros2_small_v1 --topk 3
+
+# 关闭图谱，只用 Milvus 向量（基线）
+python ROS2_data/retrieve_ros2.py --query "..." --collection ros2_small_v1 --no-graph
+
+# 混合检索集成验证（需要 Milvus + Neo4j + BGE-M3）
+python eval/test_graph_fusion.py
+```
+
+输出中的 `渠道=vector+graph` 表示该片段同时被两路命中，`rrf=` 为融合分；仅图谱命中的片段会从 `corpus_small.jsonl` 回填正文与来源。
+
 ## 可选 LLM 改写
 
 不配置任何 Key 时，系统完全使用规则改写。需要 LLM 辅助（策略选择、HyDE、子查询、回溯）时设置：
