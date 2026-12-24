@@ -1,0 +1,82 @@
+{
+  "version": "0.1.0-m0",
+  "scope": "version_change",
+  "description": "ROS 2 知识图谱 M0 子集：仅覆盖 changelog 版本/PR 链路与 issue/comment 证据节点。",
+  "labels": [
+    {
+      "name": "Package",
+      "description": "ROS 2 功能包",
+      "properties": [
+        {"name": "name", "description": "包名，如 controller_interface"},
+        {"name": "ecosystem", "description": "所属生态，如 ros2_control / ros2_core"}
+      ]
+    },
+    {
+      "name": "ReleaseVersion",
+      "description": "包的一次发布版本",
+      "properties": [
+        {"name": "package", "description": "包名"},
+        {"name": "version", "description": "语义化版本号"},
+        {"name": "released_at", "description": "发布日期 YYYY-MM-DD"}
+      ]
+    },
+    {
+      "name": "PullRequest",
+      "description": "changelog 中引用的 PR",
+      "properties": [
+        {"name": "number", "description": "PR 编号"},
+        {"name": "package", "description": "所属包"},
+        {"name": "title", "description": "变更描述"},
+        {"name": "url", "description": "PR 链接"}
+      ]
+    },
+    {
+      "name": "Issue",
+      "description": "GitHub issue",
+      "properties": [
+        {"name": "number", "description": "issue 编号"},
+        {"name": "state", "description": "open / closed"},
+        {"name": "title", "description": "issue 标题"},
+        {"name": "url", "description": "issue 链接"},
+        {"name": "labels", "description": "标签列表"}
+      ]
+    },
+    {
+      "name": "Comment",
+      "description": "issue 评论",
+      "properties": [
+        {"name": "issue_number", "description": "所属 issue 编号"},
+        {"name": "url", "description": "评论链接"}
+      ]
+    },
+    {
+      "name": "Chunk",
+      "description": "证据片段，ID 与 Milvus/语料一致；正文不落图",
+      "properties": [
+        {"name": "source", "description": "来源路径"},
+        {"name": "section", "description": "章节/标题"},
+        {"name": "doc_type", "description": "changelog / issue / comment"},
+        {"name": "chunk_index", "description": "块序号"},
+        {"name": "text_hash", "description": "正文哈希"}
+      ]
+    }
+  ],
+  "relationships": [
+    {"type": "HAS_RELEASE", "from": "Package", "to": "ReleaseVersion", "description": "包有某发布版本"},
+    {"type": "INCLUDES_PR", "from": "ReleaseVersion", "to": "PullRequest", "description": "版本包含某 PR"},
+    {"type": "ON", "from": "Comment", "to": "Issue", "description": "评论属于某 issue"},
+    {"type": "HAS_EVIDENCE", "from": "ReleaseVersion", "to": "Chunk", "description": "版本的证据片段"},
+    {"type": "HAS_EVIDENCE", "from": "Issue", "to": "Chunk", "description": "issue 的证据片段"},
+    {"type": "HAS_EVIDENCE", "from": "Comment", "to": "Chunk", "description": "评论的证据片段"},
+    {"type": "FIXES", "from": "PullRequest", "to": "Issue", "description": "PR 修复 issue（M1 启用，M0 暂不生成）"}
+  ],
+  "triples": [
+    {"from": "Package", "rel_type": "HAS_RELEASE", "to": "ReleaseVersion"},
+    {"from": "ReleaseVersion", "rel_type": "INCLUDES_PR", "to": "PullRequest"},
+    {"from": "Comment", "rel_type": "ON", "to": "Issue"},
+    {"from": "ReleaseVersion", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},
+    {"from": "Issue", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},
+    {"from": "Comment", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},
+    {"from": "PullRequest", "rel_type": "FIXES", "to": "Issue"}
+  ]
+}

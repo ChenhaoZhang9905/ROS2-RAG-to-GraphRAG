@@ -107,6 +107,29 @@ python eval/test_understanding.py
 
 两个脚本都会加载 BGE-M3 并连接 Milvus，只读，不写入数据。
 
+## 知识图谱 M0（version_change 垂直切片）
+
+当前已实现 M0 试点：只用 **规则抽取**（不调 LLM），从 412 条小库中取 changelog / issue / comment 建图，覆盖 `version_change` 类问题；docs 与 `error_diagnosis` / `config_howto` 留到 M1/M2。
+
+```bash
+# 1. 启动 Neo4j 5 Community（端口 127.0.0.1:7474 / 7687，默认密码 ros2kg123）
+docker compose -f deploy/docker-compose.neo4j.yml up -d
+
+# 2. 规则抽取 -> 导入 -> 导出元数据
+python ROS2_data/kg/build/extract_changelog.py
+python ROS2_data/kg/build/import_neo4j.py --reset
+python ROS2_data/kg/build/export_metadata.py
+
+# 3. 图谱查询
+python ROS2_data/kg/query_graph.py --query "controller_interface 2.15.0 remove autodeclare parameters"
+python ROS2_data/kg/query_graph.py --query "controller_manager 6.5.0"
+
+# 4. M0 验证（需要本地 Neo4j）
+python eval/test_graph_m0.py
+```
+
+M0 当前图谱：423 个节点（Package 9 / ReleaseVersion 102 / PullRequest 107 / Issue 24 / Comment 4 / Chunk 177）、390 条边（HAS_RELEASE 102 / INCLUDES_PR 107 / HAS_EVIDENCE 177 / ON 4）。`FIXES` 关系在 schema 中预留，M0 暂未生成；`error_diagnosis` 与 `config_howto` 待 M1/M2。
+
 ## 可选 LLM 改写
 
 不配置任何 Key 时，系统完全使用规则改写。需要 LLM 辅助（策略选择、HyDE、子查询、回溯）时设置：

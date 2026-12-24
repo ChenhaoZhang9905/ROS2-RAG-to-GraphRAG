@@ -1,0 +1,294 @@
+{
+  "labels": [
+    {
+      "name": "Chunk",
+      "description": "",
+      "properties": [
+        {
+          "name": "chunk_index",
+          "description": ""
+        },
+        {
+          "name": "doc_type",
+          "description": ""
+        },
+        {
+          "name": "section",
+          "description": ""
+        },
+        {
+          "name": "source",
+          "description": ""
+        },
+        {
+          "name": "text_hash",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Comment",
+      "description": "",
+      "properties": [
+        {
+          "name": "issue_number",
+          "description": ""
+        },
+        {
+          "name": "url",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Entity",
+      "description": "",
+      "properties": [
+        {
+          "name": "chunk_index",
+          "description": ""
+        },
+        {
+          "name": "doc_type",
+          "description": ""
+        },
+        {
+          "name": "issue_number",
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "description": ""
+        },
+        {
+          "name": "name",
+          "description": ""
+        },
+        {
+          "name": "number",
+          "description": ""
+        },
+        {
+          "name": "package",
+          "description": ""
+        },
+        {
+          "name": "released_at",
+          "description": ""
+        },
+        {
+          "name": "section",
+          "description": ""
+        },
+        {
+          "name": "source",
+          "description": ""
+        },
+        {
+          "name": "state",
+          "description": ""
+        },
+        {
+          "name": "text_hash",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "description": ""
+        },
+        {
+          "name": "url",
+          "description": ""
+        },
+        {
+          "name": "version",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Issue",
+      "description": "",
+      "properties": [
+        {
+          "name": "labels",
+          "description": ""
+        },
+        {
+          "name": "number",
+          "description": ""
+        },
+        {
+          "name": "state",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "description": ""
+        },
+        {
+          "name": "url",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Package",
+      "description": "",
+      "properties": [
+        {
+          "name": "name",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "PullRequest",
+      "description": "",
+      "properties": [
+        {
+          "name": "number",
+          "description": ""
+        },
+        {
+          "name": "package",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "description": ""
+        },
+        {
+          "name": "url",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ReleaseVersion",
+      "description": "",
+      "properties": [
+        {
+          "name": "package",
+          "description": ""
+        },
+        {
+          "name": "released_at",
+          "description": ""
+        },
+        {
+          "name": "version",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "HAS_EVIDENCE",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "type": "HAS_RELEASE",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "type": "INCLUDES_PR",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "type": "ON",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "triples": [
+    {
+      "from": "Entity",
+      "rel_type": "HAS_EVIDENCE",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
+      "rel_type": "HAS_RELEASE",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
+      "rel_type": "INCLUDES_PR",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
+      "rel_type": "ON",
+      "to": "Entity"
+    }
+  ]
+}
