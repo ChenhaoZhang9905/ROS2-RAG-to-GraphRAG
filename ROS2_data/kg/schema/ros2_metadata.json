@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0-m0",
-  "scope": "version_change",
-  "description": "ROS 2 知识图谱 M0 子集：仅覆盖 changelog 版本/PR 链路与 issue/comment 证据节点。",
+  "version": "0.2.0-m1",
+  "scope": "version_change,error_diagnosis",
+  "description": "ROS 2 知识图谱 M1 子集：changelog 版本/PR 链路 + issue/comment 的 error_diagnosis 症状/错误符号/包。",
   "labels": [
     {
       "name": "Package",
@@ -50,6 +50,21 @@
       ]
     },
     {
+      "name": "ErrorSymbol",
+      "description": "错误码或日志宏符号，如 TF_OLD_DATA / RCLCPP_ERROR",
+      "properties": [
+        {"name": "symbol", "description": "符号文本"},
+        {"name": "kind", "description": "log_macro / error_code / exception"}
+      ]
+    },
+    {
+      "name": "Symptom",
+      "description": "规范化症状，如 deadlock / timeout / data_race",
+      "properties": [
+        {"name": "name", "description": "规范化症状名"}
+      ]
+    },
+    {
       "name": "Chunk",
       "description": "证据片段，ID 与 Milvus/语料一致；正文不落图",
       "properties": [
@@ -65,6 +80,9 @@
     {"type": "HAS_RELEASE", "from": "Package", "to": "ReleaseVersion", "description": "包有某发布版本"},
     {"type": "INCLUDES_PR", "from": "ReleaseVersion", "to": "PullRequest", "description": "版本包含某 PR"},
     {"type": "ON", "from": "Comment", "to": "Issue", "description": "评论属于某 issue"},
+    {"type": "HAS_SYMPTOM", "from": "Issue", "to": "Symptom", "description": "issue 表现出的症状"},
+    {"type": "AFFECTS", "from": "Issue", "to": "Package", "description": "issue 影响的包"},
+    {"type": "REPORTED_IN", "from": "ErrorSymbol", "to": "Issue", "description": "错误符号出现在某 issue"},
     {"type": "HAS_EVIDENCE", "from": "ReleaseVersion", "to": "Chunk", "description": "版本的证据片段"},
     {"type": "HAS_EVIDENCE", "from": "Issue", "to": "Chunk", "description": "issue 的证据片段"},
     {"type": "HAS_EVIDENCE", "from": "Comment", "to": "Chunk", "description": "评论的证据片段"},
@@ -74,6 +92,9 @@
     {"from": "Package", "rel_type": "HAS_RELEASE", "to": "ReleaseVersion"},
     {"from": "ReleaseVersion", "rel_type": "INCLUDES_PR", "to": "PullRequest"},
     {"from": "Comment", "rel_type": "ON", "to": "Issue"},
+    {"from": "Issue", "rel_type": "HAS_SYMPTOM", "to": "Symptom"},
+    {"from": "Issue", "rel_type": "AFFECTS", "to": "Package"},
+    {"from": "ErrorSymbol", "rel_type": "REPORTED_IN", "to": "Issue"},
     {"from": "ReleaseVersion", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},
     {"from": "Issue", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},
     {"from": "Comment", "rel_type": "HAS_EVIDENCE", "to": "Chunk"},

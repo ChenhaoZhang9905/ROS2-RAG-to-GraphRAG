@@ -53,7 +53,15 @@
           "description": ""
         },
         {
+          "name": "ecosystem",
+          "description": ""
+        },
+        {
           "name": "issue_number",
+          "description": ""
+        },
+        {
+          "name": "kind",
           "description": ""
         },
         {
@@ -89,6 +97,10 @@
           "description": ""
         },
         {
+          "name": "symbol",
+          "description": ""
+        },
+        {
           "name": "text_hash",
           "description": ""
         },
@@ -102,6 +114,20 @@
         },
         {
           "name": "version",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "ErrorSymbol",
+      "description": "",
+      "properties": [
+        {
+          "name": "kind",
+          "description": ""
+        },
+        {
+          "name": "symbol",
           "description": ""
         }
       ]
@@ -136,6 +162,10 @@
       "name": "Package",
       "description": "",
       "properties": [
+        {
+          "name": "ecosystem",
+          "description": ""
+        },
         {
           "name": "name",
           "description": ""
@@ -181,9 +211,41 @@
           "description": ""
         }
       ]
+    },
+    {
+      "name": "Symptom",
+      "description": "",
+      "properties": [
+        {
+          "name": "name",
+          "description": ""
+        }
+      ]
     }
   ],
   "relationships": [
+    {
+      "type": "AFFECTS",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
     {
       "type": "HAS_EVIDENCE",
       "description": "",
@@ -204,6 +266,28 @@
     },
     {
       "type": "HAS_RELEASE",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "type": "HAS_SYMPTOM",
       "description": "",
       "properties": [
         {
@@ -267,9 +351,36 @@
           "description": ""
         }
       ]
+    },
+    {
+      "type": "REPORTED_IN",
+      "description": "",
+      "properties": [
+        {
+          "name": "build_id",
+          "description": ""
+        },
+        {
+          "name": "confidence",
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "description": ""
+        },
+        {
+          "name": "extractor",
+          "description": ""
+        }
+      ]
     }
   ],
   "triples": [
+    {
+      "from": "Entity",
+      "rel_type": "AFFECTS",
+      "to": "Entity"
+    },
     {
       "from": "Entity",
       "rel_type": "HAS_EVIDENCE",
@@ -282,12 +393,22 @@
     },
     {
       "from": "Entity",
+      "rel_type": "HAS_SYMPTOM",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
       "rel_type": "INCLUDES_PR",
       "to": "Entity"
     },
     {
       "from": "Entity",
       "rel_type": "ON",
+      "to": "Entity"
+    },
+    {
+      "from": "Entity",
+      "rel_type": "REPORTED_IN",
       "to": "Entity"
     }
   ]
