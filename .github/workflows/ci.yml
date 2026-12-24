@@ -52,7 +52,7 @@ jobs:
         run: pytest -q
 
   graph:
-    name: M0 graph integration (Neo4j)
+    name: Graph integration (Neo4j M0-M2)
     runs-on: ubuntu-latest
     services:
       neo4j:
