@@ -1,0 +1,808 @@
+{"id": "ent:cf586a124de3", "name": "nav2", "type": "Package", "aliases": []}
+{"id": "ent:7128c89e7253", "name": "NavigatorMuxer::startNavigating", "type": "Concept", "aliases": []}
+{"id": "ent:e075d355a45a", "name": "behavior_tree_navigator.hpp", "type": "Concept", "aliases": []}
+{"id": "ent:44dade69af6f", "name": "current_navigator_", "type": "Parameter", "aliases": []}
+{"id": "ent:d78ec33d89c7", "name": "navigator", "type": "Parameter", "aliases": []}
+{"id": "ent:b06c5eadfec4", "name": "error log message", "type": "Symptom", "aliases": []}
+{"id": "ent:4b6339ba29a5", "name": "ratio", "type": "Parameter", "aliases": []}
+{"id": "ent:7824cab53513", "name": "vx_max", "type": "Parameter", "aliases": []}
+{"id": "ent:53da34214bb1", "name": "vx_min", "type": "Parameter", "aliases": []}
+{"id": "ent:d564899b9045", "name": "wz", "type": "Parameter", "aliases": []}
+{"id": "ent:11e623a37e87", "name": "NaN", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:aa3dfef42e0c", "name": "inf", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:758cf621c21b", "name": "reverse plugin", "type": "Plugin", "aliases": []}
+{"id": "ent:5138292fdb5c", "name": "percentage", "type": "Parameter", "aliases": []}
+{"id": "ent:bcc3ccac72f1", "name": "SpeedLimit", "type": "Concept", "aliases": []}
+{"id": "ent:32d5226c8f77", "name": "velocity smoother", "type": "Node", "aliases": []}
+{"id": "ent:3e60545b7662", "name": "collision monitor", "type": "Node", "aliases": []}
+{"id": "ent:020fb41e2615", "name": "ReactiveFallback", "type": "Node", "aliases": []}
+{"id": "ent:bf10a21cad78", "name": "ReactiveSequence", "type": "Node", "aliases": []}
+{"id": "ent:eb88ef15d4b8", "name": "DistanceTraveled", "type": "Node", "aliases": []}
+{"id": "ent:631fec004411", "name": "FollowPath", "type": "Node", "aliases": []}
+{"id": "ent:7ba14a7441b7", "name": "stateful reactive control nodes", "type": "Concept", "aliases": []}
+{"id": "ent:4eaee2ad6992", "name": "#5036", "type": "Issue", "aliases": []}
+{"id": "ent:97789cb63506", "name": "#4842", "type": "Issue", "aliases": []}
+{"id": "ent:e076438db64c", "name": "bfs", "type": "Concept", "aliases": []}
+{"id": "ent:df9d42fc9cae", "name": "#6693", "type": "PullRequest", "aliases": []}
+{"id": "ent:e006a74da995", "name": "stuck robot", "type": "Symptom", "aliases": []}
+{"id": "ent:ffaa02b2b07c", "name": "minimal.launch.py", "type": "Command", "aliases": []}
+{"id": "ent:d8b7c95f747c", "name": "smoother_server", "type": "Node", "aliases": []}
+{"id": "ent:1f465b50960d", "name": "lifecycle_manager", "type": "Node", "aliases": []}
+{"id": "ent:2474ac6e9e7f", "name": "component_container_isolated", "type": "Node", "aliases": []}
+{"id": "ent:91e5cb525408", "name": "nav2_map_server", "type": "Node", "aliases": []}
+{"id": "ent:fb903af58aae", "name": "segfault", "type": "Symptom", "aliases": []}
+{"id": "ent:a6033faf11a9", "name": "exit code -11", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:b5ee2fadad98", "name": "nav2_collision_monitor", "type": "Package", "aliases": []}
+{"id": "ent:59c7196cbd43", "name": "nav2_costmap_2d", "type": "Package", "aliases": []}
+{"id": "ent:f6ae98cbb61f", "name": "nav2_mppi_controller", "type": "Package", "aliases": []}
+{"id": "ent:c3c0486981a8", "name": "nav2_bringup", "type": "Package", "aliases": []}
+{"id": "ent:47611cba272d", "name": "rclcpp_lifecycle", "type": "Package", "aliases": []}
+{"id": "ent:73b8aca57b4c", "name": "LifecycleNode", "type": "Node", "aliases": []}
+{"id": "ent:195a8ca60e86", "name": "LifecycleNodeInterfaceImpl", "type": "Concept", "aliases": []}
+{"id": "ent:7a2822b5bb26", "name": "VoxelLayer", "type": "Plugin", "aliases": []}
+{"id": "ent:2757df4399c4", "name": "CostCritic", "type": "Plugin", "aliases": []}
+{"id": "ent:402ab4c3a271", "name": "controller_server", "type": "Node", "aliases": []}
+{"id": "ent:c3ae46ca19a5", "name": "consider_footprint", "type": "Parameter", "aliases": []}
+{"id": "ent:3fc3f4b53d6d", "name": "max_range", "type": "Parameter", "aliases": []}
+{"id": "ent:627ddd6f0d79", "name": "footprint", "type": "Parameter", "aliases": []}
+{"id": "ent:31609fb44cce", "name": "SIGSEGV", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:6b0a02b9e07d", "name": "Segmentation fault", "type": "Symptom", "aliases": []}
+{"id": "ent:1aee2a66e1d9", "name": "Jazzy", "type": "Distro", "aliases": []}
+{"id": "ent:b89640758a83", "name": "Rolling", "type": "Distro", "aliases": []}
+{"id": "ent:8c19b51177b1", "name": "#6279", "type": "PullRequest", "aliases": []}
+{"id": "ent:3467bd7b4b1d", "name": "#5574", "type": "Issue", "aliases": []}
+{"id": "ent:dfe394c95ad2", "name": "#4703", "type": "Issue", "aliases": []}
+{"id": "ent:05ac73787ccd", "name": "nav2:6690", "type": "Issue", "aliases": []}
+{"id": "ent:f57e21a2497e", "name": "nav2:6669", "type": "Issue", "aliases": []}
+{"id": "ent:24a2a4b927fd", "name": "nav2:6644", "type": "Issue", "aliases": []}
+{"id": "ent:81eb6c81d250", "name": "nav2:6640", "type": "Issue", "aliases": []}
+{"id": "ent:648633015f57", "name": "nav2:6637", "type": "Issue", "aliases": []}
+{"id": "ent:e157e835045c", "name": "nav2:6690#4", "type": "Chunk", "aliases": []}
+{"id": "ent:f449f749aae0", "name": "nav2:6669#9", "type": "Chunk", "aliases": []}
+{"id": "ent:5f6307b481d2", "name": "nav2:6644#0", "type": "Chunk", "aliases": []}
+{"id": "ent:71cebd5148cb", "name": "nav2:6644#2", "type": "Chunk", "aliases": []}
+{"id": "ent:e80b73cdd761", "name": "nav2:6640#5", "type": "Chunk", "aliases": []}
+{"id": "ent:7eb7024b1263", "name": "nav2:6637#0", "type": "Chunk", "aliases": []}
+{"id": "ent:8c9559108e09", "name": "ControllerServer", "type": "Node", "aliases": []}
+{"id": "ent:3f004ed31273", "name": "nav2_controller", "type": "Package", "aliases": []}
+{"id": "ent:a979039f5ccc", "name": "mppi::critics::CostCritic", "type": "Plugin", "aliases": []}
+{"id": "ent:c5cfa52a0046", "name": "CostCritic::initialize", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:ba6e5fed382b", "name": "ControllerException", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:bbe449d7c65a", "name": "libmppi_critics", "type": "Package", "aliases": []}
+{"id": "ent:59079fbbfc92", "name": "libmppi_controller.so", "type": "Package", "aliases": []}
+{"id": "ent:a22e9a399acd", "name": "class_loader::ClassLoader", "type": "Package", "aliases": []}
+{"id": "ent:fc780c689c7b", "name": "nav2_core::Controller", "type": "Interface", "aliases": []}
+{"id": "ent:b274a0a6bcd2", "name": "nav2_smoother_server", "type": "Node", "aliases": []}
+{"id": "ent:54bb13fa6264", "name": "nav2_smoother", "type": "Package", "aliases": []}
+{"id": "ent:cb7a45cb4af0", "name": "SimpleSmoother", "type": "Plugin", "aliases": []}
+{"id": "ent:32e794ab72c0", "name": "SavitzkyGolaySmoother", "type": "Plugin", "aliases": []}
+{"id": "ent:0327b82030ec", "name": "SmootherServer", "type": "Node", "aliases": []}
+{"id": "ent:6c359367d212", "name": "ParameterHandler", "type": "Concept", "aliases": []}
+{"id": "ent:a3407263304b", "name": "nav2_constrained_smoother", "type": "Package", "aliases": []}
+{"id": "ent:274e9f08b40a", "name": "RangeSensorLayer::updateCostmap", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:cc221ca41dc6", "name": "RangeSensorLayer", "type": "Plugin", "aliases": []}
+{"id": "ent:d77b226cbac4", "name": "#4907", "type": "Issue", "aliases": []}
+{"id": "ent:a58d50499cca", "name": "#1888", "type": "PullRequest", "aliases": []}
+{"id": "ent:7ddabbbd102e", "name": "Jazzy 1.3.13", "type": "ReleaseVersion", "aliases": []}
+{"id": "ent:70c4986efa86", "name": "exit code -6", "type": "Symptom", "aliases": []}
+{"id": "ent:1f66a5210dc5", "name": "dynamic parameter support", "type": "Concept", "aliases": []}
+{"id": "ent:2010ef639c77", "name": "lifecycle restart", "type": "Symptom", "aliases": []}
+{"id": "ent:f8a9f6b0e323", "name": "Navigation2", "type": "Package", "aliases": []}
+{"id": "ent:3747d7ed6713", "name": "rmw_fastrtps_cpp", "type": "Package", "aliases": []}
+{"id": "ent:bda7dee72a86", "name": "nav2_smac_planner", "type": "Package", "aliases": []}
+{"id": "ent:3d507b7225ca", "name": "#6564", "type": "Issue", "aliases": []}
+{"id": "ent:539c937cd620", "name": "#6612", "type": "Issue", "aliases": []}
+{"id": "ent:d321cd16ea15", "name": "#6604", "type": "Issue", "aliases": []}
+{"id": "ent:f600bd880913", "name": "#6597", "type": "Issue", "aliases": []}
+{"id": "ent:0f6155cd3211", "name": "#6589", "type": "Issue", "aliases": []}
+{"id": "ent:e83249bd3ba7", "name": "HOME", "type": "Parameter", "aliases": []}
+{"id": "ent:af69865c1173", "name": "testmap.yaml", "type": "Concept", "aliases": []}
+{"id": "ent:dda118f75fb6", "name": "testmap.png", "type": "Concept", "aliases": []}
+{"id": "ent:a92c55855030", "name": "goal pose", "type": "Concept", "aliases": []}
+{"id": "ent:104115a93d4b", "name": "collision cells", "type": "Concept", "aliases": []}
+{"id": "ent:4d63b9e5bab0", "name": "curve pose", "type": "Concept", "aliases": []}
+{"id": "ent:f8b2b7a9de28", "name": "parameter updates", "type": "Concept", "aliases": []}
+{"id": "ent:d2effa34d1d1", "name": "runtime state", "type": "Concept", "aliases": []}
+{"id": "ent:ff86b87c67fd", "name": "nav2_graceful_controller", "type": "Package", "aliases": []}
+{"id": "ent:3558432574dc", "name": "v_linear_max_initial", "type": "Parameter", "aliases": []}
+{"id": "ent:77f60b37909e", "name": "v_angular_max_initial", "type": "Parameter", "aliases": []}
+{"id": "ent:58adbcf00a6f", "name": "setSpeedLimit()", "type": "Interface", "aliases": []}
+{"id": "ent:05ddeb45c529", "name": "#5730", "type": "PullRequest", "aliases": []}
+{"id": "ent:ee54b5e932cc", "name": "Lyrical", "type": "Distro", "aliases": []}
+{"id": "ent:51f464a90ea0", "name": "parameter_handler.cpp", "type": "Concept", "aliases": []}
+{"id": "ent:d398acf5eeb0", "name": "test_graceful_controller.cpp", "type": "Concept", "aliases": []}
+{"id": "ent:6abc67390dde", "name": "ros2 param set", "type": "Command", "aliases": []}
+{"id": "ent:36d3a26c887a", "name": "AMCL", "type": "Node", "aliases": []}
+{"id": "ent:1f0caeb72596", "name": "globalLocalizationCallback()", "type": "Interface", "aliases": []}
+{"id": "ent:8a23d51f6441", "name": "map_", "type": "Parameter", "aliases": []}
+{"id": "ent:aa7fdfa43a87", "name": "#4537", "type": "Issue", "aliases": []}
+{"id": "ent:1987d935375e", "name": "#4605", "type": "Issue", "aliases": []}
+{"id": "ent:a1583b93e8af", "name": "/initialpose", "type": "Interface", "aliases": []}
+{"id": "ent:a2b09d3f7f68", "name": "/reinitialize_global_localization", "type": "Interface", "aliases": []}
+{"id": "ent:1d800f684c70", "name": "#6563", "type": "Issue", "aliases": []}
+{"id": "ent:3a2a7c4e5854", "name": "DWB", "type": "Package", "aliases": []}
+{"id": "ent:40d5ae00e8e2", "name": "nav2_util", "type": "Package", "aliases": []}
+{"id": "ent:039157ae1a4a", "name": "nav2_velocity_smoother", "type": "Package", "aliases": []}
+{"id": "ent:3738616017f9", "name": "service_client.hpp", "type": "Interface", "aliases": []}
+{"id": "ent:9f520dbca39f", "name": "velocity_smoother.cpp", "type": "Interface", "aliases": []}
+{"id": "ent:9d73def01daf", "name": "costmap_2d_publisher.cpp", "type": "Interface", "aliases": []}
+{"id": "ent:256a919d019f", "name": "map_io.cpp", "type": "Interface", "aliases": []}
+{"id": "ent:f12644fa3d1c", "name": "PR #5010", "type": "PullRequest", "aliases": []}
+{"id": "ent:caa342d945c4", "name": "#3033", "type": "Issue", "aliases": []}
+{"id": "ent:d23ff861b36d", "name": "#3071", "type": "Issue", "aliases": []}
+{"id": "ent:c92d889dac6b", "name": "#5437", "type": "Issue", "aliases": []}
+{"id": "ent:5dead7300ad6", "name": "#5438", "type": "Issue", "aliases": []}
+{"id": "ent:c03425c52928", "name": "#5765", "type": "Issue", "aliases": []}
+{"id": "ent:f7b2af4d8159", "name": "#6009", "type": "Issue", "aliases": []}
+{"id": "ent:bb2aea5ef6cd", "name": "#6429", "type": "Issue", "aliases": []}
+{"id": "ent:713d3ea5f7e9", "name": "#6232", "type": "Issue", "aliases": []}
+{"id": "ent:33c7b29c4cac", "name": "#6237", "type": "Issue", "aliases": []}
+{"id": "ent:51818230ae72", "name": "enable_stamped_cmd_vel", "type": "Parameter", "aliases": []}
+{"id": "ent:eadfdb3ad2ca", "name": "velocity_timeout", "type": "Parameter", "aliases": []}
+{"id": "ent:d7bf3fef5585", "name": "AssistedTeleop", "type": "Node", "aliases": []}
+{"id": "ent:58f599ebb43e", "name": "velocity_smoother", "type": "Node", "aliases": []}
+{"id": "ent:a1d0841addba", "name": "unbounded response future", "type": "Concept", "aliases": []}
+{"id": "ent:f75410cb411a", "name": "dead service future", "type": "Symptom", "aliases": []}
+{"id": "ent:d1d134f82e03", "name": "dynamic scale velocities", "type": "Symptom", "aliases": []}
+{"id": "ent:b4ba5a98cdef", "name": "get costmap atomicity", "type": "Symptom", "aliases": []}
+{"id": "ent:e224cbfd0823", "name": "scale roundtrip", "type": "Symptom", "aliases": []}
+{"id": "ent:cf6d4405f13c", "name": "half-open interval", "type": "Concept", "aliases": []}
+{"id": "ent:9b72f47a9c93", "name": "one-cell interval", "type": "Concept", "aliases": []}
+{"id": "ent:702b3f97378d", "name": "inverted path", "type": "Concept", "aliases": []}
+{"id": "ent:a72f67fe99aa", "name": "NAV-1-dead-service-future", "type": "DocSection", "aliases": []}
+{"id": "ent:f7d19c493cfd", "name": "NAV-V1-dynamic-scale-velocities", "type": "DocSection", "aliases": []}
+{"id": "ent:9a730c15ba14", "name": "NAV-C1-get-costmap-atomicity", "type": "DocSection", "aliases": []}
+{"id": "ent:15b58840eb32", "name": "NAV-M2-scale-roundtrip", "type": "DocSection", "aliases": []}
+{"id": "ent:12963f708a79", "name": "NavfnPlanner", "type": "Node", "aliases": []}
+{"id": "ent:4e58a1545689", "name": "Costmap2D", "type": "Concept", "aliases": []}
+{"id": "ent:fcae08bc4bbb", "name": "static layer", "type": "Plugin", "aliases": []}
+{"id": "ent:b8c4ffed1be6", "name": "planner_server", "type": "Node", "aliases": []}
+{"id": "ent:4822e09d3167", "name": "tsan.921774", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:88bdec741102", "name": "Costmap2D::getSizeInCellsY()", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:974c84772bfc", "name": "Costmap2D::initMaps()", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:997dde675a18", "name": "NavfnPlanner::configure()", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:8b88fffad6c9", "name": "libnav2_costmap_2d_core.so", "type": "Package", "aliases": []}
+{"id": "ent:ea4ddb0d279a", "name": "liblayers.so", "type": "Package", "aliases": []}
+{"id": "ent:8f33268b59a3", "name": "libtsan", "type": "Package", "aliases": []}
+{"id": "ent:6b22575fec12", "name": "Fast DDS", "type": "Package", "aliases": []}
+{"id": "ent:86b3f152b333", "name": "Fast CDR", "type": "Package", "aliases": []}
+{"id": "ent:064fc00519b7", "name": "ros2 lifecycle set", "type": "Command", "aliases": []}
+{"id": "ent:19b714cce192", "name": "speed_filter.cpp", "type": "Concept", "aliases": []}
+{"id": "ent:c5d4967eee18", "name": "#6150", "type": "PullRequest", "aliases": []}
+{"id": "ent:2363b3b32408", "name": "#6500", "type": "PullRequest", "aliases": []}
+{"id": "ent:bdc859a20472", "name": "#6267", "type": "Issue", "aliases": []}
+{"id": "ent:ea634523c559", "name": "#6324", "type": "PullRequest", "aliases": []}
+{"id": "ent:70aade917b44", "name": "always_send_full_costmap", "type": "Parameter", "aliases": []}
+{"id": "ent:394ffa64864a", "name": "costmap", "type": "Concept", "aliases": []}
+{"id": "ent:b8704c68fc9e", "name": "speed zone", "type": "Concept", "aliases": []}
+{"id": "ent:40810797a441", "name": "current_path_", "type": "Concept", "aliases": []}
+{"id": "ent:931a7c626634", "name": "lookahead_start_idx_", "type": "Concept", "aliases": []}
+{"id": "ent:71db2a0ecb8f", "name": "TF-staleness checking", "type": "Concept", "aliases": []}
+{"id": "ent:802340083c6b", "name": "process()", "type": "Concept", "aliases": []}
+{"id": "ent:b3b0d7e4cd5d", "name": "nav2_navfn_planner", "type": "Package", "aliases": []}
+{"id": "ent:03f038c8158c", "name": "costmap_published_once_", "type": "Parameter", "aliases": []}
+{"id": "ent:a9d0c5e17c64", "name": "costmap_update_pub_", "type": "Node", "aliases": []}
+{"id": "ent:4d56786f3c18", "name": "costmap_raw_update_pub_", "type": "Node", "aliases": []}
+{"id": "ent:22ec474f4caf", "name": "onRclPreshutdown()", "type": "Interface", "aliases": []}
+{"id": "ent:c05b64a633a1", "name": "node_names_", "type": "Parameter", "aliases": []}
+{"id": "ent:f8f01ac051e3", "name": "node_map_", "type": "Parameter", "aliases": []}
+{"id": "ent:37e2ae856321", "name": "bond_map_", "type": "Parameter", "aliases": []}
+{"id": "ent:429c718c9fa5", "name": "Costmap2D::worldToMap()", "type": "Interface", "aliases": []}
+{"id": "ent:5abba10bbeee", "name": "FeasiblePathHandler::transformLocalPlan()", "type": "Interface", "aliases": []}
+{"id": "ent:747b3092da1e", "name": "ControllerServer::transformedPlanAndGoal()", "type": "Interface", "aliases": []}
+{"id": "ent:a2b3db986aa0", "name": "ControllerServer::computeControl()", "type": "Interface", "aliases": []}
+{"id": "ent:bbf062230893", "name": "NavFn planner", "type": "Plugin", "aliases": []}
+{"id": "ent:c0970ed30ecf", "name": "#6447", "type": "PullRequest", "aliases": []}
+{"id": "ent:2dcc5f17f735", "name": "LayeredCostmap::updateMap()", "type": "Interface", "aliases": []}
+{"id": "ent:73427e36dde3", "name": "Costmap2DROS::mapUpdateLoop()", "type": "Interface", "aliases": []}
+{"id": "ent:1c3c5c69f263", "name": "InflationLayer::updateCosts()", "type": "Interface", "aliases": []}
+{"id": "ent:00d39c6b5d7b", "name": "PlannerServer::computePlanThroughPoses()", "type": "Interface", "aliases": []}
+{"id": "ent:e0ec9e57280b", "name": "NavfnPlanner::clearRobotCell()", "type": "Interface", "aliases": []}
+{"id": "ent:ce75d3041018", "name": "Costmap2D::setCost()", "type": "Interface", "aliases": []}
+{"id": "ent:96b6b7f13434", "name": "costmap_->getMutex()", "type": "Interface", "aliases": []}
+{"id": "ent:e2406ba40b2c", "name": "NavfnPlanner::makePlan()", "type": "Interface", "aliases": []}
+{"id": "ent:732860bb5ebc", "name": "planner_->setCostmap()", "type": "Interface", "aliases": []}
+{"id": "ent:8ad43fa1c808", "name": "synchronization bug", "type": "Symptom", "aliases": []}
+{"id": "ent:4b2d6f6e1654", "name": "tsan.982164.readable.txt", "type": "DocSection", "aliases": []}
+{"id": "ent:7fb0a13a8125", "name": "opennav_docking", "type": "Package", "aliases": []}
+{"id": "ent:b3b03fbe7338", "name": "DockingServer", "type": "Node", "aliases": []}
+{"id": "ent:f79a2222c311", "name": "Controller", "type": "Plugin", "aliases": []}
+{"id": "ent:4df95f82e899", "name": "pluginlib", "type": "Concept", "aliases": []}
+{"id": "ent:f7eb1cdfb7be", "name": "GetCostmap", "type": "Interface", "aliases": []}
+{"id": "ent:e99f678c446e", "name": "costmap_service_callback()", "type": "Interface", "aliases": []}
+{"id": "ent:d7d520285f17", "name": "Costmap2DROS::on_configure()", "type": "Interface", "aliases": []}
+{"id": "ent:a3713373cd6d", "name": "updateParametersCallback()", "type": "Interface", "aliases": []}
+{"id": "ent:9e9eb65f6175", "name": "_dynamic_parameter_mutex", "type": "Parameter", "aliases": []}
+{"id": "ent:eb25f360b338", "name": "transformFootprint", "type": "Interface", "aliases": []}
+{"id": "ent:82a4fe07b468", "name": "projectPose", "type": "Interface", "aliases": []}
+{"id": "ent:ce7672387c89", "name": "CellData::absolute_difference", "type": "Interface", "aliases": []}
+{"id": "ent:48968f760675", "name": "cached_distances_", "type": "Parameter", "aliases": []}
+{"id": "ent:16b9158339e5", "name": "max_distance_", "type": "Parameter", "aliases": []}
+{"id": "ent:e133c2ad1df2", "name": "computeCache()", "type": "Interface", "aliases": []}
+{"id": "ent:8d6d1c52f851", "name": "heap-buffer-overflow", "type": "Symptom", "aliases": []}
+{"id": "ent:0eb65a36194b", "name": "TSan", "type": "Concept", "aliases": []}
+{"id": "ent:303190fa14ba", "name": "deadlock", "type": "Symptom", "aliases": []}
+{"id": "ent:45bddd8ccefb", "name": "#6456", "type": "Issue", "aliases": []}
+{"id": "ent:b857360cd11a", "name": "#6457", "type": "Issue", "aliases": []}
+{"id": "ent:f714a66ab433", "name": "trajectory.poses", "type": "Concept", "aliases": []}
+{"id": "ent:de999dd334ba", "name": "Costmap2DROS", "type": "Node", "aliases": []}
+{"id": "ent:85c83333d115", "name": "mapUpdateLoop", "type": "Concept", "aliases": []}
+{"id": "ent:084e8ed57902", "name": "on_deactivate", "type": "Concept", "aliases": []}
+{"id": "ent:9ffc6058d81e", "name": "ThreadSanitizer data race", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:5badf1cd7109", "name": "data race", "type": "Symptom", "aliases": []}
+{"id": "ent:b558ea6cca1b", "name": "nav2:6450", "type": "Issue", "aliases": []}
+{"id": "ent:c0cd8db3af59", "name": "nav2_amcl", "type": "Package", "aliases": []}
+{"id": "ent:e255aaa92650", "name": "map_update_thread_shutdown_", "type": "Parameter", "aliases": []}
+{"id": "ent:a2b7a8d7c346", "name": "stop_updates_", "type": "Parameter", "aliases": []}
+{"id": "ent:a31b0418d48e", "name": "initialized_", "type": "Parameter", "aliases": []}
+{"id": "ent:f9724a5867e5", "name": "stopped_", "type": "Parameter", "aliases": []}
+{"id": "ent:e65880673f5c", "name": "pf_kdtree_insert()", "type": "Interface", "aliases": []}
+{"id": "ent:3eb0bb3edc5f", "name": "MAP_WXGX", "type": "Interface", "aliases": []}
+{"id": "ent:a0c44fe4453e", "name": "Spin::isCollisionFree()", "type": "Interface", "aliases": []}
+{"id": "ent:411002549218", "name": "CostmapTopicCollisionChecker::isCollisionFree()", "type": "Interface", "aliases": []}
+{"id": "ent:fe1cf1fcfe36", "name": "CostmapTopicCollisionChecker::scorePose()", "type": "Interface", "aliases": []}
+{"id": "ent:6266602951db", "name": "CostmapSubscriber::getCostmap()", "type": "Interface", "aliases": []}
+{"id": "ent:ad8bf52f5912", "name": "CostmapSubscriber::processCurrentCostmapMsg()", "type": "Interface", "aliases": []}
+{"id": "ent:b59d24b1dd8a", "name": "laser_likelihood_max_di", "type": "Parameter", "aliases": []}
+{"id": "ent:6836dd32548d", "name": "z_rand", "type": "Parameter", "aliases": []}
+{"id": "ent:a36d2699640b", "name": "key[-1]", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:9a9a8f05e5ca", "name": "memory crash", "type": "Symptom", "aliases": []}
+{"id": "ent:af212540509d", "name": "amcl abort", "type": "Symptom", "aliases": []}
+{"id": "ent:eab167122831", "name": "nav2:6430", "type": "Issue", "aliases": []}
+{"id": "ent:a1bd394097f9", "name": "pf.c", "type": "Concept", "aliases": []}
+{"id": "ent:e1da46b19750", "name": "resizeMap()", "type": "Concept", "aliases": []}
+{"id": "ent:15669ae0bd58", "name": "initMaps()", "type": "Concept", "aliases": []}
+{"id": "ent:7bd1a9e7eea7", "name": "costmap_", "type": "Concept", "aliases": []}
+{"id": "ent:f57e5ad6f2c6", "name": "getCost()", "type": "Concept", "aliases": []}
+{"id": "ent:7631d013e115", "name": "getPointPotential()", "type": "Concept", "aliases": []}
+{"id": "ent:1ae300665aa7", "name": "worldToMap()", "type": "Concept", "aliases": []}
+{"id": "ent:e5161a9b9daf", "name": "footprint_", "type": "Concept", "aliases": []}
+{"id": "ent:b12d5f82c30d", "name": "transformFootprint()", "type": "Concept", "aliases": []}
+{"id": "ent:03abd064e50e", "name": "ASAN", "type": "Concept", "aliases": []}
+{"id": "ent:70719e392141", "name": "nav2:6429", "type": "Issue", "aliases": []}
+{"id": "ent:6bf4fc4383a5", "name": "raytraceLine()", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:835f830c98d9", "name": "ClearVoxelInMap::operator()", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:a2fe82bd4215", "name": "ASAN heap-use-after-free", "type": "Symptom", "aliases": []}
+{"id": "ent:7d9bce4451da", "name": "negative-dimension bug", "type": "Concept", "aliases": []}
+{"id": "ent:8ff56e45bf55", "name": "costmap_2d.cpp", "type": "DocSection", "aliases": []}
+{"id": "ent:5a76224bbe69", "name": "size_x * size_y overflow", "type": "Symptom", "aliases": []}
+{"id": "ent:6c6273d7891e", "name": "#6411", "type": "Issue", "aliases": []}
+{"id": "ent:1eb79323146d", "name": "setNavArr()", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:98bd9a76a3db", "name": "navfn.cpp", "type": "DocSection", "aliases": []}
+{"id": "ent:2e6bf9c64ba0", "name": "int overflow in ns", "type": "Symptom", "aliases": []}
+{"id": "ent:08dba5f19851", "name": "ConstraintCritic::score", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:763015b0b67c", "name": "batch_size", "type": "Parameter", "aliases": []}
+{"id": "ent:fc1d9a2068ca", "name": "time_steps", "type": "Parameter", "aliases": []}
+{"id": "ent:6b561f1e746c", "name": "excessive memory allocation", "type": "Symptom", "aliases": []}
+{"id": "ent:12b7d1aa1440", "name": "SmacPlannerHybrid", "type": "Plugin", "aliases": []}
+{"id": "ent:df3027592a21", "name": "angle_quantization_bins", "type": "Parameter", "aliases": []}
+{"id": "ent:8d55fa11c0ec", "name": "integer divide-by-zero", "type": "Symptom", "aliases": []}
+{"id": "ent:b1b9f24e90e3", "name": "DUBIN", "type": "Concept", "aliases": []}
+{"id": "ent:37ba47e14c12", "name": "minimum_turning_radius", "type": "Parameter", "aliases": []}
+{"id": "ent:174ddfa8b561", "name": "analytic_expansion_max_length", "type": "Parameter", "aliases": []}
+{"id": "ent:e90582323edc", "name": "analytic_expansion.cpp", "type": "Concept", "aliases": []}
+{"id": "ent:db8eace0146f", "name": "excessive allocation request", "type": "Symptom", "aliases": []}
+{"id": "ent:e076d7d8f963", "name": "StandardTrajectoryGenerator", "type": "Plugin", "aliases": []}
+{"id": "ent:b57643f8445f", "name": "max_vel_x", "type": "Parameter", "aliases": []}
+{"id": "ent:461428abe8d2", "name": "acc_lim_x", "type": "Parameter", "aliases": []}
+{"id": "ent:af9c8fa3e2af", "name": "decel_lim_x", "type": "Parameter", "aliases": []}
+{"id": "ent:d766bf1c488a", "name": "twist.linear.x", "type": "Interface", "aliases": []}
+{"id": "ent:edaafa20ea85", "name": "/evaluation", "type": "Interface", "aliases": []}
+{"id": "ent:b903bc076cdd", "name": "FibonacciActionServer", "type": "Node", "aliases": []}
+{"id": "ent:af0a69078e42", "name": "test_bt_action_node.cpp", "type": "Concept", "aliases": []}
+{"id": "ent:9a397f444006", "name": "server_loop_rate_", "type": "Parameter", "aliases": []}
+{"id": "ent:72767a8bd64e", "name": "nav2:6428", "type": "Issue", "aliases": []}
+{"id": "ent:110adb3c861f", "name": "nav2:6422", "type": "Issue", "aliases": []}
+{"id": "ent:075c10be19d6", "name": "nav2:6414", "type": "Issue", "aliases": []}
+{"id": "ent:303d3d095340", "name": "loadMapFromFile()", "type": "Interface", "aliases": []}
+{"id": "ent:df49c9da543b", "name": "OccupancyGrid", "type": "Interface", "aliases": []}
+{"id": "ent:41ce378d2de4", "name": "Linux OOM-killer", "type": "Symptom", "aliases": []}
+{"id": "ent:12bd7dbf2c56", "name": "FastDDS", "type": "Concept", "aliases": []}
+{"id": "ent:7db81a3f0402", "name": "#5071", "type": "PullRequest", "aliases": []}
+{"id": "ent:7c47e0783a58", "name": "nav2:6413", "type": "Issue", "aliases": []}
+{"id": "ent:3e44f910e12e", "name": "nav2:6411", "type": "Issue", "aliases": []}
+{"id": "ent:43be1c8435e2", "name": "nav2:6404", "type": "Issue", "aliases": []}
+{"id": "ent:54d5024184cb", "name": "Costmap2D::getCost", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:fd47ca4f6f2d", "name": "dwb_critics", "type": "Package", "aliases": []}
+{"id": "ent:7521aa0fd61f", "name": "GoalDistCritic", "type": "Plugin", "aliases": []}
+{"id": "ent:4819fc131051", "name": "GoalDistCritic::getLastPoseOnCostmap", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:9f5ccad6543b", "name": "GoalDistCritic::prepare", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:1087bd1f75c1", "name": "dwb_core", "type": "Package", "aliases": []}
+{"id": "ent:daff1d8805b8", "name": "DWBLocalPlanner", "type": "Node", "aliases": []}
+{"id": "ent:c187e8d72f63", "name": "DWBLocalPlanner::computeVelocityCommands", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:4903636ae32b", "name": "Costmap2DROS::getParameters", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:1227e73c4965", "name": "map_width_meters_", "type": "Parameter", "aliases": []}
+{"id": "ent:77b056245f76", "name": "map_height_meters_", "type": "Parameter", "aliases": []}
+{"id": "ent:1c87a288bf24", "name": "model_dt", "type": "Parameter", "aliases": []}
+{"id": "ent:b3d755926c89", "name": "isGoal", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:2b724b07618f", "name": "setNeighbors", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:c9a2e59ceb08", "name": "Smoother", "type": "Plugin", "aliases": []}
+{"id": "ent:703e6648f6c1", "name": "Smoother::smooth", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:528f92d88085", "name": "#5330", "type": "Issue", "aliases": []}
+{"id": "ent:3827ed8a3bd8", "name": "#6404", "type": "Issue", "aliases": []}
+{"id": "ent:1047b24155fe", "name": "#6402", "type": "Issue", "aliases": []}
+{"id": "ent:fbc20468dbe0", "name": "#6400", "type": "Issue", "aliases": []}
+{"id": "ent:6b973a8e5a66", "name": "#6398", "type": "Issue", "aliases": []}
+{"id": "ent:3c72b438e8f2", "name": "#6377", "type": "Issue", "aliases": []}
+{"id": "ent:a79ea9bacb4f", "name": "getRobotFootprint()", "type": "Interface", "aliases": []}
+{"id": "ent:9b1eb08bb7f6", "name": "costmap_2d_ros.hpp", "type": "DocSection", "aliases": []}
+{"id": "ent:c252a504ba7a", "name": "dynamic reconfigure", "type": "Concept", "aliases": []}
+{"id": "ent:f2cf031d3f81", "name": "footprint topic", "type": "Concept", "aliases": []}
+{"id": "ent:817dec025eac", "name": "ROS rolling/lyrical container", "type": "Distro", "aliases": []}
+{"id": "ent:55b9527f4b20", "name": "path_utils.cpp", "type": "DocSection", "aliases": []}
+{"id": "ent:e8d6792cdbd9", "name": "#6375", "type": "PullRequest", "aliases": []}
+{"id": "ent:8babd5c0ae27", "name": "bt_navigator", "type": "Node", "aliases": []}
+{"id": "ent:21d88afe4665", "name": "BT xml file", "type": "Concept", "aliases": []}
+{"id": "ent:40ef38d3d82f", "name": "ExclusionZone", "type": "Node", "aliases": []}
+{"id": "ent:d54d103bb03b", "name": "#6233", "type": "PullRequest", "aliases": []}
+{"id": "ent:d8e1caf1b23e", "name": "static map", "type": "Concept", "aliases": []}
+{"id": "ent:9accc769c77e", "name": "tolerance parameter", "type": "Parameter", "aliases": []}
+{"id": "ent:119e99d80be5", "name": "approach", "type": "Node", "aliases": []}
+{"id": "ent:afe21c519bfe", "name": "tf_staleness_check_needed", "type": "Parameter", "aliases": []}
+{"id": "ent:6a47b856d97d", "name": "#6436", "type": "PullRequest", "aliases": []}
+{"id": "ent:f3ba336d17a3", "name": "#6391", "type": "PullRequest", "aliases": []}
+{"id": "ent:14315cee3d6e", "name": "getCurrentPose", "type": "Interface", "aliases": []}
+{"id": "ent:878643833ca4", "name": "getTransform", "type": "Interface", "aliases": []}
+{"id": "ent:86534d488f81", "name": "transformPoseInTargetFrame", "type": "Interface", "aliases": []}
+{"id": "ent:a1d926f4a633", "name": "Controller Server", "type": "Node", "aliases": []}
+{"id": "ent:3863c285cdf7", "name": "FeasiblePathHandler", "type": "Node", "aliases": []}
+{"id": "ent:c7f1cf103fa2", "name": "nav2:6320", "type": "Issue", "aliases": []}
+{"id": "ent:fe293ae70c95", "name": "Rotation Shim Controller", "type": "Plugin", "aliases": []}
+{"id": "ent:acb28bbf7257", "name": "Regulated Pure Pursuit Controller", "type": "Plugin", "aliases": []}
+{"id": "ent:7118478880a4", "name": "MPPI Controller", "type": "Plugin", "aliases": []}
+{"id": "ent:1f13a6b57f63", "name": "Asymmetric Inflation Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:4bb2742d1c30", "name": "Obstacle Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:d2fe5d4bc35c", "name": "Voxel Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:a180b1c2a1c7", "name": "Docking Server", "type": "Node", "aliases": []}
+{"id": "ent:5eef39dc8e8c", "name": "Docking Controller", "type": "Plugin", "aliases": []}
+{"id": "ent:1d206ccf7d82", "name": "Simple Charging Dock plugin", "type": "Plugin", "aliases": []}
+{"id": "ent:d8610ee47f92", "name": "Collision Monitor node", "type": "Node", "aliases": []}
+{"id": "ent:a0dc9ccef655", "name": "Collision Detector node", "type": "Node", "aliases": []}
+{"id": "ent:828d338a9b04", "name": "Source", "type": "Interface", "aliases": []}
+{"id": "ent:2f2bc73270ed", "name": "GraphSaver", "type": "Node", "aliases": []}
+{"id": "ent:1f55846053b6", "name": "Vector Object Server", "type": "Node", "aliases": []}
+{"id": "ent:e3db681910bb", "name": "Loopback Simulator", "type": "Node", "aliases": []}
+{"id": "ent:c09e3da2edb6", "name": "PR 6391", "type": "PullRequest", "aliases": []}
+{"id": "ent:b4967e4856fd", "name": "PR 6436", "type": "PullRequest", "aliases": []}
+{"id": "ent:5d8dfbbf25b2", "name": "PR 6496", "type": "PullRequest", "aliases": []}
+{"id": "ent:e3dc1ac28df8", "name": "PR 6514", "type": "PullRequest", "aliases": []}
+{"id": "ent:b5181df5d205", "name": "PR 6529", "type": "PullRequest", "aliases": []}
+{"id": "ent:d9597871b3e8", "name": "nav2:6273", "type": "Issue", "aliases": []}
+{"id": "ent:1a4f356b2991", "name": "dynamic footprint", "type": "Concept", "aliases": []}
+{"id": "ent:fab3bd319714", "name": "nav2:6269", "type": "Issue", "aliases": []}
+{"id": "ent:b13feb2cd1ca", "name": "nav2:6266", "type": "Issue", "aliases": []}
+{"id": "ent:f6718562fbef", "name": "ConstraintCritic", "type": "Plugin", "aliases": []}
+{"id": "ent:b1f5434ed583", "name": "nav2:6263", "type": "Issue", "aliases": []}
+{"id": "ent:656436431e2e", "name": "SimpleActionServer", "type": "Interface", "aliases": []}
+{"id": "ent:7612bf199cde", "name": "goalReceived", "type": "Concept", "aliases": []}
+{"id": "ent:e6bc6f19947f", "name": "MPPI", "type": "Concept", "aliases": []}
+{"id": "ent:7459bbd00d4b", "name": "Optimizer::prepare()", "type": "Interface", "aliases": []}
+{"id": "ent:6ab1462f1663", "name": "#6072", "type": "PullRequest", "aliases": []}
+{"id": "ent:2c0c146c4a76", "name": "#3351", "type": "Issue", "aliases": []}
+{"id": "ent:f95c1b781dab", "name": "#1597", "type": "Issue", "aliases": []}
+{"id": "ent:e002f74ac3a3", "name": "#6251", "type": "Issue", "aliases": []}
+{"id": "ent:61ebca497e5f", "name": "#6250", "type": "Issue", "aliases": []}
+{"id": "ent:3d5478ff2ec0", "name": "#6249", "type": "Issue", "aliases": []}
+{"id": "ent:6491087f970d", "name": "std::clamp", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:834e283ce394", "name": "last_command_vel_", "type": "Parameter", "aliases": []}
+{"id": "ent:64fb75f42fca", "name": "state_.speed", "type": "Parameter", "aliases": []}
+{"id": "ent:ee0a8f16f9f9", "name": "robot_speed", "type": "Parameter", "aliases": []}
+{"id": "ent:3a668d67c648", "name": "open_loop", "type": "Parameter", "aliases": []}
+{"id": "ent:a198fedb3854", "name": "constraint critic", "type": "Concept", "aliases": []}
+{"id": "ent:0726957da915", "name": "sgf filter", "type": "Concept", "aliases": []}
+{"id": "ent:eb8b5da922a4", "name": "time-varying cost field", "type": "Concept", "aliases": []}
+{"id": "ent:5b82e995cc1d", "name": "dynamic obstacles", "type": "Concept", "aliases": []}
+{"id": "ent:933a7f31a8cb", "name": "latency-compensated state", "type": "Concept", "aliases": []}
+{"id": "ent:fcd235ec11c5", "name": "republish_updated_costmap_on_subscribe", "type": "Parameter", "aliases": []}
+{"id": "ent:1da000335e2d", "name": "republish_updated_costmap_min_refresh_period", "type": "Parameter", "aliases": []}
+{"id": "ent:7eb2f7f35899", "name": "Late subscribers can receive stale costmaps after incremental updates", "type": "Issue", "aliases": []}
+{"id": "ent:92bf3492e5ad", "name": "stale costmaps", "type": "Symptom", "aliases": []}
+{"id": "ent:1ad5d873f132", "name": "test failures in simulation", "type": "Symptom", "aliases": []}
+{"id": "ent:86ff9ed8b172", "name": "Foxglove", "type": "Concept", "aliases": []}
+{"id": "ent:c897e15cf9a8", "name": "rviz", "type": "Concept", "aliases": []}
+{"id": "ent:f9f1bb12dc98", "name": "ROS 2 API", "type": "Concept", "aliases": []}
+{"id": "ent:9cbc0d5cb992", "name": "ROS1 stack", "type": "Concept", "aliases": []}
+{"id": "ent:b03472a91533", "name": "publishCostmap()", "type": "Interface", "aliases": []}
+{"id": "ent:38ca6ba40794", "name": "matched events", "type": "Concept", "aliases": []}
+{"id": "ent:d428939ee220", "name": "interface_factories.hpp", "type": "DocSection", "aliases": []}
+{"id": "ent:b75381f00486", "name": "parameter", "type": "Parameter", "aliases": []}
+{"id": "ent:7e1bd7e48c87", "name": "rclcpp", "type": "Package", "aliases": []}
+{"id": "ent:b5ffc01452db", "name": "Cyclone", "type": "Concept", "aliases": []}
+{"id": "ent:1fffb4bdc85e", "name": "Fast-DDS", "type": "Concept", "aliases": []}
+{"id": "ent:de665d38354a", "name": "ROS 2", "type": "Concept", "aliases": []}
+{"id": "ent:4ed8dc2c8a99", "name": "stale costmap", "type": "Symptom", "aliases": []}
+{"id": "ent:d93ffc78715c", "name": "#665", "type": "PullRequest", "aliases": []}
+{"id": "ent:0d3c037b14ba", "name": "#663", "type": "PullRequest", "aliases": []}
+{"id": "ent:4a1e8e03db8f", "name": "#659", "type": "PullRequest", "aliases": []}
+{"id": "ent:4015dc59653d", "name": "package.xml", "type": "Concept", "aliases": []}
+{"id": "ent:055b9a4cd714", "name": "humble", "type": "Distro", "aliases": []}
+{"id": "ent:f9ee2db38356", "name": "action_tutorials_py", "type": "Package", "aliases": []}
+{"id": "ent:5a8b55a9c6c5", "name": "#664", "type": "PullRequest", "aliases": []}
+{"id": "ent:fb755ed477ca", "name": "sensor_msgs_py", "type": "Package", "aliases": []}
+{"id": "ent:0b3d2cebf40a", "name": "#241", "type": "PullRequest", "aliases": []}
+{"id": "ent:b83344588e15", "name": "CONTRIBUTING.md", "type": "DocSection", "aliases": []}
+{"id": "ent:23457129b871", "name": "LICENSE", "type": "DocSection", "aliases": []}
+{"id": "ent:5b9b786003ed", "name": "#474", "type": "PullRequest", "aliases": []}
+{"id": "ent:8f27e4f0b0e1", "name": "flake8", "type": "Package", "aliases": []}
+{"id": "ent:d83ebff2641a", "name": "#469", "type": "PullRequest", "aliases": []}
+{"id": "ent:d54df291dba2", "name": "AMENT_IGNORE", "type": "Parameter", "aliases": []}
+{"id": "ent:8e3e93f49983", "name": "clang-tidy", "type": "Package", "aliases": []}
+{"id": "ent:7a85b7ea2a14", "name": "#441", "type": "PullRequest", "aliases": []}
+{"id": "ent:f0eb4f1888f5", "name": "#503", "type": "PullRequest", "aliases": []}
+{"id": "ent:01a90c59e69d", "name": "ament_cmake_auto", "type": "Package", "aliases": []}
+{"id": "ent:feebcbdd53ed", "name": "ament_auto_add_gmock", "type": "Command", "aliases": []}
+{"id": "ent:051b1aa3baae", "name": "ament_generate_environment", "type": "Package", "aliases": []}
+{"id": "ent:fa8db4cea31d", "name": "ament_export_targets", "type": "Package", "aliases": []}
+{"id": "ent:0b3dc820010f", "name": "--header-filter", "type": "Parameter", "aliases": []}
+{"id": "ent:c675a0ff424b", "name": "--jobs", "type": "Parameter", "aliases": []}
+{"id": "ent:dc27a47797cf", "name": "CMAKE_CURRENT_BINARY_DIR", "type": "Concept", "aliases": []}
+{"id": "ent:7545efe6e5f2", "name": "CMAKE_BINARY_DIR", "type": "Concept", "aliases": []}
+{"id": "ent:1963ebc61173", "name": "NAMESPACE", "type": "Parameter", "aliases": []}
+{"id": "ent:3427d6cb4ce6", "name": "C++17", "type": "Concept", "aliases": []}
+{"id": "ent:f1df310f8f17", "name": "cpplint timeout", "type": "Parameter", "aliases": []}
+{"id": "ent:a42c6cef3762", "name": "#482", "type": "PullRequest", "aliases": []}
+{"id": "ent:93e9646e26b0", "name": "#450", "type": "PullRequest", "aliases": []}
+{"id": "ent:f6a1c8833fe4", "name": "#508", "type": "PullRequest", "aliases": []}
+{"id": "ent:025774eaa194", "name": "#485", "type": "PullRequest", "aliases": []}
+{"id": "ent:64df3d164207", "name": "#484", "type": "PullRequest", "aliases": []}
+{"id": "ent:cd9ce6c90fde", "name": "#486", "type": "PullRequest", "aliases": []}
+{"id": "ent:b1e2fb25e018", "name": "#498", "type": "PullRequest", "aliases": []}
+{"id": "ent:e46a76b4e125", "name": "#488", "type": "PullRequest", "aliases": []}
+{"id": "ent:3a118b42c134", "name": "CMake error when entire ament projects are added via add_subdirectory", "type": "Symptom", "aliases": []}
+{"id": "ent:0525c6f35048", "name": "ament_add_gmock", "type": "Command", "aliases": []}
+{"id": "ent:c69db5e5d175", "name": "ament_add_gtest_test", "type": "Command", "aliases": []}
+{"id": "ent:bb6f40984281", "name": "TEST_NAME", "type": "Parameter", "aliases": []}
+{"id": "ent:d544bd913627", "name": "ament_libraries_deduplicate", "type": "Command", "aliases": []}
+{"id": "ent:9ee9728e0530", "name": "ament_cmake_libraries", "type": "Package", "aliases": []}
+{"id": "ent:c9788f44c19a", "name": "ament_target_dependencies", "type": "Command", "aliases": []}
+{"id": "ent:e80397d39090", "name": "JUnit result XMLs", "type": "Concept", "aliases": []}
+{"id": "ent:5a3404417024", "name": "#497", "type": "PullRequest", "aliases": []}
+{"id": "ent:9ea1c0138c12", "name": "#492", "type": "PullRequest", "aliases": []}
+{"id": "ent:2e7799972b37", "name": "#448", "type": "PullRequest", "aliases": []}
+{"id": "ent:ec5e12186055", "name": "#516", "type": "PullRequest", "aliases": []}
+{"id": "ent:cfa87ccd7ac1", "name": "#512", "type": "PullRequest", "aliases": []}
+{"id": "ent:860251b92a42", "name": "#510", "type": "PullRequest", "aliases": []}
+{"id": "ent:37e8648fd30a", "name": "#452", "type": "PullRequest", "aliases": []}
+{"id": "ent:4de5135b01c6", "name": "#446", "type": "PullRequest", "aliases": []}
+{"id": "ent:50ecda92ae40", "name": "Python3::Interpreter", "type": "Concept", "aliases": []}
+{"id": "ent:8e1b468e0adb", "name": "ament_uncrustify", "type": "Package", "aliases": []}
+{"id": "ent:fdc671fa17cd", "name": "ament_cmake_vendor_package", "type": "Package", "aliases": []}
+{"id": "ent:81c8da45480a", "name": "ament_vendor", "type": "Package", "aliases": []}
+{"id": "ent:60b2107fd48b", "name": "ament_cppcheck", "type": "Package", "aliases": []}
+{"id": "ent:ca85e5e7a526", "name": "ament_flake8", "type": "Package", "aliases": []}
+{"id": "ent:048c30c30114", "name": "vcstool", "type": "Package", "aliases": []}
+{"id": "ent:46f1a0bd5592", "name": "git", "type": "Package", "aliases": []}
+{"id": "ent:934c9b4bd9bf", "name": "CMake", "type": "Concept", "aliases": []}
+{"id": "ent:56d3c9490be2", "name": "Timeout", "type": "Parameter", "aliases": []}
+{"id": "ent:d8f3496ce395", "name": "CMAKE_C[XX]_COMPILER", "type": "Parameter", "aliases": []}
+{"id": "ent:e68a1b8dd49b", "name": "patch directory", "type": "Parameter", "aliases": []}
+{"id": "ent:c30d4733124b", "name": "--output", "type": "Parameter", "aliases": []}
+{"id": "ent:aa7c109186f1", "name": "#519", "type": "PullRequest", "aliases": []}
+{"id": "ent:c5870cac8a0f", "name": "#520", "type": "PullRequest", "aliases": []}
+{"id": "ent:2dabd8802291", "name": "#476", "type": "PullRequest", "aliases": []}
+{"id": "ent:2ddf57eb9b90", "name": "#461", "type": "PullRequest", "aliases": []}
+{"id": "ent:171191d24d8a", "name": "#462", "type": "PullRequest", "aliases": []}
+{"id": "ent:9345d147efbb", "name": "#449", "type": "PullRequest", "aliases": []}
+{"id": "ent:33283474153f", "name": "#466", "type": "PullRequest", "aliases": []}
+{"id": "ent:6ac8d99ec9a9", "name": "#472", "type": "PullRequest", "aliases": []}
+{"id": "ent:b123bd44cc50", "name": "#453", "type": "PullRequest", "aliases": []}
+{"id": "ent:ce19a50054c8", "name": "#459", "type": "PullRequest", "aliases": []}
+{"id": "ent:0aef815fb6e7", "name": "#454", "type": "PullRequest", "aliases": []}
+{"id": "ent:0e0fd09a954c", "name": "#410", "type": "PullRequest", "aliases": []}
+{"id": "ent:e48b62246471", "name": "quality declaration documents", "type": "DocSection", "aliases": []}
+{"id": "ent:b785ce9b56b8", "name": "#94", "type": "PullRequest", "aliases": []}
+{"id": "ent:aeebecaa8a03", "name": "PackageNotFound", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:8bf6d21c8ae6", "name": "#91", "type": "PullRequest", "aliases": []}
+{"id": "ent:c9184cacbdf1", "name": "#90", "type": "PullRequest", "aliases": []}
+{"id": "ent:66a04fc40568", "name": "python files", "type": "Concept", "aliases": []}
+{"id": "ent:16679a2bd6bc", "name": "#93", "type": "PullRequest", "aliases": []}
+{"id": "ent:c63c395afb8a", "name": "package.xml files", "type": "Concept", "aliases": []}
+{"id": "ent:0108e65db25b", "name": "ament_lint", "type": "Package", "aliases": []}
+{"id": "ent:945fe5fe829b", "name": "python3-pytest", "type": "Package", "aliases": []}
+{"id": "ent:de2a7d3531cd", "name": "#473", "type": "PullRequest", "aliases": []}
+{"id": "ent:dda338f8dfa4", "name": "ament_mypy", "type": "Package", "aliases": []}
+{"id": "ent:0cbce97863ca", "name": "#470", "type": "PullRequest", "aliases": []}
+{"id": "ent:91c01faff5c1", "name": "flake8 warning", "type": "Symptom", "aliases": []}
+{"id": "ent:e816f703c0f4", "name": "importlib-resources", "type": "Package", "aliases": []}
+{"id": "ent:f0bd95ccf389", "name": "#143", "type": "PullRequest", "aliases": []}
+{"id": "ent:bff5288d43b5", "name": "setuptools", "type": "Package", "aliases": []}
+{"id": "ent:86035da5574f", "name": "#141", "type": "PullRequest", "aliases": []}
+{"id": "ent:55b5293c9b26", "name": "python dependencies", "type": "Concept", "aliases": []}
+{"id": "ent:ab4c7c07126e", "name": "#140", "type": "PullRequest", "aliases": []}
+{"id": "ent:4f14905adc6c", "name": "linenumber", "type": "Concept", "aliases": []}
+{"id": "ent:6fa1058c50ac", "name": "#443", "type": "PullRequest", "aliases": []}
+{"id": "ent:ee1be8563cb4", "name": "uncrustify 0.78.1 config", "type": "Concept", "aliases": []}
+{"id": "ent:3cd9f3eaa279", "name": "#475", "type": "PullRequest", "aliases": []}
+{"id": "ent:ee78cce60f29", "name": "#471", "type": "PullRequest", "aliases": []}
+{"id": "ent:381ca0028cf8", "name": "ament_xmllint", "type": "Package", "aliases": []}
+{"id": "ent:ae2070854bb2", "name": "extensions argument", "type": "Parameter", "aliases": []}
+{"id": "ent:5005ee834f30", "name": "#456", "type": "PullRequest", "aliases": []}
+{"id": "ent:aedccdf9d35b", "name": "yaml-cpp 0.8.0", "type": "Concept", "aliases": []}
+{"id": "ent:e93500cbdc35", "name": "#305", "type": "PullRequest", "aliases": []}
+{"id": "ent:1fa997a8a465", "name": "rcpputils::fs", "type": "Concept", "aliases": []}
+{"id": "ent:9660c4056fac", "name": "std::filesystem", "type": "Concept", "aliases": []}
+{"id": "ent:4acc36adf685", "name": "#300", "type": "PullRequest", "aliases": []}
+{"id": "ent:61fb82335e2b", "name": "camera_info_manager", "type": "Package", "aliases": []}
+{"id": "ent:2782747b53bd", "name": "camera_calibration_parsers", "type": "Package", "aliases": []}
+{"id": "ent:48e1cffbabc0", "name": "C headers", "type": "Concept", "aliases": []}
+{"id": "ent:0529b569a1eb", "name": "#290", "type": "PullRequest", "aliases": []}
+{"id": "ent:62a18ffa440b", "name": "#210", "type": "PullRequest", "aliases": []}
+{"id": "ent:7a3c6d1d3b13", "name": "#209", "type": "PullRequest", "aliases": []}
+{"id": "ent:e93600b82d70", "name": "composition", "type": "Concept", "aliases": []}
+{"id": "ent:c7f76009dfd0", "name": "launch action console output", "type": "Concept", "aliases": []}
+{"id": "ent:6c83c5f22ff5", "name": "#677", "type": "PullRequest", "aliases": []}
+{"id": "ent:bc24ccc0799b", "name": "#681", "type": "PullRequest", "aliases": []}
+{"id": "ent:72a6328d7e22", "name": "std::bind", "type": "Concept", "aliases": []}
+{"id": "ent:291268308d7e", "name": "lambda expressions", "type": "Concept", "aliases": []}
+{"id": "ent:d54d8c06088d", "name": "demo_nodes_cpp", "type": "Package", "aliases": []}
+{"id": "ent:171b2608063c", "name": "allocator_tutorial_pmr", "type": "Node", "aliases": []}
+{"id": "ent:37ef44b9153f", "name": "std::bad_alloc", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:ba6426dc1e6c", "name": "std::malloc", "type": "Concept", "aliases": []}
+{"id": "ent:38bda90d568c", "name": "gcc 13", "type": "Concept", "aliases": []}
+{"id": "ent:392d446c9d49", "name": "#678", "type": "PullRequest", "aliases": []}
+{"id": "ent:3bfbc2757f3d", "name": "#688", "type": "PullRequest", "aliases": []}
+{"id": "ent:38813dd3da8c", "name": "#672", "type": "PullRequest", "aliases": []}
+{"id": "ent:c250791b4b1c", "name": "#673", "type": "PullRequest", "aliases": []}
+{"id": "ent:09cd9b32b27a", "name": "#667", "type": "PullRequest", "aliases": []}
+{"id": "ent:df9c1d2dbabb", "name": "#666", "type": "PullRequest", "aliases": []}
+{"id": "ent:5b86ee7c13b7", "name": "#647", "type": "PullRequest", "aliases": []}
+{"id": "ent:ec01b05c6cb2", "name": "#641", "type": "PullRequest", "aliases": []}
+{"id": "ent:f4c92c81bf2b", "name": "#644", "type": "PullRequest", "aliases": []}
+{"id": "ent:b99a9f379739", "name": "#643", "type": "PullRequest", "aliases": []}
+{"id": "ent:6e265adf2abe", "name": "#639", "type": "PullRequest", "aliases": []}
+{"id": "ent:df9f9083610b", "name": "#638", "type": "PullRequest", "aliases": []}
+{"id": "ent:990e88f9ad95", "name": "#634", "type": "PullRequest", "aliases": []}
+{"id": "ent:4810d9ef7095", "name": "#611", "type": "PullRequest", "aliases": []}
+{"id": "ent:9194d37e5080", "name": "#627", "type": "PullRequest", "aliases": []}
+{"id": "ent:080c6e8478e6", "name": "service introspection parameter", "type": "Parameter", "aliases": []}
+{"id": "ent:9fe95cd3edfd", "name": "lifecycle package", "type": "Package", "aliases": []}
+{"id": "ent:6df5b33dc72c", "name": "introspection_client", "type": "Node", "aliases": []}
+{"id": "ent:173838066f34", "name": "logger service", "type": "Interface", "aliases": []}
+{"id": "ent:3a9dff0b1892", "name": "file-content launch substitution", "type": "Concept", "aliases": []}
+{"id": "ent:f119d98fb78e", "name": "RCLCPP logging macros", "type": "Concept", "aliases": []}
+{"id": "ent:2d95cbb6f915", "name": "dummy_sensors", "type": "Package", "aliases": []}
+{"id": "ent:c0a73a034c0e", "name": "rviz2", "type": "Package", "aliases": []}
+{"id": "ent:ed779d7fd04c", "name": "LaserScan", "type": "Interface", "aliases": []}
+{"id": "ent:ef47ac044f1a", "name": "TimerBase::execute", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:5f04c8e1d668", "name": "foonathan_memory", "type": "Package", "aliases": []}
+{"id": "ent:fe189e25fc05", "name": "QNX 7.1", "type": "Concept", "aliases": []}
+{"id": "ent:2612c8309635", "name": "index.ros.org", "type": "Concept", "aliases": []}
+{"id": "ent:616d14be2f5d", "name": "gz-cmake", "type": "Package", "aliases": []}
+{"id": "ent:c6f940ecf340", "name": "pkg-config", "type": "Concept", "aliases": []}
+{"id": "ent:2866b4354c65", "name": "#675", "type": "PullRequest", "aliases": []}
+{"id": "ent:02f6a2533f88", "name": "#684", "type": "PullRequest", "aliases": []}
+{"id": "ent:eb732260a7a3", "name": "#614", "type": "PullRequest", "aliases": []}
+{"id": "ent:8d59893243ad", "name": "#375", "type": "PullRequest", "aliases": []}
+{"id": "ent:4a690c08c08f", "name": "#363", "type": "PullRequest", "aliases": []}
+{"id": "ent:84705cc76ea9", "name": "#67", "type": "PullRequest", "aliases": []}
+{"id": "ent:aa904e5e2dcc", "name": "#65", "type": "PullRequest", "aliases": []}
+{"id": "ent:d7f159374e4c", "name": "#244", "type": "PullRequest", "aliases": []}
+{"id": "ent:ebd71dd69f30", "name": "#240", "type": "PullRequest", "aliases": []}
+{"id": "ent:efefd5a36ce1", "name": "#4", "type": "PullRequest", "aliases": []}
+{"id": "ent:f223a6f458bc", "name": "docs:humble:00cd5b8fd5c7f2f8", "type": "Chunk", "aliases": []}
+{"id": "ent:60d3fbe1e26d", "name": "docs:humble:8f913e3e48529d0d", "type": "Chunk", "aliases": []}
+{"id": "ent:dba810706d04", "name": "docs:humble:fd3a0c91f6a5ec8d", "type": "Chunk", "aliases": []}
+{"id": "ent:c867cdf2e48a", "name": "docs:humble:79ab9b28cb7e755b", "type": "Chunk", "aliases": []}
+{"id": "ent:a36c1b18b191", "name": "docs:humble:bccc55a4fbbcec34", "type": "Chunk", "aliases": []}
+{"id": "ent:965e2c1f0b8b", "name": "docs:humble:e31421c36f3ea0db", "type": "Chunk", "aliases": []}
+{"id": "ent:c7786f11bd99", "name": "pkgconfig_install_dir", "type": "Parameter", "aliases": []}
+{"id": "ent:60245e19b016", "name": "pkgconfig_abs_install_dir", "type": "Parameter", "aliases": []}
+{"id": "ent:f2f28f863a87", "name": "GzPackage", "type": "Package", "aliases": []}
+{"id": "ent:85162725c5ab", "name": "find_package", "type": "Command", "aliases": []}
+{"id": "ent:63c4547325b6", "name": "CMakeLists", "type": "Concept", "aliases": []}
+{"id": "ent:2375338c9572", "name": "SWIG", "type": "Concept", "aliases": []}
+{"id": "ent:a2c927dea5eb", "name": "pybind11", "type": "Concept", "aliases": []}
+{"id": "ent:8b382838c3e3", "name": "uncrustify", "type": "Concept", "aliases": []}
+{"id": "ent:cf934360991e", "name": "Republish", "type": "Node", "aliases": []}
+{"id": "ent:fb56f8289ccd", "name": "CameraSubscriber::getNumPublishers", "type": "Interface", "aliases": []}
+{"id": "ent:73b164fb7bfa", "name": "CameraPublisher::publish", "type": "Interface", "aliases": []}
+{"id": "ent:e446305da440", "name": "simple_publisher_plugin", "type": "Plugin", "aliases": []}
+{"id": "ent:313cf2aec0f3", "name": "plugin allowlist", "type": "Concept", "aliases": []}
+{"id": "ent:9f7ab655ed5a", "name": "callback groups", "type": "Concept", "aliases": []}
+{"id": "ent:f5d686798cec", "name": "lazy subscriber", "type": "Concept", "aliases": []}
+{"id": "ent:cf57801b33f0", "name": "QoS", "type": "Concept", "aliases": []}
+{"id": "ent:1ca1888db590", "name": "CMake warning", "type": "Concept", "aliases": []}
+{"id": "ent:955db81e66c8", "name": "#106", "type": "PullRequest", "aliases": []}
+{"id": "ent:11b5428c98f5", "name": "#102", "type": "PullRequest", "aliases": []}
+{"id": "ent:611e03016057", "name": "#101", "type": "PullRequest", "aliases": []}
+{"id": "ent:ac4b7379a7ae", "name": "#618", "type": "PullRequest", "aliases": []}
+{"id": "ent:422c2d29760a", "name": "#42", "type": "PullRequest", "aliases": []}
+{"id": "ent:402d442589ad", "name": "#41", "type": "PullRequest", "aliases": []}
+{"id": "ent:b7270413fc78", "name": "#37", "type": "PullRequest", "aliases": []}
+{"id": "ent:062afd57f374", "name": "#92", "type": "PullRequest", "aliases": []}
+{"id": "ent:b339f76b0784", "name": "#771", "type": "PullRequest", "aliases": []}
+{"id": "ent:97f1951f7ba7", "name": "#772", "type": "PullRequest", "aliases": []}
+{"id": "ent:0f5b1f38a178", "name": "#755", "type": "PullRequest", "aliases": []}
+{"id": "ent:6daa2ae87abf", "name": "#722", "type": "PullRequest", "aliases": []}
+{"id": "ent:c17595c920cb", "name": "#753", "type": "PullRequest", "aliases": []}
+{"id": "ent:1f5ae499c2cc", "name": "#751", "type": "PullRequest", "aliases": []}
+{"id": "ent:7f629cf294ec", "name": "#734", "type": "PullRequest", "aliases": []}
+{"id": "ent:55d759e161ba", "name": "#696", "type": "PullRequest", "aliases": []}
+{"id": "ent:dd7054d22c25", "name": "#725", "type": "PullRequest", "aliases": []}
+{"id": "ent:1ba7e00f80b9", "name": "#708", "type": "PullRequest", "aliases": []}
+{"id": "ent:4b6124976ca5", "name": "PathJoinSubstitution", "type": "Concept", "aliases": []}
+{"id": "ent:f7c91fefc9c3", "name": "launch", "type": "Package", "aliases": []}
+{"id": "ent:3b40a79d7a61", "name": "C++20", "type": "Concept", "aliases": []}
+{"id": "ent:f78a71af8bbf", "name": "README", "type": "DocSection", "aliases": []}
+{"id": "ent:cc8c022b2f2f", "name": "XML executables/nodes", "type": "Concept", "aliases": []}
+{"id": "ent:b5879358c67c", "name": "conditional substitution", "type": "Concept", "aliases": []}
+{"id": "ent:9e8a16321def", "name": "environment variables", "type": "Concept", "aliases": []}
+{"id": "ent:08301af27d24", "name": "target_link_libraries", "type": "Concept", "aliases": []}
+{"id": "ent:bc06c61f04cc", "name": "interactive markers", "type": "Concept", "aliases": []}
+{"id": "ent:0779c5330888", "name": "task exceptions loop", "type": "Concept", "aliases": []}
+{"id": "ent:87803717dd79", "name": "process respawn", "type": "Concept", "aliases": []}
+{"id": "ent:74069289ac22", "name": "launch pytests", "type": "Concept", "aliases": []}
+{"id": "ent:5720ea03b602", "name": "error output", "type": "Concept", "aliases": []}
+{"id": "ent:19c9d6278456", "name": "type annotations", "type": "Concept", "aliases": []}
+{"id": "ent:af269a3b3ee8", "name": "maintainer list", "type": "Concept", "aliases": []}
+{"id": "ent:a0d249a5a574", "name": "executable name", "type": "Concept", "aliases": []}
+{"id": "ent:50955db33c28", "name": "volatile-qualified type", "type": "Concept", "aliases": []}
+{"id": "ent:b182ef9bbc9a", "name": "implicit capture of this", "type": "Concept", "aliases": []}
+{"id": "ent:53ed8432ec72", "name": "tryfirst/trylast", "type": "Concept", "aliases": []}
+{"id": "ent:2c3cd421af23", "name": "hookimpl", "type": "Concept", "aliases": []}
+{"id": "ent:a88e00432054", "name": "typing.Iterable", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:258c3ed47ae4", "name": "py.typed", "type": "Concept", "aliases": []}
+{"id": "ent:c3be3edc0dc6", "name": "create_future", "type": "Concept", "aliases": []}
+{"id": "ent:5c72eb5514a1", "name": "importlib metadata", "type": "Concept", "aliases": []}
+{"id": "ent:a7114f55f1d4", "name": "Node action", "type": "Node", "aliases": []}
+{"id": "ent:be9a406cc556", "name": "composable_node_container", "type": "Node", "aliases": []}
+{"id": "ent:94e060874450", "name": "unittest", "type": "Package", "aliases": []}
+{"id": "ent:397bfc8c91ed", "name": "consider_namespace_packages", "type": "Parameter", "aliases": []}
+{"id": "ent:14a9dc09e101", "name": "encoding", "type": "Parameter", "aliases": []}
+{"id": "ent:ddcbcd3cc6ac", "name": "launch_testing_examples", "type": "Package", "aliases": []}
+{"id": "ent:b207146cbfa3", "name": "WaitForNodes", "type": "Node", "aliases": []}
+{"id": "ent:83b2ef5b110f", "name": "launch_testing_ros", "type": "Package", "aliases": []}
+{"id": "ent:bdfbc8f0fe17", "name": "spin()", "type": "Interface", "aliases": []}
+{"id": "ent:e3b906b4d52d", "name": "ExternalShutdownException", "type": "ErrorSymbol", "aliases": []}
+{"id": "ent:96d0403157e7", "name": "wait_for_topic_launch_test", "type": "Node", "aliases": []}
+{"id": "ent:337b66561b99", "name": "WaitForTopics", "type": "Node", "aliases": []}
+{"id": "ent:f51cc0782ef8", "name": "launch_xml", "type": "Package", "aliases": []}
+{"id": "ent:1b5eaf50f3c1", "name": "on_exit", "type": "Parameter", "aliases": []}
+{"id": "ent:53669f193b21", "name": "shutdown", "type": "Concept", "aliases": []}
+{"id": "ent:1a77d416224c", "name": "required", "type": "Parameter", "aliases": []}
+{"id": "ent:c94c088e2698", "name": "yaml", "type": "Concept", "aliases": []}
+{"id": "ent:27f4d2f24fb0", "name": "__getitem__", "type": "Concept", "aliases": []}
+{"id": "ent:02d7d3475883", "name": "typing", "type": "Concept", "aliases": []}
+{"id": "ent:f8e966d1e207", "name": "Node", "type": "Concept", "aliases": []}
+{"id": "ent:9b3227347ea4", "name": "errors list", "type": "Concept", "aliases": []}
+{"id": "ent:2c14347ccd4c", "name": "launch_testing", "type": "Concept", "aliases": []}
+{"id": "ent:428b99d42f66", "name": "expected outpout file", "type": "Concept", "aliases": []}
+{"id": "ent:6e24d6f6b7f1", "name": "launch_yaml", "type": "Package", "aliases": []}
+{"id": "ent:8cc12f7a9cb1", "name": "#756", "type": "PullRequest", "aliases": []}
+{"id": "ent:7f45973fd7cc", "name": "Windows curl search path", "type": "Concept", "aliases": []}
+{"id": "ent:13aacb2a41c3", "name": "#96", "type": "PullRequest", "aliases": []}
+{"id": "ent:717b087ea242", "name": "#97", "type": "PullRequest", "aliases": []}
+{"id": "ent:203d537946e5", "name": "curl_DIR", "type": "Parameter", "aliases": []}
+{"id": "ent:37534e6debfb", "name": "#86", "type": "PullRequest", "aliases": []}
+{"id": "ent:0731498bb0d6", "name": "macros", "type": "Plugin", "aliases": []}
+{"id": "ent:5c5ea4ac39d9", "name": "Behavior Tree Node ports", "type": "Concept", "aliases": []}
+{"id": "ent:62cc6f189ad6", "name": "XML examples", "type": "Concept", "aliases": []}
+{"id": "ent:af9f98e570a8", "name": "nav2_behavior_tree", "type": "Package", "aliases": []}
+{"id": "ent:dce2da7920a6", "name": "autorefs", "type": "Plugin", "aliases": []}
+{"id": "ent:2b45609cd2c2", "name": "permalinks", "type": "Concept", "aliases": []}
+{"id": "ent:98f9c02a4240", "name": "DWB Controller", "type": "Concept", "aliases": []}
+{"id": "ent:f3ef1b107a0a", "name": "behavior trees", "type": "Concept", "aliases": []}
+{"id": "ent:2379b96ef735", "name": "task server", "type": "Node", "aliases": []}
+{"id": "ent:b773adeeb1e8", "name": "ROS interface", "type": "Interface", "aliases": []}
+{"id": "ent:f2afc5f29779", "name": "action server", "type": "Interface", "aliases": []}
+{"id": "ent:4cf5bc59bee9", "name": "service", "type": "Interface", "aliases": []}
+{"id": "ent:2e0f001fe465", "name": "Navigation Plugins", "type": "DocSection", "aliases": []}
+{"id": "ent:541d5db0ab95", "name": "Smac Planner", "type": "Plugin", "aliases": []}
+{"id": "ent:8cd41dc71619", "name": "Python3 API", "type": "Interface", "aliases": []}
+{"id": "ent:a83f0d687644", "name": "Navigation2 Block Diagram", "type": "DocSection", "aliases": []}
+{"id": "ent:387efe7ef664", "name": "Route Server", "type": "Node", "aliases": []}
+{"id": "ent:3734777354d0", "name": "Route Graph Planner", "type": "Plugin", "aliases": []}
+{"id": "ent:6df209079fa8", "name": "Kilted", "type": "Distro", "aliases": []}
+{"id": "ent:2e8c610a8348", "name": "ROS Common", "type": "Package", "aliases": []}
+{"id": "ent:4002059783d2", "name": "Costmap Filters", "type": "Plugin", "aliases": []}
+{"id": "ent:3aa1e718057c", "name": "PointCloud Transport", "type": "Concept", "aliases": []}
+{"id": "ent:7a2d9820e5c3", "name": "Fuse Migration", "type": "Concept", "aliases": []}
+{"id": "ent:220ccf2e41ef", "name": "Ignition Migration", "type": "Concept", "aliases": []}
+{"id": "ent:7e86e8474568", "name": "Advanced Capabilities Tutorials", "type": "DocSection", "aliases": []}
+{"id": "ent:117af87b251b", "name": "Route Server issue 5082", "type": "Issue", "aliases": []}
+{"id": "ent:f7d212d5ab81", "name": "Smac Planner Improvements", "type": "Issue", "aliases": []}
+{"id": "ent:a9ff23d01ed7", "name": "Pluginize Navigators", "type": "Issue", "aliases": []}
+{"id": "ent:1c33e068fcc1", "name": "Nav2 1 Node Per Server", "type": "Issue", "aliases": []}
+{"id": "ent:4261080c3b8c", "name": "Smac Lattice Planner", "type": "Issue", "aliases": []}
+{"id": "ent:6366891dca1e", "name": "Safety Collision Nodes", "type": "Issue", "aliases": []}
+{"id": "ent:80390ed75b03", "name": "Fix Min Range Bug", "type": "PullRequest", "aliases": []}
+{"id": "ent:3f78000e7b1c", "name": "Move Development from Master to Rolling", "type": "Issue", "aliases": []}
+{"id": "ent:ead0c7ce2d20", "name": "Complete First Time Guide", "type": "Issue", "aliases": []}
+{"id": "ent:833b9a02e113", "name": "tb3_simulation_launch.py", "type": "Command", "aliases": []}
+{"id": "ent:5266862f4ba2", "name": "tb4_simulation_launch.py", "type": "Command", "aliases": []}
+{"id": "ent:1d20e44a24da", "name": "tb3_loopback_sim_launch.py", "type": "Command", "aliases": []}
+{"id": "ent:1840bd9a4d5f", "name": "tb4_loopback_sim_launch.py", "type": "Command", "aliases": []}
+{"id": "ent:cce86ee646dc", "name": "ros_oci_images", "type": "Package", "aliases": []}
+{"id": "ent:ea01eae58514", "name": "Iron Roadmap", "type": "DocSection", "aliases": []}
+{"id": "ent:a4a4d6cb1c09", "name": "Humble Roadmap", "type": "DocSection", "aliases": []}
+{"id": "ent:78b637869a6e", "name": "Configuration & Development", "type": "DocSection", "aliases": []}
+{"id": "ent:6b945e2f331c", "name": "First-Time Robot Setup Guide", "type": "DocSection", "aliases": []}
+{"id": "ent:6a0279115741", "name": "NavigateToPoseNavigator", "type": "Plugin", "aliases": []}
+{"id": "ent:96551a42be97", "name": "NavigateThroughPosesNavigator", "type": "Plugin", "aliases": []}
+{"id": "ent:9d1d580c3a35", "name": "Plugin Container Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:d4fd09e1e39a", "name": "Ground Consistency Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:50bc92c4ac67", "name": "Costmap2D Plugin", "type": "Concept", "aliases": []}
+{"id": "ent:46a0ae88b4f6", "name": "Behavior Tree Plugin", "type": "Concept", "aliases": []}
+{"id": "ent:853651d3dcde", "name": "Controller Plugin", "type": "Concept", "aliases": []}
+{"id": "ent:b7dc047d8bfa", "name": "Planner Plugin", "type": "Concept", "aliases": []}
+{"id": "ent:47dee4a4ccec", "name": "Behavior Plugin", "type": "Concept", "aliases": []}
+{"id": "ent:ba14f717cabf", "name": "Navigator Plugin", "type": "Concept", "aliases": []}
+{"id": "ent:ee95dca457f1", "name": "ROS 2 Navigation", "type": "Concept", "aliases": []}
+{"id": "ent:0bf90411b4df", "name": "Range Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:25fd5d17e31f", "name": "Inflation Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:ae35c972805d", "name": "Legacy Inflation Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:7f69d95cb682", "name": "Spatio-Temporal Voxel Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:6e67bb7ae419", "name": "Non-Persistent Voxel Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:6c384eaec28c", "name": "Denoise Layer", "type": "Plugin", "aliases": []}
+{"id": "ent:bf83b13f78c0", "name": "Keepout Filter", "type": "Plugin", "aliases": []}
+{"id": "ent:e2e7824be298", "name": "Speed Filter", "type": "Plugin", "aliases": []}
+{"id": "ent:701750b31104", "name": "Binary Filter", "type": "Plugin", "aliases": []}
+{"id": "ent:a068f9df1363", "name": "Zone Parameter Filter", "type": "Plugin", "aliases": []}
+{"id": "ent:a37f68c28cef", "name": "TEB Controller", "type": "Plugin", "aliases": []}
+{"id": "ent:af37d8a2366a", "name": "Regulated Pure Pursuit", "type": "Plugin", "aliases": []}
+{"id": "ent:6d951f7d5934", "name": "Graceful Controller", "type": "Plugin", "aliases": []}
+{"id": "ent:cf5aa7720f14", "name": "nav2_dwb_controller", "type": "Package", "aliases": []}
+{"id": "ent:e30806a3821d", "name": "nav2_regulated_pure_pursuit_controller", "type": "Package", "aliases": []}
+{"id": "ent:121a63dc4e7b", "name": "nav2_rotation_shim_controller", "type": "Package", "aliases": []}
+{"id": "ent:693898844a48", "name": "teb_local_planner", "type": "Package", "aliases": []}
+{"id": "ent:c4f017e6cf85", "name": "SmacPlanner2D", "type": "Plugin", "aliases": []}
+{"id": "ent:451c30f12470", "name": "SmacPlannerLattice", "type": "Plugin", "aliases": []}
+{"id": "ent:d70e3b86413b", "name": "ThetaStarPlanner", "type": "Plugin", "aliases": []}
+{"id": "ent:9b760bbbdaba", "name": "Clear Costmap", "type": "Plugin", "aliases": []}
+{"id": "ent:f04e7c59168f", "name": "nav2_theta_star_planner", "type": "Package", "aliases": []}
+{"id": "ent:1637f11a0da7", "name": "Smoothers", "type": "DocSection", "aliases": []}
+{"id": "ent:a801301ec2b8", "name": "Spin", "type": "Plugin", "aliases": []}
+{"id": "ent:52bee37f3311", "name": "Back Up", "type": "Plugin", "aliases": []}
+{"id": "ent:daaad336276d", "name": "Wait", "type": "Plugin", "aliases": []}
+{"id": "ent:4d7d6cd7bbe6", "name": "Drive On Heading", "type": "Plugin", "aliases": []}
+{"id": "ent:aa41cbc52e6d", "name": "WaitAtWaypoint", "type": "Plugin", "aliases": []}
+{"id": "ent:d14c69f48698", "name": "PhotoAtWaypoint", "type": "Plugin", "aliases": []}
+{"id": "ent:3beb4bd7e54e", "name": "InputAtWaypoint", "type": "Plugin", "aliases": []}
+{"id": "ent:cc9ab08dc0bb", "name": "SimpleGoalChecker", "type": "Plugin", "aliases": []}
+{"id": "ent:ef874229d4f0", "name": "StoppedGoalChecker", "type": "Plugin", "aliases": []}
+{"id": "ent:9dec6451dfe1", "name": "PositionGoalChecker", "type": "Plugin", "aliases": []}
+{"id": "ent:67b52292bae6", "name": "AxisGoalChecker", "type": "Plugin", "aliases": []}
+{"id": "ent:60f7a63cb133", "name": "nav2_behaviors", "type": "Package", "aliases": []}
+{"id": "ent:5ebf7bf44f89", "name": "nav2_waypoint_follower", "type": "Package", "aliases": []}
+{"id": "ent:5540f8730dd7", "name": "Goal Checkers", "type": "DocSection", "aliases": []}
+{"id": "ent:16db2fa9cfaa", "name": "SimpleProgressChecker", "type": "Plugin", "aliases": []}
+{"id": "ent:0d623dab2775", "name": "PoseProgressChecker", "type": "Plugin", "aliases": []}
+{"id": "ent:2e45ccb9a7b6", "name": "Back Up Action", "type": "Plugin", "aliases": []}
+{"id": "ent:9bdf28e8efe0", "name": "Clear Costmap Except Region Service", "type": "Plugin", "aliases": []}
+{"id": "ent:38d3bc55c3f8", "name": "Clear Costmap Around Robot Service", "type": "Plugin", "aliases": []}
+{"id": "ent:492cfb15b078", "name": "Compute Path to Pose Action", "type": "Plugin", "aliases": []}
+{"id": "ent:d72e2b30f28e", "name": "Path Handlers", "type": "DocSection", "aliases": []}
+{"id": "ent:aa77feb085b6", "name": "Behavior Tree Nodes", "type": "DocSection", "aliases": []}
+{"id": "ent:15307a62de29", "name": "Smooth Path Action", "type": "Interface", "aliases": []}
+{"id": "ent:6b4114aab501", "name": "Follow Path Action", "type": "Interface", "aliases": []}
+{"id": "ent:616298557ad0", "name": "Navigate to Pose Action", "type": "Interface", "aliases": []}
+{"id": "ent:a9eed03b75c1", "name": "Truncate Path Local", "type": "Plugin", "aliases": []}
+{"id": "ent:666af214e8e0", "name": "Planner Selector", "type": "Plugin", "aliases": []}
+{"id": "ent:3195c3fb9498", "name": "Goal Checker Selector", "type": "Plugin", "aliases": []}
+{"id": "ent:c5d5f1c36e4a", "name": "Smoother Selector", "type": "Plugin", "aliases": []}
+{"id": "ent:241ff407ca44", "name": "Remove In Collision Goals", "type": "Plugin", "aliases": []}
+{"id": "ent:c140abf8fdbb", "name": "Compute Path Through Poses", "type": "Plugin", "aliases": []}
+{"id": "ent:5586c75619a4", "name": "Compute And Track Route", "type": "Plugin", "aliases": []}
+{"id": "ent:f10f59277490", "name": "Cancel Control Action", "type": "Interface", "aliases": []}
+{"id": "ent:7641e6e95070", "name": "Compute Complete Coverage Path Action", "type": "Interface", "aliases": []}
+{"id": "ent:98a19a99254c", "name": "Get Pose From Path Action", "type": "Interface", "aliases": []}
+{"id": "ent:89ae14d80b96", "name": "Nav2 smoother server", "type": "Node", "aliases": []}
+{"id": "ent:dc38e766dd53", "name": "Nav2 controller server", "type": "Node", "aliases": []}
+{"id": "ent:95087f5270a4", "name": "coverage planner server", "type": "Node", "aliases": []}
+{"id": "ent:b841bd8ed4bf", "name": "Drive On Heading Action", "type": "Plugin", "aliases": []}
+{"id": "ent:38d2839f68a2", "name": "Assisted Teleop Action", "type": "Plugin", "aliases": []}
+{"id": "ent:45be525d1c2a", "name": "Clear Entire Costmap Service", "type": "Plugin", "aliases": []}
+{"id": "ent:b2151ce6526d", "name": "Reinitialize Global Localization Service", "type": "Plugin", "aliases": []}
+{"id": "ent:f75e0adf9171", "name": "Spin Action", "type": "Plugin", "aliases": []}
+{"id": "ent:30284afe2f16", "name": "Wait Action", "type": "Plugin", "aliases": []}
+{"id": "ent:719aa284e830", "name": "Truncate Path", "type": "Plugin", "aliases": []}
+{"id": "ent:2d8b77806910", "name": "Controller Selector", "type": "Plugin", "aliases": []}
+{"id": "ent:9fcdacd1edfe", "name": "Path Handler Selector", "type": "Plugin", "aliases": []}
+{"id": "ent:b84729db7a3b", "name": "Navigate Through Poses", "type": "Plugin", "aliases": []}
+{"id": "ent:edaadbb6f297", "name": "Remove Passed Goals", "type": "Plugin", "aliases": []}
+{"id": "ent:810229bc6c86", "name": "Compute Route", "type": "Plugin", "aliases": []}
+{"id": "ent:1033289ece53", "name": "spin_cancel_node.cpp", "type": "Plugin", "aliases": []}
+{"id": "ent:0f09fefa5b97", "name": "wait_cancel_node.cpp", "type": "Plugin", "aliases": []}
+{"id": "ent:94a2a4d899ca", "name": "compute_and_track_route_cancel_node.cpp", "type": "Plugin", "aliases": []}
+{"id": "ent:fbb067703452", "name": "Cancel Wait Action", "type": "DocSection", "aliases": []}
+{"id": "ent:845cf47e566b", "name": "Cancel Route Action", "type": "DocSection", "aliases": []}

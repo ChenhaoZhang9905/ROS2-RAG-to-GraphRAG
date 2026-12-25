@@ -1,0 +1,49 @@
+{
+  "build_id": "kgv2-20261225",
+  "chunks": 277,
+  "batches": 47,
+  "entities": 808,
+  "triples": 668,
+  "entity_types": {
+    "Package": 76,
+    "Concept": 150,
+    "Parameter": 70,
+    "Symptom": 28,
+    "ErrorSymbol": 31,
+    "Plugin": 89,
+    "Node": 50,
+    "Issue": 65,
+    "PullRequest": 125,
+    "Command": 13,
+    "Distro": 6,
+    "Chunk": 12,
+    "Interface": 65,
+    "ReleaseVersion": 1,
+    "DocSection": 27
+  },
+  "predicates": {
+    "MENTIONS": 94,
+    "PART_OF": 100,
+    "RELATED_TO": 198,
+    "MANIFESTS_AS": 18,
+    "HAS_PARAMETER": 22,
+    "CONFIGURED_BY": 3,
+    "DEPENDS_ON": 49,
+    "FIXES": 13,
+    "HAS_SYMPTOM": 17,
+    "APPLIES_TO": 13,
+    "AFFECTS": 106,
+    "REMOVED_IN": 2,
+    "DOCUMENTS": 10,
+    "CHANGED_IN": 9,
+    "EVIDENCED_BY": 1,
+    "INCLUDES_PR": 13
+  },
+  "llm": {
+    "model": "deepseek-chat",
+    "calls": 47,
+    "prompt_tokens": 54714,
+    "completion_tokens": 39698,
+    "total_tokens": 94412
+  }
+}

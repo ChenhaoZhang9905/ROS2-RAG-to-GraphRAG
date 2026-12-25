@@ -218,6 +218,23 @@ python eval/eval_graphrag_c.py
 - 当前 hybrid 在精确版本/报错/局部查询上更稳；建议把 C-global 作为**全局主题通道**，与现有 hybrid-local 并存，不替换。
 - 6 条问题、同模型评审、只摘要 20/229 个社区，样本小；下一版应扩问题集、改社区选择（embedding/LLM 路由）、做人工复核。
 
+### kg_v2 离线图谱构建（试点）
+
+目标：`corpus_slim` → LLM 实体/关系抽取 → schema 校验 → 三元组 JSONL → Neo4j 5（图数据库）/ 可选 MySQL8 三元组表。
+
+```bash
+# pilot 切片：120 条带 PR/修复线索 issue + 40 评论 + 70 Jazzy docs + 70 Nav2 docs
+python ROS2_data/kg_v2/offline_build.py --slice pilot --reset
+python ROS2_data/kg_v2/validate.py
+```
+
+Pilot 结果：
+- 输入 277 chunks，47 次 LLM 调用（约 94,412 tokens）
+- 原始：808 实体、668 三元组
+- 校验后：**255 条有效三元组，413 条被拒绝**（`PullRequest→Symptom` 的 `FIXES`、`Parameter→ErrorSymbol` 的 `MANIFESTS_AS`、`DocSection→Plugin` 的 `PART_OF` 等）
+- 有效边：`RELATED_TO` 198、`AFFECTS` 20、`DEPENDS_ON` 18、`HAS_PARAMETER` 7、`FIXES` 5、`HAS_SYMPTOM` 5、`MANIFESTS_AS` 2
+- 结论：流程可跑，但原始抽取实体/关系类型噪声太大，**不能直接入图**；下一步必须把域/值域约束写进抽取 prompt、做两阶段抽取（先实体类型，再按允许的 pair 抽关系）并重跑 pilot。
+
 ## 可选 LLM 改写
 
 不配置任何 Key 时，系统完全使用规则改写。需要 LLM 辅助（策略选择、HyDE、子查询、回溯）时设置：
