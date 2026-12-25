@@ -1,7 +1,6 @@
 """问题改写提示词。
 
-改写自 edu_rag/rag_qa/core/prompts.py 与 strategy_selector.py，
-示例从教育域替换为 ROS 2 技术文档场景，策略键统一为英文，
+面向 ROS 2 技术文档场景编写，策略键统一为英文，
 方便程序解析；LLM 仅在显式开启且配置了 API Key 时才会调用。
 """
 

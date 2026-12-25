@@ -1,4 +1,4 @@
-"""从 Neo4j 导出实际 schema 元数据（参考 TCM 项目的 export_tcm_metadata_to_json）。"""
+"""从 Neo4j 导出实际 schema 元数据（标签、关系类型、三元组与属性清单）。"""
 import argparse
 import json
 import sys

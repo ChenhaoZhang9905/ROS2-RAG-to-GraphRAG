@@ -1,10 +1,10 @@
 """
 把 corpus_slim.jsonl 灌进 Milvus。
 ================================================================
-独立于 edu_rag 的 VectorStore，原因有三：
-  1. VectorStore._doc_from_hit 会丢弃 source / id / 分数，这套元数据存了也取不出
-  2. 新场景需要 distro / doc_type / issue_state 等字段，旧 schema 没有
-  3. 独立脚本可以断点续传，66 分钟的编码不会因为一次中断全废
+独立入库脚本的设计考虑：
+  1. 保留 source / id / 分数等完整元数据，检索时可直接回查来源
+  2. 需要 distro / doc_type / issue_state 等字段支撑过滤
+  3. 支持断点续传，长时间的编码不会因为一次中断全废
 
 用法：
     python ROS2_data/ingest_ros2.py --limit 200      # 冒烟测试，先入 200 条

@@ -1,6 +1,7 @@
 """GraphRAG C 试点对比：向量 RAG / 当前混合 RAG / C-global（社区摘要）。
 
-需要本地 Milvus + Neo4j + BGE-M3 + DeepSeek Key（EduAgent_Pro/.env.local）。
+实验性试点评测脚本，不参与在线检索链路。
+需要本地 Milvus + Neo4j + BGE-M3，以及环境变量 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL。
 """
 import argparse
 import json

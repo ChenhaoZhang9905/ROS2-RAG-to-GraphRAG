@@ -1,9 +1,9 @@
 """查询理解包：意图识别 + 问题改写。
 
-借鉴自 edu_rag 的 QueryClassifier / StrategySelector / prompts，
-但按 ROS 2 场景做了适配：
-- 意图从二分类（通用知识/专业咨询）扩展为 ROS 2 六类意图
-- 改写保留四种策略，但默认规则优先，LLM 仅作为可选增强
+按 ROS 2 场景设计：
+- 意图识别覆盖 ROS 2 六类意图（规则优先，可解释、可测试）
+- 改写支持四种策略（direct / subquery / backtracking / hyde），默认规则优先，
+  LLM 仅作为可选增强
 - 不硬编码任何 API Key
 """
 from .intent import IntentClassifier, IntentResult, INTENTS

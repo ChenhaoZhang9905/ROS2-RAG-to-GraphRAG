@@ -1,4 +1,7 @@
-"""GraphRAG C 第二步：构图、Louvain 社区检测、LLM 社区摘要。"""
+"""GraphRAG C 第二步：构图、Louvain 社区检测、LLM 社区摘要。
+
+实验性试点，不参与在线检索链路。
+"""
 import argparse
 import json
 import sys

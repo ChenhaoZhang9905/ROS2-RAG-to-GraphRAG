@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ChenhaoZhang9905/ROS2-RAG-to-GraphRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/ChenhaoZhang9905/ROS2-RAG-to-GraphRAG/actions/workflows/ci.yml)
 
-面向 ROS 2 技术文档与报错诊断的 RAG 系统。当前已实现 **Milvus 向量检索 + 意图识别 + 问题改写**；知识图谱（GraphRAG）升级方案见 [`docs/ROS2_GraphRAG_升级规划_V1.0.md`](docs/ROS2_GraphRAG_升级规划_V1.0.md)，图谱层尚未实现。
+面向 ROS 2 技术文档与报错诊断的 RAG 系统。当前已实现 **Milvus 向量检索 + 意图识别 + 问题改写**，以及 **规则抽取的版本感知知识图谱（M0/M1/M2）与图谱-向量混合检索**；LLM 抽取（kg_v2）与 GraphRAG C 为实验性试点，未接入在线链路。完整升级方案见 [`docs/ROS2_GraphRAG_升级规划_V1.0.md`](docs/ROS2_GraphRAG_升级规划_V1.0.md)。
 
 ## 当前能力
 
@@ -190,10 +190,12 @@ python eval/eval_hybrid.py --gold eval/gold_graph.json --collection ros2_small_v
 
 ### GraphRAG C 试点（社区摘要 + global search）
 
+> 实验性试点，不参与在线检索链路；仅用于离线对比实验。
+
 在 412 条小库上跑了一版轻量 C：LLM 实体关系抽取 → Louvain 社区 → 社区摘要 → global search，与向量 RAG / 当前混合 RAG 在 6 条全局主题问题上对比。
 
 ```bash
-# 需要 EduAgent_Pro/.env.local 中的 DEEPSEEK_API_KEY；C 试点使用 deepseek-chat
+# 需要环境变量 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL；C 试点使用 deepseek-chat
 python ROS2_data/graphrag_c/extract.py --reset
 python ROS2_data/graphrag_c/community.py
 python eval/eval_graphrag_c.py
@@ -219,6 +221,8 @@ python eval/eval_graphrag_c.py
 - 6 条问题、同模型评审、只摘要 20/229 个社区，样本小；下一版应扩问题集、改社区选择（embedding/LLM 路由）、做人工复核。
 
 ### kg_v2 离线图谱构建（试点）
+
+> 实验性试点，不参与在线检索链路；试点结果仅用于验证抽取 prompt 与类型约束，未导入在线图谱。
 
 目标：`corpus_slim` → LLM 实体/关系抽取 → schema 校验 → 三元组 JSONL → Neo4j 5（图数据库）/ 可选 MySQL8 三元组表。
 

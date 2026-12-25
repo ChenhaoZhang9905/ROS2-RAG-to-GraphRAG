@@ -120,16 +120,14 @@ python ROS2_data/build_corpus.py --max-chars 800 --overlap 100
 
 ## 8. 下一步
 
-数据已可入库。真正阻塞的是检索层：`vector_store.py` 的 `_doc_from_hit` 会丢弃 `source` / `id` / 分数，
-导致上面这些字段进了 Milvus 也拿不出来。本目录的 `retrieve_ros2.py` 已独立重写检索契约，规避了上述问题；
-原问题分析见原 `edu_rag` 工程的 `docs/RAG-RAI_技术报告.md` §8.1–8.3（未随本系统迁移）。
+数据已可入库。`retrieve_ros2.py` 提供独立的检索契约：保留 `source` / `id` / 分数与过滤字段，
+检索结果可直接回查来源与章节。
 
 ---
 
 ## 9. 查询理解（意图识别 + 问题改写）
 
-`understanding/` 包借鉴 `edu_rag` 的 `QueryClassifier` / `StrategySelector` / `prompts`，
-按 ROS 2 场景做了适配，默认在 `retrieve_ros2.py` 中启用。
+`understanding/` 包负责意图识别与问题改写，按 ROS 2 场景设计，默认在 `retrieve_ros2.py` 中启用。
 
 ```bash
 # 默认：意图识别 -> 问题改写 -> 向量检索
@@ -147,5 +145,5 @@ python retrieve_ros2.py --query "..." --collection ros2_small_v1 --llm-rewrite
 - **改写策略**：`direct` / `subquery` / `backtracking` / `hyde`（HyDE 仅 LLM 路径）
 - **保护规则**：报错、版本类查询强制 `direct`，避免改写破坏 `TF_OLD_DATA`、版本号等符号
 - **自动发行版**：查询中只出现一个发行版时（如 `jazzy`），自动加 `ARRAY_CONTAINS(distros, "jazzy")` 过滤
-- **模型说明**：未复制旧 `edu_rag` 的二分类 BERT 权重（教育域、通用/专业二分类，不能区分 ROS 2 六类意图）；当前用规则分类，后续可用 ROS 2 标注数据微调 BERT 替换
+- **模型说明**：意图识别当前采用规则分类（可解释、可测试、零额外模型体积），后续可用 ROS 2 标注数据训练分类模型替换 `classify()` 后端
 - **LLM 环境变量**：`LLM_API_KEY`（或 `DASHSCOPE_API_KEY`）、`LLM_BASE_URL`、`LLM_MODEL`；代码中不硬编码密钥

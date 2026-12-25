@@ -1,39 +1,22 @@
-"""GraphRAG C 试点：DeepSeek OpenAI-compatible 客户端（从 EduAgent_Pro/.env.local 读取 Key，不落盘）。"""
+"""GraphRAG C 试点：DeepSeek OpenAI-compatible 客户端，从环境变量读取配置，不落盘。
+
+实验性试点，不参与在线检索链路。
+需要环境变量 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL；模型名可选 GRAPHRAG_MODEL。
+"""
 import json
 import os
-from pathlib import Path
-
-DEFAULT_ENV_PATH = Path(
-    os.getenv(
-        "EDUAGENT_ENV_LOCAL",
-        r"C:/HeiMaCode/RAG/teacher's/EduAgent_Pro/.env.local",
-    )
-)
-
-
-def load_env(path=None):
-    p = Path(path or DEFAULT_ENV_PATH)
-    env = {}
-    if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                k, v = line.split("=", 1)
-                env[k.strip()] = v.strip().strip('"').strip("'")
-    return env
 
 
 class LLM:
     def __init__(self, model=None, timeout=120):
         from openai import OpenAI
 
-        env = load_env()
-        self.api_key = env.get("DEEPSEEK_API_KEY") or os.getenv("DEEPSEEK_API_KEY")
-        self.base_url = env.get("DEEPSEEK_BASE_URL") or os.getenv("DEEPSEEK_BASE_URL")
+        self.api_key = os.getenv("DEEPSEEK_API_KEY")
+        self.base_url = os.getenv("DEEPSEEK_BASE_URL")
         # deepseek-v4-flash 在该接口会把 token 全耗在 reasoning 上；C 试点用 deepseek-chat
-        self.model = model or env.get("GRAPHRAG_MODEL") or "deepseek-chat"
+        self.model = model or os.getenv("GRAPHRAG_MODEL") or "deepseek-chat"
         if not self.api_key or not self.base_url:
-            raise RuntimeError("未找到 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL")
+            raise RuntimeError("未设置环境变量 DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL")
         self.client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=timeout)
         self.calls = 0
         self.prompt_tokens = 0

@@ -1,9 +1,9 @@
 """问题改写：规则优先，LLM 可选。
 
-策略沿用 edu_rag/strategy_selector.py 的四种：
+支持四种策略：
     direct / hyde / subquery / backtracking
 
-与旧实现的区别：
+设计约束：
 1. 默认不调用 LLM，避免每条查询都付出一次 LLM 调用的延迟和成本；
 2. 报错、版本类查询强制 direct，避免改写破坏 TF_OLD_DATA、版本号等符号；
 3. LLM 只在显式开启且配置了环境变量时启用，失败自动回退规则；

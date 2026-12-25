@@ -1,10 +1,9 @@
 """
-ROS 2 诊断检索 —— 独立于 edu_rag 的 VectorStore。
+ROS 2 诊断检索 —— 面向 ROS 2 技术文档与报错诊断的独立检索模块。
 ================================================================
-为什么不复用旧检索：
-  vector_store.py 的 _doc_from_hit 只保留 parent_content，
-  source / id / 分数全丢；且旧方法不认识 distros / doc_type / issue_state
-  这些新字段，过滤和返回都做不到。
+单独实现检索器的原因：
+  需要保留 source / id / 分数等完整元数据，并支持 distros / doc_type /
+  issue_state 等过滤字段，返回完整的检索契约。
 
 本脚本的两个核心设计：
 

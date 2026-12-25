@@ -1,5 +1,6 @@
 """kg_v2 离线构建：corpus_slim → LLM 抽取 → 校验/归一 → 三元组 JSONL。
 
+实验性试点，不参与在线检索链路。
 用法：
     python ROS2_data/kg_v2/offline_build.py --limit 48 --reset
     python ROS2_data/kg_v2/offline_build.py --limit 0 --reset   # 全量，耗时较长

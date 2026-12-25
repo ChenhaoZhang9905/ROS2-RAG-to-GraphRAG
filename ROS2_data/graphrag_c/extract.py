@@ -1,4 +1,7 @@
-"""GraphRAG C 第一步：LLM 批量抽取实体与关系（带断点续跑）。"""
+"""GraphRAG C 第一步：LLM 批量抽取实体与关系（带断点续跑）。
+
+实验性试点，不参与在线检索链路。
+"""
 import argparse
 import hashlib
 import json

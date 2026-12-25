@@ -1,4 +1,7 @@
-"""kg_v2 三元组校验：从 extractions.jsonl 过滤域/值域不合法的关系，输出有效三元组。"""
+"""kg_v2 三元组校验：从 extractions.jsonl 过滤域/值域不合法的关系，输出有效三元组。
+
+实验性试点，不参与在线检索链路。
+"""
 import argparse
 import json
 import sys
